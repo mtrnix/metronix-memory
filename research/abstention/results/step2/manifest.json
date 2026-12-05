@@ -1,0 +1,42 @@
+{
+  "base_seed": 20261205,
+  "dataset": {
+    "name": "longmemeval-cleaned",
+    "question_count": 500,
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "source_url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json",
+    "upstream_ref": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+    "variant": "s"
+  },
+  "development_questions": 199,
+  "embedding": {
+    "device": "mps",
+    "encoded_now": 87830,
+    "items": 87631,
+    "queries": 199,
+    "seconds": 888.1
+  },
+  "encoder": {
+    "batch_size": 64,
+    "max_seq_length": 512,
+    "model": "BAAI/bge-small-en-v1.5",
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+  },
+  "environment": {
+    "machine": "arm64",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.15",
+    "scipy": "1.17.1",
+    "sentence_transformers": "6.2.0",
+    "torch": "2.13.0",
+    "transformers": "5.14.1"
+  },
+  "git": {
+    "commit": "7d9d6241a63f7c0ac44656519d5f0990a375330a",
+    "tracked_changes": false
+  },
+  "memories": 2554,
+  "purpose": "Step 2 pilot, development split only (PROPOSAL.md, Section 8.1)"
+}

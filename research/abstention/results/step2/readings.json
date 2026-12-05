@@ -1,0 +1,81 @@
+{
+  "clusters": 199,
+  "comparisons": {
+    "margin": {
+      "answer_fires_baseline": 21,
+      "answer_fires_gap": 6,
+      "ar_10x": 0.09574468085106383,
+      "ar_baseline": 0.11170212765957446,
+      "ar_gap": 0.031914893617021274,
+      "baseline_frr": 0.009045226130653266,
+      "difference": -0.0797872340425532,
+      "difference_ci": [
+        -0.13717173252279627,
+        -0.047362220997520015
+      ],
+      "frr_10x": 0.01407035175879397,
+      "gap_frr": 0.009045226130653266,
+      "rho": 0.2857142857142857,
+      "rho_ci": [
+        0.09081027667984207,
+        0.47368421052631576
+      ],
+      "rho_undefined_resamples": 0,
+      "strict_baseline": 0.09042553191489362,
+      "strict_gap": 0.031914893617021274,
+      "tau": 0.06434578341669805
+    },
+    "margin_at_frr_005": {
+      "answer_fires_baseline": 44,
+      "answer_fires_gap": 6,
+      "ar_baseline": 0.23404255319148937,
+      "ar_gap": 0.031914893617021274,
+      "baseline_frr": 0.04924623115577889,
+      "difference": -0.2021276595744681,
+      "gap_frr": 0.009045226130653266,
+      "rho": 0.13636363636363635,
+      "strict_baseline": 0.18085106382978725,
+      "strict_gap": 0.031914893617021274,
+      "tau": 0.04541800035765875
+    },
+    "top_score": {
+      "answer_fires_baseline": 63,
+      "answer_fires_gap": 6,
+      "ar_10x": 0.3776595744680851,
+      "ar_baseline": 0.3351063829787234,
+      "ar_gap": 0.031914893617021274,
+      "baseline_frr": 0.009045226130653266,
+      "difference": -0.30319148936170215,
+      "frr_10x": 0.09045226130653267,
+      "gap_frr": 0.009045226130653266,
+      "rho": 0.09523809523809523,
+      "strict_baseline": 0.19148936170212766,
+      "strict_gap": 0.031914893617021274,
+      "tau": 0.7561113018440864
+    }
+  },
+  "decisions": {
+    "F1": false,
+    "F2": true,
+    "F3": true,
+    "F3_clear": true
+  },
+  "ia_against_ib": {
+    "frr_difference_005": -0.0037260771944830533,
+    "ks_pvalue": 0.7406331454554193,
+    "materially_different": false
+  },
+  "undefined_p_values": 0,
+  "uniformity": {
+    "10x": {
+      "ks_distance": 0.14014488632390076,
+      "ks_pvalue": 1.640086606864478e-17,
+      "undefined": 0
+    },
+    "N0": {
+      "ks_distance": 0.1716611214259698,
+      "ks_pvalue": 4.168777063098257e-26,
+      "undefined": 0
+    }
+  }
+}
