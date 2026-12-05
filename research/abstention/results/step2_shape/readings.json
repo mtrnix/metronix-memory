@@ -1,0 +1,74 @@
+{
+  "answer_fires_margin": 44,
+  "answer_fires_variant": 16,
+  "answer_rows": 188,
+  "below_limit": true,
+  "beyond_endpoint": {
+    "I-a 10x": 1,
+    "I-a N0": 1,
+    "III N0": 4
+  },
+  "calibratable": true,
+  "carried_10x": {
+    "frr_margin": 0.04723618090452261,
+    "frr_variant": 0.06532663316582915
+  },
+  "column": 33,
+  "environment": {
+    "machine": "arm64",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.15",
+    "scipy": "1.17.1"
+  },
+  "exploratory": true,
+  "gamma": 6.6834391756861455,
+  "gamma_quartiles": [
+    6.309573444801933,
+    6.6834391756861455,
+    7.079457843841379
+  ],
+  "git": {
+    "commit": "b4220b4486961eb8283d23339003fa906330430b",
+    "definition": {
+      "code": "b4220b4486961eb8283d23339003fa906330430b",
+      "text": "4660a287be9e6c91a7e687dc837e3f00ae069cd1"
+    },
+    "tracked_changes": false
+  },
+  "input": {
+    "resamples": 2000,
+    "rows": "rows.csv.gz",
+    "seed_key": "step2-bootstrap",
+    "sha256": "52deb6b53af973a1c4085f7f0d597a9c7d33a63b5093a2f0b6862a77e032740b"
+  },
+  "likelihood_gain_over_plain": 178.3598662076838,
+  "margin_null_fires": 48,
+  "margin_zero_resamples": 0,
+  "null_fires": 48,
+  "null_rows": 995,
+  "plain_recalibrated": {
+    "answer_fires_margin": 44,
+    "answer_fires_variant": 15,
+    "null_fires": 48,
+    "rho": 0.3409090909090909,
+    "threshold": 1.857676197256592
+  },
+  "rho": 0.36363636363636365,
+  "rho_ci": [
+    0.2199878048780488,
+    0.5500657894736839
+  ],
+  "rho_clear": true,
+  "strict_margin": 0.18085106382978725,
+  "strict_variant": 0.07446808510638298,
+  "tau_margin": 0.04592757810331505,
+  "threshold": 3.0020990302971486,
+  "to_ablation": true,
+  "uncalibratable_resamples": 0,
+  "undefined_rows": {
+    "I-a 10x": 0,
+    "I-a N0": 0,
+    "III N0": 0
+  }
+}
