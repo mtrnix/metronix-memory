@@ -1143,8 +1143,10 @@ Stated before the run: the strict answer-rate component is expected not to be me
 - This definition is committed before the run. Code:
   `research/abstention/shape.py` and
   `research/abstention/experiments/step2_shape.py`. The runner records the last commits
-  of this text and of that code, and refuses to run if any of those files has uncommitted
-  changes or if results already exist.
+  of this text and of that code, the Python, NumPy and SciPy versions, and the SHA-256 of
+  the input rows. It refuses to run if any of those files, the helpers it calls
+  (`step2_analysis.py`, `common.py`, `step2_pilot.py`, `stats.py`) or the input rows
+  have uncommitted changes, or if results already exist.
 
 **V1. Ratios.** $k=20$, $t=s_{(21)}$, $d=s_{(2)}-s_{(21)}$.
 
@@ -1198,8 +1200,9 @@ Stated before the run: the strict answer-rate component is expected not to be me
 - Split-conformal at $\alpha=0.05$ on the same 995 rows, in-sample as in F3: $\hat t$ is
   the smallest observed value with at most $\lfloor0.05\times996\rfloor-1=48$ rows
   strictly above it; undefined values count as $-\infty$. Fire if $R^{SC}>\hat t$.
-- If no finite value does this (49 or more rows beyond the endpoint), the variant is *not
-  calibratable*: it becomes an ablation and $\hat\rho$ is not computed.
+- If no finite value does this (49 or more rows beyond the endpoint, or 48 or fewer
+  defined rows), the variant is *not calibratable*: it becomes an ablation and
+  $\hat\rho$ is not computed.
 
 **V7. $\hat\rho$, as in F3.**
 
@@ -1213,7 +1216,8 @@ Stated before the run: the strict answer-rate component is expected not to be me
   below 0.80.
 - Interval: the pilot's 2,000 draws (`cell_rng("step2-bootstrap")`, sorted ids), refitting
   $\hat\gamma$, $\hat t$ and the margin threshold in each. The decision uses the point
-  estimate.
+  estimate. As in F3, if the interval contains 0.80 the report says the decision is not
+  statistically clear.
 - A resample with no finite threshold, or in which the margin fires on no Category III
   memory, is left out of the interval; the two counts are reported separately.
 
@@ -1243,8 +1247,10 @@ reported.
 
 **Expectation, stated before the run** [RSN from READ]:
 
-- The margin at FRR 0.049 fires on 44 of 188 III memories, so $\hat\rho\ge0.80$ needs about
-  36 variant fires.
+- The margin at FRR 0.049 (49 of 995 I-a rows) fires on 44 of 188 III memories, so
+  $\hat\rho\ge0.80$ needs about 36 variant fires. The run matches the margin to the
+  variant's own I-a fires, at most 48, so the margin can fire on fewer than 44 and the bar
+  can sit a little below 36.
 - The plain test at $p\le0.20$ (FRR 0.068) fired on 19.
 - In simulation the transform changed fire counts by about 5% [SIM, `sim_power.log`].
 - An ablation is the likely result.
