@@ -408,6 +408,8 @@ $N$, the answer-rate ceiling. Neither enters the verdict.
 - *Amendment 2 (2026-12-06).* The held-out run stores the top 21 scores per memory.
   Ablations that need anything else ($k>20$, injected duplicates, truncation, approximate
   retrieval) run on development only and are labelled so.
+- *Amendment 2, result of 2026-12-06.* The shape-corrected variant of 8.2.12, after its
+  exploratory development check gave $\hat\rho=16/44=0.364$ (Section 8.2.12, Result).
 
 ## 8. What counts as failure
 
@@ -1241,6 +1243,21 @@ Stated before the run: the strict answer-rate component is expected not to be me
   reported from the committed rows, with $\hat\gamma$ and $\hat t$ frozen and no decision
   attached.
 - Either way it is not part of the verdict of 8.2.6.
+
+**Result (2026-12-06, EXPLORATORY)** [READ-d, `research/abstention/results/step2_shape/`].
+One run, definition at `4660a28`, code at `b4220b4`, clean tree.
+
+- $\hat\gamma=6.68$ (bootstrap quartiles 6.31–7.08). Twice the log-likelihood gain over
+  $\gamma=\infty$ is 178.4, so the development null tails are bounded, not exponential.
+- I-a at $N_0$: 48 of 995 fire; the margin matched to 48 fires on 44 of 188 Category III
+  memories, the variant on 16.
+- $\hat\rho=16/44=0.364$, 95% interval [0.220, 0.550]; no resample was left out. The
+  decision is statistically clear.
+- Beside it: the plain $R_k$ under the same conformal rule fires on 15 ($\rho=0.341$).
+  Strict rates: variant 0.074, margin 0.181. Carried to $10\times$: variant FRR 0.065,
+  margin 0.047.
+- Outcome: $\hat\rho<0.80$, so the variant moves to 7.8 as an ablation. Correcting the
+  tail shape barely changes the gap test's power (16 against 15 fires).
 
 **Runs.** One run. A rerun is allowed only to fix a code error, and then both outputs are
 reported.
