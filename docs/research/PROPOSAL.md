@@ -361,9 +361,9 @@ Fixed before any real data is scored.
 
 | Id | Outcome | Consequence |
 |---|---|---|
-| F1 | Step 2: FRR above $1.5\alpha$ at $\alpha=0.05$ or $0.10$, at $N_0$ or $10\times$, with $k=20$ on development Category I | **No-go.** Stop and report. Real memory scores have decreasing-hazard tails and the plain test over-fires |
-| F2 | Step 2: FRR below $0.6\alpha$ at both levels (conservative) | **Stop and report**, because the headline changes from "exact" to "valid but conservative". Proposed continuation: the shape-corrected variant becomes co-primary |
-| F3 | Step 2: answer rate at $N_0$ below half that of the $N_0$-calibrated top-score threshold | **Stop and report.** The plain test is valid but not useful as it stands |
+| F1 | Step 2: FRR point estimate above $1.5\alpha$ at $\alpha=0.05$ or $0.10$, at $N_0$ or $10\times$, with $k=20$, $j=1$, on development Category I-a | **No-go.** Stop and report. Real memory scores have decreasing-hazard tails and the plain test over-fires |
+| F2 | Step 2: FRR point estimate on development I-a below $0.6\alpha$ at both $\alpha=0.05$ and $0.10$, at $N_0$ ($10\times$ reported beside it) | **Stop and report**, because the headline changes from "exact" to "valid but conservative". Proposed continuation: the shape-corrected variant becomes co-primary |
+| F3 | Step 2: $\hat\rho=\mathrm{AR}_{\text{gap}}/\mathrm{AR}_{\text{margin}}<0.80$ at $N_0$ and $\alpha=0.05$, the top-1 margin threshold matched to the gap test's realised FRR (Section 8.1) | **Stop and report.** The plain test is valid but too weak to be useful as it stands |
 | F4 | Test split: FRR of the gap test rises with $N$ (slope interval excludes 0) | Size invariance fails. Reported as the main negative result |
 | F5 | Propositions 3 or 4: observed curve outside the bootstrap band of the prediction at more than one size | That law fails on real data. Reported as such, with the residual pattern |
 | F6 | Meta-recognition matches the gap test on FRR and answer rate at every size | The method adds nothing over Scheirer et al. The contribution reduces to the propositions and the two laws |
@@ -373,6 +373,106 @@ reported in the limitations with its numbers.
 
 A different $k$ passing where $k=20$ fails does not rescue Step 2; it is reported as F1
 with a note.
+
+### 8.1 The Step 2 numbers, fixed before any embedding
+
+*Amendment of 2026-12-05.* Written and committed before any real embedding was computed.
+It replaces the first version of F3 ("answer rate below half that of the top-score
+threshold") with a sharper number against the top-1 margin, and pins every choice the
+pilot makes, so that none is made after a score has been seen.
+
+**The "too weak" number (F3).**
+
+- Gap test: $k=20$, $j=1$; it fires when $p_k\le 0.05$.
+- Margin baseline: it fires when $s_{(1)}-s_{(2)}>\tau$.
+- FRR target $f$: the gap test's realised FRR on development I-a at $N_0$, the fraction
+  of I-a rows on which it fires.
+- $\tau$: the smallest observed I-a margin at $N_0$ such that the fraction of I-a rows
+  with a margin strictly above it is at most $f$. This threshold is fitted on the same
+  nulls it is scored on, while the gap test is fitted on nothing, so the comparison
+  favours the baseline.
+- $\mathrm{AR}_{\text{gap}}$ and $\mathrm{AR}_{\text{margin}}$: the fraction of
+  answerable development questions (Category III, own haystack, $N_0$) on which each
+  method fires.
+- $\hat\rho=\mathrm{AR}_{\text{gap}}/\mathrm{AR}_{\text{margin}}$. **F3 holds if
+  $\hat\rho<0.80$.** If $\mathrm{AR}_{\text{margin}}=0$, F3 does not hold and
+  $\hat\rho$ is reported as undefined.
+- Interval: 95% percentile interval from 2,000 cluster-bootstrap resamples over
+  development question ids, with $f$ and $\tau$ recomputed in every resample. The
+  decision uses the point estimate. If the interval contains 0.80, the report says the
+  decision is not statistically clear.
+- Reported beside $\hat\rho$, with no decision attached:
+  - $\mathrm{AR}_{\text{gap}}-\mathrm{AR}_{\text{margin}}$, with its interval.
+  - The strict rates: fired, and the top item is evidence.
+  - The same comparison against a top-score threshold $s_{(1)}>\tau'$, matched the
+    same way. This was the comparator of the first F3.
+  - The margin threshold set to FRR 0.05 instead of the gap test's realised FRR.
+  - At $10\times$: the FRR and answer rate of the gap test, and those of the margin and
+    top-score thresholds carried over unchanged from $N_0$.
+
+Why 0.80: the gap test needs no labels and its FRR does not drift as memory grows. The
+margin needs a labelled calibration set and drifts (Proposition 3). That justifies giving
+up some answers at the one size where the baseline is calibrated, but not many. Losing
+more than one answer in five there counts as too weak.
+
+**Pilot protocol.**
+
+- *Data.* LongMemEval-S as pinned in `benchmarks/longmemeval/scripts/dataset.py`
+  (sha256 `d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442`),
+  verified on load. Only development questions and development haystacks are read.
+- *Split.* Each stratum is one question type with one abstention flag (abstention means
+  the id ends in `_abs`). Within each stratum, order ids by the SHA-256 hex digest of
+  `question_id`; the first $\lfloor 0.4\,n+0.5\rfloor$ are development. The id list is
+  committed with the results.
+- *Memory items.* One item per turn, with the text `f"{role.capitalize()}: {content}"`.
+  This is the line format of `format_session_text` in the repository's benchmark runner,
+  which stores whole sessions; this study scores single turns, as Section 7.3 assumes.
+  - Normalisation: strip, then collapse runs of whitespace to one space.
+  - Turns whose content is empty after normalisation are dropped.
+  - Within each constructed memory, exact duplicates of normalised text are kept once.
+- *Evidence.* Turns flagged `has_answer` inside an `answer_session_ids` session. For
+  the 21 questions with no such turn, every turn of their answer sessions. "Top item is
+  evidence" means its normalised text equals an evidence text.
+- *Encoder.*
+  - Model: `BAAI/bge-small-en-v1.5` at revision
+    `5c38ec7c405ec4b44b94cc5a9bb96e735b38267a`, through `sentence-transformers`.
+  - Settings: `max_seq_length` 512, float32, normalised embeddings.
+  - Queries carry the prefix `Represent this sentence for searching relevant
+    passages: `; items carry none.
+  - Score: cosine similarity, computed as the dot product of normalised vectors.
+  - Recorded in the manifest: device, library versions and embedding wall-clock time.
+  - Embeddings are cached outside git, keyed by model revision and the SHA-256 of the
+    exact input text.
+- *Category I-a.*
+  - Queries: every development question, abstention questions included.
+  - Each query is scored against 5 foreign development haystacks, drawn uniformly
+    without replacement from the eligible ones.
+  - Eligible: the haystack contains none of the query's answer sessions, and no turn
+    whose normalised text equals one of its evidence texts.
+  - Seed: `cell_rng("step2-ia", question_id)`.
+- *Category I-b.* Every answerable development question, scored against its own
+  haystack with its answer sessions removed and any remaining evidence-text turn
+  removed. $N_0$ only.
+- *Category III.* Every answerable development question against its own haystack.
+- *Sizes.*
+  - $N_0$ is the constructed memory itself, after deduplication.
+  - $10\times$ adds whole sessions, drawn in seeded random order from the union of
+    development-haystack sessions, until the deduplicated memory holds at least 10
+    times its $N_0$ item count.
+  - Excluded from the draw: every session of the query's own haystack and of the
+    target haystack, the query's answer sessions, and any session that contains one of
+    its evidence texts. For Category III the target haystack is the query's own.
+  - Seed: `cell_rng("step2-tenfold", category, question_id, haystack_id)`.
+- *Readings.* All at $k=20$ and $j=1$; bootstrap seed `cell_rng("step2-bootstrap")`.
+  - FRR on I-a at $\alpha\in\{0.01,0.05,0.10,0.20\}$, at $N_0$ and $10\times$, with 95%
+    cluster-bootstrap intervals (2,000 resamples over query ids).
+  - QQ plot of the I-a p-values against uniform, and the Kolmogorov–Smirnov distance.
+  - I-a against I-b at $N_0$. I-b counts as materially different if
+    $|\Delta\mathrm{FRR}|>0.02$ at $\alpha=0.05$, or if a two-sample KS test on the
+    p-values gives $p<0.01$.
+  - Answer rates, and the F3 comparison above.
+- *Decision rules.* F1 to F3 use I-a only. I-b never enters them, whatever the
+  comparison shows.
 
 ## 9. Build order
 
