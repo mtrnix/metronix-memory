@@ -98,10 +98,36 @@ def test_f2_needs_both_levels_below_point_six_alpha_at_n0() -> None:
     assert not f2_holds(_frr(0.029, 0.06, 0.0, 0.0))
 
 
+def _counts(gap: int, baseline: int) -> dict[str, int]:
+    return {"answer_fires_gap": gap, "answer_fires_baseline": baseline}
+
+
 def test_f3_holds_below_point_eight_and_not_when_undefined() -> None:
-    assert f3_holds(0.79)
-    assert not f3_holds(0.80)
-    assert not f3_holds(None)
+    assert f3_holds(_counts(79, 100))
+    assert not f3_holds(_counts(80, 100))
+    assert not f3_holds(_counts(5, 0))
+
+
+def test_f3_is_decided_from_counts_so_an_exact_tie_does_not_hold() -> None:
+    n = 188
+    answer_fired = np.arange(n) < 96
+    answer_stat = np.where(np.arange(n) < 120, 1.0, 0.0)
+
+    result = compare_matched(
+        np.zeros(10, bool), np.zeros(10), answer_fired, answer_stat, np.zeros(n, bool)
+    )
+
+    assert result["rho"] == 0.8
+    assert not f3_holds(result)
+
+
+def test_analyse_counts_undefined_p_values() -> None:
+    table = _synthetic_table()
+    table.top[0, 1:] = table.top[0, 1]
+
+    readings = analyse(table, resamples=50)
+
+    assert readings["undefined_p_values"] == 1
 
 
 def test_bootstrap_draws_are_reproducible_cluster_indices() -> None:

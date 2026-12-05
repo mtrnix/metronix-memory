@@ -11,6 +11,7 @@ from __future__ import annotations
 import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from fractions import Fraction
 from typing import Any
 
 import numpy as np
@@ -28,6 +29,7 @@ DECISION_ALPHAS = (0.05, 0.10)
 F1_FACTOR = 1.5
 F2_FACTOR = 0.6
 RHO_LIMIT = 0.80
+RHO_LIMIT_EXACT = Fraction(4, 5)
 RESAMPLES = 2_000
 IB_FRR_LIMIT = 0.02
 IB_KS_LEVEL = 0.01
@@ -66,14 +68,17 @@ def compare_matched(
     allowance = int(null_fired.sum()) if allowed is None else allowed
     tau = matched_threshold(null_stat, allowance)
     baseline_fired = answer_stat > tau
+    fires_gap, fires_baseline = int(answer_fired.sum()), int(baseline_fired.sum())
     ar_gap, ar_baseline = float(answer_fired.mean()), float(baseline_fired.mean())
     return {
         "gap_frr": float(null_fired.mean()),
         "tau": tau,
         "baseline_frr": float((null_stat > tau).mean()),
+        "answer_fires_gap": fires_gap,
+        "answer_fires_baseline": fires_baseline,
         "ar_gap": ar_gap,
         "ar_baseline": ar_baseline,
-        "rho": ratio(ar_gap, ar_baseline),
+        "rho": ratio(fires_gap, fires_baseline),
         "difference": ar_gap - ar_baseline,
         "strict_gap": float((answer_fired & answer_evidence).mean()),
         "strict_baseline": float((baseline_fired & answer_evidence).mean()),
@@ -90,8 +95,10 @@ def f2_holds(frr: Mapping[tuple[str, float], float]) -> bool:
     return all(frr[("N0", a)] < F2_FACTOR * a for a in DECISION_ALPHAS)
 
 
-def f3_holds(rho: float | None) -> bool:
-    return rho is not None and rho < RHO_LIMIT
+def f3_holds(comparison: Mapping[str, Any]) -> bool:
+    """``rho < 0.80``, decided exactly from the answer counts; undefined rho does not hold."""
+    gap, baseline = comparison["answer_fires_gap"], comparison["answer_fires_baseline"]
+    return bool(baseline > 0 and Fraction(gap, baseline) < RHO_LIMIT_EXACT)
 
 
 def bootstrap_draws(n_clusters: int, resamples: int, rng: np.random.Generator) -> IndexArray:
@@ -281,11 +288,10 @@ def uniformity(context: Context) -> Reading:
 
 def decisions(rates: Sequence[Reading], compared: Reading) -> Reading:
     frr = {(r["size"], r["alpha"]): r["rate"] for r in rates if r["category"] == "I-a"}
-    rho = compared["margin"]["rho"]
     return {
         "F1": f1_holds(frr),
         "F2": f2_holds(frr),
-        "F3": f3_holds(rho),
+        "F3": f3_holds(compared["margin"]),
         "F3_clear": not (
             compared["margin"]["rho_ci"][0] <= RHO_LIMIT <= compared["margin"]["rho_ci"][1]
         ),
@@ -303,4 +309,5 @@ def analyse(table: PilotTable, resamples: int = RESAMPLES) -> Reading:
         "uniformity": uniformity(context),
         "decisions": decisions(rates, compared),
         "clusters": len(context.clusters),
+        "undefined_p_values": int(np.isnan(context.p_value).sum()),
     }

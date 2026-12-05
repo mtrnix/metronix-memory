@@ -135,6 +135,8 @@ def _calibration_lines(readings: Reading) -> list[str]:
     ]
     return [
         *lines,
+        f"- Undefined p-values (spacings D2..Dk all zero), over every row: "
+        f"{readings['undefined_p_values']}. They count as not firing.",
         f"- I-b − I-a FRR at α = 0.05: {ib['frr_difference_005']:+.3f}; two-sample KS "
         f"p = {ib['ks_pvalue']:.3g}. Materially different: "
         f"{'**yes**' if ib['materially_different'] else 'no'} (rule: |Δ| > 0.02 or p < 0.01).",
