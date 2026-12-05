@@ -1,0 +1,19 @@
+{
+  "base_seed": 20261205,
+  "environment": {
+    "machine": "arm64",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.15",
+    "scipy": "1.17.1"
+  },
+  "git": {
+    "commit": "f7ceecbff60fb5f304d997f8df8032ca35fe921f",
+    "tracked_changes": false
+  },
+  "purpose": "replication of the two Step 1 criteria missed by the full run",
+  "verdicts": {
+    "capacity": "chance",
+    "checkpoint": "chance"
+  }
+}
