@@ -89,6 +89,11 @@ dev = [
     "respx>=0.21,<1",
     "backoff>=2.0,<3",
 ]
+research = [
+    "matplotlib>=3.10",
+    "numpy>=2.5.1",
+    "scipy>=1.17",
+]
 
 [project.scripts]
 metronix = "metronix.app:main"

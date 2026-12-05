@@ -1,4 +1,4 @@
-.PHONY: setup dev test lint migrate docker-up docker-down clean test-installer prepare-release eval eval-all eval-save eval-compare eval-history memory-eval grid-search graph-rebuild graph-rebuild-dry graph-process bench-lme-setup bench-lme-smoke bench-lme bench-watch uninstall
+.PHONY: setup dev test lint migrate docker-up docker-down clean test-installer prepare-release eval eval-all eval-save eval-compare eval-history memory-eval grid-search graph-rebuild graph-rebuild-dry graph-process bench-lme-setup bench-lme-smoke bench-lme bench-watch uninstall research-check research-step1
 
 setup:
 	python -m venv .venv
@@ -24,6 +24,14 @@ format:
 
 typecheck:
 	.venv/bin/mypy src/metronix/
+
+research-check:
+	.venv/bin/ruff check research/ tests/unit/research/
+	.venv/bin/ruff format --check research/ tests/unit/research/
+	.venv/bin/mypy --config-file research/mypy.ini research/
+
+research-step1:
+	.venv/bin/python -m research.abstention.experiments.step1_synthetic
 
 migrate:
 	.venv/bin/alembic upgrade head
