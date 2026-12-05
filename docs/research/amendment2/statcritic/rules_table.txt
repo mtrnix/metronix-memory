@@ -1,0 +1,78 @@
+
+=== raw_A_199509.npz
+  case             theory  (both <=0.075)           | prereg  (<=0.075 / <=0.090)      | correct.[0.025,0.080] both       | F1/F2 window [0.030,0.075] both  | [0.025,0.075] both              
+  cond p*=0.050    0.994 (3 scorers 0.98-0.99)      | 0.999 (3 scorers 1.00-1.00)      | 0.998 (3 scorers 0.99-1.00)      | 0.982 (3 scorers 0.95-0.98)      | 0.993 (3 scorers 0.98-0.99)     
+  cond p*=0.075    0.345 (3 scorers 0.04-0.34)      | 0.490 (3 scorers 0.12-0.49)      | 0.557 (3 scorers 0.17-0.56)      | 0.345 (3 scorers 0.04-0.34)      | 0.345 (3 scorers 0.04-0.34)     
+  cond p*=0.090    0.036 (3 scorers 0.00-0.04)      | 0.066 (3 scorers 0.00-0.07)      | 0.093 (3 scorers 0.00-0.09)      | 0.036 (3 scorers 0.00-0.04)      | 0.036 (3 scorers 0.00-0.04)     
+  cond p*=0.020    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.062 (3 scorers 0.00-0.06)      | 0.007 (3 scorers 0.00-0.01)      | 0.062 (3 scorers 0.00-0.06)     
+  cond p*=0.025    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.312 (3 scorers 0.03-0.31)      | 0.067 (3 scorers 0.00-0.07)      | 0.312 (3 scorers 0.03-0.31)     
+  cal sidak        0.977 (3 scorers 0.93-0.98)      | 0.992 (3 scorers 0.98-0.99)      | 0.855 (3 scorers 0.62-0.85)      | 0.704 (3 scorers 0.35-0.70)      | 0.843 (3 scorers 0.60-0.84)     
+  cal oracle_dev   0.915 (3 scorers 0.77-0.91)      | 0.964 (3 scorers 0.90-0.96)      | 0.909 (3 scorers 0.75-0.91)      | 0.800 (3 scorers 0.51-0.80)      | 0.874 (3 scorers 0.67-0.87)     
+  cal bias_0.09    0.135 (3 scorers 0.00-0.13)      | 0.169 (3 scorers 0.00-0.17)      | 0.205 (3 scorers 0.01-0.21)      | 0.132 (3 scorers 0.00-0.13)      | 0.134 (3 scorers 0.00-0.13)     
+  cal bias_0.02    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.128 (3 scorers 0.00-0.13)      | 0.029 (3 scorers 0.00-0.03)      | 0.128 (3 scorers 0.00-0.13)     
+  bias only at 100x (10x at 0.05, 100x at 0.09): theory 0.102, prereg 0.494, correct.[0.025,0.080] both 0.188, F1/F2 window [0.030,0.075] both 0.099, [0.025,0.075] both 0.101
+
+=== raw_A_87631.npz
+  case             theory  (both <=0.075)           | prereg  (<=0.075 / <=0.090)      | correct.[0.025,0.080] both       | F1/F2 window [0.030,0.075] both  | [0.025,0.075] both              
+  cond p*=0.050    0.985 (3 scorers 0.95-0.98)      | 0.998 (3 scorers 1.00-1.00)      | 0.992 (3 scorers 0.98-0.99)      | 0.957 (3 scorers 0.88-0.96)      | 0.981 (3 scorers 0.94-0.98)     
+  cond p*=0.075    0.339 (3 scorers 0.04-0.34)      | 0.473 (3 scorers 0.11-0.47)      | 0.545 (3 scorers 0.16-0.54)      | 0.339 (3 scorers 0.04-0.34)      | 0.339 (3 scorers 0.04-0.34)     
+  cond p*=0.090    0.038 (3 scorers 0.00-0.04)      | 0.071 (3 scorers 0.00-0.07)      | 0.100 (3 scorers 0.00-0.10)      | 0.038 (3 scorers 0.00-0.04)      | 0.038 (3 scorers 0.00-0.04)     
+  cond p*=0.020    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.073 (3 scorers 0.00-0.07)      | 0.007 (3 scorers 0.00-0.01)      | 0.073 (3 scorers 0.00-0.07)     
+  cond p*=0.025    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.315 (3 scorers 0.03-0.32)      | 0.078 (3 scorers 0.00-0.08)      | 0.315 (3 scorers 0.03-0.32)     
+  cal sidak        0.973 (3 scorers 0.92-0.97)      | 0.992 (3 scorers 0.98-0.99)      | 0.830 (3 scorers 0.57-0.83)      | 0.686 (3 scorers 0.32-0.69)      | 0.817 (3 scorers 0.54-0.82)     
+  cal oracle_dev   0.893 (3 scorers 0.71-0.89)      | 0.953 (3 scorers 0.87-0.95)      | 0.897 (3 scorers 0.72-0.90)      | 0.768 (3 scorers 0.45-0.77)      | 0.847 (3 scorers 0.61-0.85)     
+  cal bias_0.09    0.137 (3 scorers 0.00-0.14)      | 0.177 (3 scorers 0.01-0.18)      | 0.213 (3 scorers 0.01-0.21)      | 0.135 (3 scorers 0.00-0.13)      | 0.136 (3 scorers 0.00-0.14)     
+  cal bias_0.02    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.136 (3 scorers 0.00-0.14)      | 0.037 (3 scorers 0.00-0.04)      | 0.136 (3 scorers 0.00-0.14)     
+  bias only at 100x (10x at 0.05, 100x at 0.09): theory 0.140, prereg 0.519, correct.[0.025,0.080] both 0.237, F1/F2 window [0.030,0.075] both 0.136, [0.025,0.075] both 0.140
+
+=== raw_B_199509.npz
+  case             theory  (both <=0.075)           | prereg  (<=0.075 / <=0.090)      | correct.[0.025,0.080] both       | F1/F2 window [0.030,0.075] both  | [0.025,0.075] both              
+  cond p*=0.050    0.984 (3 scorers 0.95-0.98)      | 0.993 (3 scorers 0.98-0.99)      | 0.991 (3 scorers 0.97-0.99)      | 0.960 (3 scorers 0.88-0.96)      | 0.979 (3 scorers 0.94-0.98)     
+  cond p*=0.075    0.402 (3 scorers 0.06-0.40)      | 0.498 (3 scorers 0.12-0.50)      | 0.577 (3 scorers 0.19-0.58)      | 0.402 (3 scorers 0.06-0.40)      | 0.402 (3 scorers 0.06-0.40)     
+  cond p*=0.090    0.078 (3 scorers 0.00-0.08)      | 0.116 (3 scorers 0.00-0.12)      | 0.157 (3 scorers 0.00-0.16)      | 0.078 (3 scorers 0.00-0.08)      | 0.078 (3 scorers 0.00-0.08)     
+  cond p*=0.020    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.135 (3 scorers 0.00-0.14)      | 0.033 (3 scorers 0.00-0.03)      | 0.135 (3 scorers 0.00-0.14)     
+  cond p*=0.025    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.381 (3 scorers 0.06-0.38)      | 0.154 (3 scorers 0.00-0.15)      | 0.381 (3 scorers 0.06-0.38)     
+  cal sidak        0.941 (3 scorers 0.83-0.94)      | 0.942 (3 scorers 0.84-0.94)      | 0.598 (3 scorers 0.21-0.60)      | 0.439 (3 scorers 0.08-0.44)      | 0.572 (3 scorers 0.19-0.57)     
+  cal oracle_dev   0.879 (3 scorers 0.68-0.88)      | 0.923 (3 scorers 0.79-0.92)      | 0.862 (3 scorers 0.64-0.86)      | 0.746 (3 scorers 0.42-0.75)      | 0.820 (3 scorers 0.55-0.82)     
+  cal bias_0.09    0.253 (3 scorers 0.02-0.25)      | 0.289 (3 scorers 0.02-0.29)      | 0.295 (3 scorers 0.03-0.29)      | 0.218 (3 scorers 0.01-0.22)      | 0.230 (3 scorers 0.01-0.23)     
+  cal bias_0.02    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.189 (3 scorers 0.01-0.19)      | 0.092 (3 scorers 0.00-0.09)      | 0.189 (3 scorers 0.01-0.19)     
+  bias only at 100x (10x at 0.05, 100x at 0.09): theory 0.135, prereg 0.509, correct.[0.025,0.080] both 0.240, F1/F2 window [0.030,0.075] both 0.124, [0.025,0.075] both 0.133
+
+=== raw_B_87631.npz
+  case             theory  (both <=0.075)           | prereg  (<=0.075 / <=0.090)      | correct.[0.025,0.080] both       | F1/F2 window [0.030,0.075] both  | [0.025,0.075] both              
+  cond p*=0.050    0.973 (3 scorers 0.92-0.97)      | 0.990 (3 scorers 0.97-0.99)      | 0.983 (3 scorers 0.95-0.98)      | 0.931 (3 scorers 0.81-0.93)      | 0.964 (3 scorers 0.90-0.96)     
+  cond p*=0.075    0.397 (3 scorers 0.06-0.40)      | 0.502 (3 scorers 0.13-0.50)      | 0.565 (3 scorers 0.18-0.56)      | 0.397 (3 scorers 0.06-0.40)      | 0.397 (3 scorers 0.06-0.40)     
+  cond p*=0.090    0.072 (3 scorers 0.00-0.07)      | 0.110 (3 scorers 0.00-0.11)      | 0.158 (3 scorers 0.00-0.16)      | 0.072 (3 scorers 0.00-0.07)      | 0.072 (3 scorers 0.00-0.07)     
+  cond p*=0.020    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.134 (3 scorers 0.00-0.13)      | 0.029 (3 scorers 0.00-0.03)      | 0.134 (3 scorers 0.00-0.13)     
+  cond p*=0.025    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.367 (3 scorers 0.05-0.37)      | 0.140 (3 scorers 0.00-0.14)      | 0.367 (3 scorers 0.05-0.37)     
+  cal sidak        0.950 (3 scorers 0.86-0.95)      | 0.953 (3 scorers 0.86-0.95)      | 0.583 (3 scorers 0.20-0.58)      | 0.421 (3 scorers 0.07-0.42)      | 0.561 (3 scorers 0.18-0.56)     
+  cal oracle_dev   0.884 (3 scorers 0.69-0.88)      | 0.929 (3 scorers 0.80-0.93)      | 0.848 (3 scorers 0.61-0.85)      | 0.724 (3 scorers 0.38-0.72)      | 0.810 (3 scorers 0.53-0.81)     
+  cal bias_0.09    0.250 (3 scorers 0.02-0.25)      | 0.284 (3 scorers 0.02-0.28)      | 0.292 (3 scorers 0.02-0.29)      | 0.207 (3 scorers 0.01-0.21)      | 0.223 (3 scorers 0.01-0.22)     
+  cal bias_0.02    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.193 (3 scorers 0.01-0.19)      | 0.088 (3 scorers 0.00-0.09)      | 0.193 (3 scorers 0.01-0.19)     
+  bias only at 100x (10x at 0.05, 100x at 0.09): theory 0.154, prereg 0.522, correct.[0.025,0.080] both 0.257, F1/F2 window [0.030,0.075] both 0.143, [0.025,0.075] both 0.153
+
+=== raw_S_199509.npz
+  case             theory  (both <=0.075)           | prereg  (<=0.075 / <=0.090)      | correct.[0.025,0.080] both       | F1/F2 window [0.030,0.075] both  | [0.025,0.075] both              
+  cond p*=0.050    0.980 (3 scorers 0.94-0.98)      | 0.992 (3 scorers 0.98-0.99)      | 0.986 (3 scorers 0.96-0.99)      | 0.941 (3 scorers 0.83-0.94)      | 0.972 (3 scorers 0.92-0.97)     
+  cond p*=0.075    0.443 (3 scorers 0.09-0.44)      | 0.526 (3 scorers 0.15-0.53)      | 0.608 (3 scorers 0.22-0.61)      | 0.443 (3 scorers 0.09-0.44)      | 0.443 (3 scorers 0.09-0.44)     
+  cond p*=0.090    0.094 (3 scorers 0.00-0.09)      | 0.133 (3 scorers 0.00-0.13)      | 0.196 (3 scorers 0.01-0.20)      | 0.094 (3 scorers 0.00-0.09)      | 0.094 (3 scorers 0.00-0.09)     
+  cond p*=0.020    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.130 (3 scorers 0.00-0.13)      | 0.033 (3 scorers 0.00-0.03)      | 0.130 (3 scorers 0.00-0.13)     
+  cond p*=0.025    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.369 (3 scorers 0.05-0.37)      | 0.143 (3 scorers 0.00-0.14)      | 0.369 (3 scorers 0.05-0.37)     
+  cal sidak        0.785 (3 scorers 0.48-0.79)      | 0.785 (3 scorers 0.48-0.79)      | 0.539 (3 scorers 0.16-0.54)      | 0.365 (3 scorers 0.05-0.36)      | 0.476 (3 scorers 0.11-0.48)     
+  cal oracle_dev   0.877 (3 scorers 0.67-0.88)      | 0.920 (3 scorers 0.78-0.92)      | 0.849 (3 scorers 0.61-0.85)      | 0.730 (3 scorers 0.39-0.73)      | 0.808 (3 scorers 0.53-0.81)     
+  cal bias_0.09    0.289 (3 scorers 0.02-0.29)      | 0.323 (3 scorers 0.03-0.32)      | 0.340 (3 scorers 0.04-0.34)      | 0.244 (3 scorers 0.01-0.24)      | 0.266 (3 scorers 0.02-0.27)     
+  cal bias_0.02    0.999 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.181 (3 scorers 0.01-0.18)      | 0.091 (3 scorers 0.00-0.09)      | 0.181 (3 scorers 0.01-0.18)     
+  bias only at 100x (10x at 0.05, 100x at 0.09): theory 0.165, prereg 0.538, correct.[0.025,0.080] both 0.271, F1/F2 window [0.030,0.075] both 0.148, [0.025,0.075] both 0.162
+
+=== raw_S_87631.npz
+  case             theory  (both <=0.075)           | prereg  (<=0.075 / <=0.090)      | correct.[0.025,0.080] both       | F1/F2 window [0.030,0.075] both  | [0.025,0.075] both              
+  cond p*=0.050    0.982 (3 scorers 0.95-0.98)      | 0.993 (3 scorers 0.98-0.99)      | 0.988 (3 scorers 0.96-0.99)      | 0.940 (3 scorers 0.83-0.94)      | 0.973 (3 scorers 0.92-0.97)     
+  cond p*=0.075    0.407 (3 scorers 0.07-0.41)      | 0.499 (3 scorers 0.12-0.50)      | 0.569 (3 scorers 0.18-0.57)      | 0.407 (3 scorers 0.07-0.41)      | 0.407 (3 scorers 0.07-0.41)     
+  cond p*=0.090    0.084 (3 scorers 0.00-0.08)      | 0.128 (3 scorers 0.00-0.13)      | 0.166 (3 scorers 0.00-0.17)      | 0.084 (3 scorers 0.00-0.08)      | 0.084 (3 scorers 0.00-0.08)     
+  cond p*=0.020    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.138 (3 scorers 0.00-0.14)      | 0.031 (3 scorers 0.00-0.03)      | 0.138 (3 scorers 0.00-0.14)     
+  cond p*=0.025    1.000 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.367 (3 scorers 0.05-0.37)      | 0.147 (3 scorers 0.00-0.15)      | 0.367 (3 scorers 0.05-0.37)     
+  cal sidak        0.793 (3 scorers 0.50-0.79)      | 0.793 (3 scorers 0.50-0.79)      | 0.547 (3 scorers 0.16-0.55)      | 0.371 (3 scorers 0.05-0.37)      | 0.486 (3 scorers 0.11-0.49)     
+  cal oracle_dev   0.870 (3 scorers 0.66-0.87)      | 0.921 (3 scorers 0.78-0.92)      | 0.842 (3 scorers 0.60-0.84)      | 0.716 (3 scorers 0.37-0.72)      | 0.798 (3 scorers 0.51-0.80)     
+  cal bias_0.09    0.244 (3 scorers 0.01-0.24)      | 0.282 (3 scorers 0.02-0.28)      | 0.280 (3 scorers 0.02-0.28)      | 0.205 (3 scorers 0.01-0.21)      | 0.217 (3 scorers 0.01-0.22)     
+  cal bias_0.02    0.999 (3 scorers 1.00-1.00)      | 1.000 (3 scorers 1.00-1.00)      | 0.202 (3 scorers 0.01-0.20)      | 0.102 (3 scorers 0.00-0.10)      | 0.201 (3 scorers 0.01-0.20)     
+  bias only at 100x (10x at 0.05, 100x at 0.09): theory 0.154, prereg 0.519, correct.[0.025,0.080] both 0.260, F1/F2 window [0.030,0.075] both 0.142, [0.025,0.075] both 0.153

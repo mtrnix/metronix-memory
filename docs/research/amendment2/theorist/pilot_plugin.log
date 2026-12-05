@@ -1,0 +1,20 @@
+alpha0  tau     obsN0   predN0(mle)  obs10x  pred10x_nested(mle) pred10x_rowonly(mle) pred10x_nested(gapsig) ceiling
+0.005  0.7772  0.0050  0.0315       0.0342  0.2102              0.1276               0.2270               0.0491
+0.009  0.7562  0.0090  0.0454       0.0905  0.2750              0.1718               0.2932               0.0869
+0.020  0.7422  0.0201  0.0586       0.1307  0.3272              0.2097               0.3460               0.1838
+0.050  0.7084  0.0503  0.1111       0.2824  0.4845              0.3352               0.5040               0.4028
+0.100  0.6850  0.1005  0.1742       0.4372  0.6139              0.4525               0.6325               0.6533
+0.200  0.6600  0.2000  0.2750       0.6231  0.7482              0.5940               0.7633               0.8926
+
+Model-implied (mle plug-in, nested pool) FRR at m for thresholds set at N0 by the plug-in itself
+m=  1: uncorrected tau1=0.7509 FRR=0.0500 (ceiling 0.0500); Sidak tau_m=0.7509 (alpha_m=0.05000) FRR=0.0500; hetero-exact tau*=0.7509
+m= 10: uncorrected tau1=0.7509 FRR=0.2938 (ceiling 0.4013); Sidak tau_m=0.8974 (alpha_m=0.00512) FRR=0.0441; hetero-exact tau*=0.8875
+m=100: uncorrected tau1=0.7509 FRR=0.6237 (ceiling 0.9941); Sidak tau_m=1.0722 (alpha_m=0.00051) FRR=0.0347; hetero-exact tau*=1.0344
+
+Empirical Sidak tau_10 (quantile of 995 N0 maxima at 1-0.00512) = 0.7758: N0 fires 6, FRR_N0 0.0060, FRR_10x 0.0402
+III N0  tau1(emp a=.05)    tau=0.7084 fire 0.553 strict 0.319
+III N0  tau10(emp Sidak)   tau=0.7758 fire 0.234 strict 0.128
+III N0  tau100(plug-in)    tau=1.0722 fire 0.000 strict 0.000
+III 10x tau1(emp a=.05)    tau=0.7084 fire 0.617 strict 0.298
+III 10x tau10(emp Sidak)   tau=0.7758 fire 0.266 strict 0.128
+III 10x tau100(plug-in)    tau=1.0722 fire 0.000 strict 0.000

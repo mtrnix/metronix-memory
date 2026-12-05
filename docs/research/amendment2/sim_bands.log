@@ -1,0 +1,64 @@
+
+===== alpha 0.05, reps 1000
+ref: GEV xi=-0.10, sd_b 0.0435, finite pool   H m=  1: true 0.0511±0.0068  obs sd 0.0101  obs pct 0.5/2.5/50/97.5/99.5 = 0.0292 0.0332 0.0512 0.0724 0.0791  dev-predicted (U-stat) nan
+ref: GEV xi=-0.10, sd_b 0.0435, finite pool   H m= 10: true 0.0429±0.0095  obs sd 0.0119  obs pct 0.5/2.5/50/97.5/99.5 = 0.0173 0.0226 0.0425 0.0684 0.0837  dev-predicted (U-stat) 0.0415
+ref: GEV xi=-0.10, sd_b 0.0435, finite pool   H m=100: true 0.0413±0.0140  obs sd 0.0159  obs pct 0.5/2.5/50/97.5/99.5 = 0.0080 0.0139 0.0412 0.0771 0.0917  dev-predicted (U-stat) 0.0348
+                                              U m= 10: obs mean 0.2671; pred 0.2661; obs-pred sd 0.0277; 99% [-0.0633, +0.0683]
+                                              U m=100: obs mean 0.6723; pred 0.6516; obs-pred sd 0.0343; 99% [-0.0652, +0.1074]
+GEV xi=-0.10, sd_b 0.0435, iid                H m=  1: true 0.0511±0.0068  obs sd 0.0101  obs pct 0.5/2.5/50/97.5/99.5 = 0.0292 0.0332 0.0512 0.0724 0.0791  dev-predicted (U-stat) nan
+GEV xi=-0.10, sd_b 0.0435, iid                H m= 10: true 0.0429±0.0095  obs sd 0.0119  obs pct 0.5/2.5/50/97.5/99.5 = 0.0173 0.0226 0.0425 0.0684 0.0837  dev-predicted (U-stat) 0.0415
+GEV xi=-0.10, sd_b 0.0435, iid                H m=100: true 0.0373±0.0128  obs sd 0.0147  obs pct 0.5/2.5/50/97.5/99.5 = 0.0066 0.0119 0.0365 0.0711 0.0844  dev-predicted (U-stat) 0.0348
+                                              U m= 10: obs mean 0.2671; pred 0.2661; obs-pred sd 0.0277; 99% [-0.0633, +0.0683]
+                                              U m=100: obs mean 0.6511; pred 0.6516; obs-pred sd 0.0348; 99% [-0.0917, +0.0853]
+Gumbel, sd_b 0.0435, finite pool              H m=  1: true 0.0506±0.0061  obs sd 0.0096  obs pct 0.5/2.5/50/97.5/99.5 = 0.0279 0.0326 0.0498 0.0704 0.0777  dev-predicted (U-stat) nan
+Gumbel, sd_b 0.0435, finite pool              H m= 10: true 0.0463±0.0074  obs sd 0.0100  obs pct 0.5/2.5/50/97.5/99.5 = 0.0246 0.0279 0.0465 0.0671 0.0758  dev-predicted (U-stat) 0.0454
+Gumbel, sd_b 0.0435, finite pool              H m=100: true 0.0517±0.0127  obs sd 0.0147  obs pct 0.5/2.5/50/97.5/99.5 = 0.0199 0.0266 0.0512 0.0837 0.0917  dev-predicted (U-stat) 0.0435
+                                              U m= 10: obs mean 0.2856; pred 0.2853; obs-pred sd 0.0266; 99% [-0.0659, +0.0693]
+                                              U m=100: obs mean 0.7689; pred 0.7458; obs-pred sd 0.0309; 99% [-0.0575, +0.0993]
+GEV xi=-0.10, homogeneous, finite pool        H m=  1: true 0.0500±0.0011  obs sd 0.0055  obs pct 0.5/2.5/50/97.5/99.5 = 0.0365 0.0392 0.0492 0.0605 0.0645  dev-predicted (U-stat) nan
+GEV xi=-0.10, homogeneous, finite pool        H m= 10: true 0.0502±0.0033  obs sd 0.0065  obs pct 0.5/2.5/50/97.5/99.5 = 0.0352 0.0379 0.0498 0.0625 0.0684  dev-predicted (U-stat) 0.0499
+GEV xi=-0.10, homogeneous, finite pool        H m=100: true 0.0582±0.0124  obs sd 0.0134  obs pct 0.5/2.5/50/97.5/99.5 = 0.0279 0.0346 0.0571 0.0857 0.0970  dev-predicted (U-stat) 0.0481
+                                              U m= 10: obs mean 0.4013; pred 0.4012; obs-pred sd 0.0144; 99% [-0.0360, +0.0366]
+                                              U m=100: obs mean 0.9972; pred 0.9941; obs-pred sd 0.0019; 99% [-0.0018, +0.0084]
+GEV xi=-0.10, sd_b x1.5, finite pool          H m=  1: true 0.0509±0.0091  obs sd 0.0128  obs pct 0.5/2.5/50/97.5/99.5 = 0.0226 0.0299 0.0498 0.0771 0.0904  dev-predicted (U-stat) nan
+GEV xi=-0.10, sd_b x1.5, finite pool          H m= 10: true 0.0341±0.0114  obs sd 0.0141  obs pct 0.5/2.5/50/97.5/99.5 = 0.0053 0.0100 0.0332 0.0645 0.0711  dev-predicted (U-stat) 0.0332
+GEV xi=-0.10, sd_b x1.5, finite pool          H m=100: true 0.0292±0.0141  obs sd 0.0164  obs pct 0.5/2.5/50/97.5/99.5 = 0.0007 0.0046 0.0272 0.0664 0.0804  dev-predicted (U-stat) 0.0258
+                                              U m= 10: obs mean 0.2014; pred 0.2007; obs-pred sd 0.0279; 99% [-0.0649, +0.0753]
+                                              U m=100: obs mean 0.4675; pred 0.4511; obs-pred sd 0.0408; 99% [-0.0890, +0.1128]
+GEV xi=-0.10, t4 queries, finite pool         H m=  1: true 0.0510±0.0079  obs sd 0.0115  obs pct 0.5/2.5/50/97.5/99.5 = 0.0246 0.0299 0.0505 0.0731 0.0804  dev-predicted (U-stat) nan
+GEV xi=-0.10, t4 queries, finite pool         H m= 10: true 0.0299±0.0168  obs sd 0.0178  obs pct 0.5/2.5/50/97.5/99.5 = 0.0000 0.0007 0.0286 0.0658 0.0744  dev-predicted (U-stat) 0.0288
+GEV xi=-0.10, t4 queries, finite pool         H m=100: true 0.0238±0.0186  obs sd 0.0195  obs pct 0.5/2.5/50/97.5/99.5 = 0.0000 0.0000 0.0186 0.0664 0.0824  dev-predicted (U-stat) 0.0206
+                                              U m= 10: obs mean 0.2562; pred 0.2567; obs-pred sd 0.0262; 99% [-0.0602, +0.0657]
+                                              U m=100: obs mean 0.7157; pred 0.6925; obs-pred sd 0.0322; 99% [-0.0626, +0.0982]
+
+===== alpha 0.1, reps 1000
+ref: GEV xi=-0.10, sd_b 0.0435, finite pool   H m=  1: true 0.1007±0.0110  obs sd 0.0155  obs pct 0.5/2.5/50/97.5/99.5 = 0.0671 0.0724 0.0997 0.1336 0.1522  dev-predicted (U-stat) nan
+ref: GEV xi=-0.10, sd_b 0.0435, finite pool   H m= 10: true 0.0784±0.0144  obs sd 0.0176  obs pct 0.5/2.5/50/97.5/99.5 = 0.0405 0.0458 0.0771 0.1163 0.1269  dev-predicted (U-stat) 0.0773
+ref: GEV xi=-0.10, sd_b 0.0435, finite pool   H m=100: true 0.0708±0.0197  obs sd 0.0225  obs pct 0.5/2.5/50/97.5/99.5 = 0.0199 0.0292 0.0691 0.1196 0.1369  dev-predicted (U-stat) 0.0628
+                                              U m= 10: obs mean 0.4218; pred 0.4225; obs-pred sd 0.0313; 99% [-0.0797, +0.0816]
+                                              U m=100: obs mean 0.8193; pred 0.8050; obs-pred sd 0.0287; 99% [-0.0515, +0.0859]
+GEV xi=-0.10, sd_b 0.0435, iid                H m=  1: true 0.1007±0.0110  obs sd 0.0155  obs pct 0.5/2.5/50/97.5/99.5 = 0.0671 0.0724 0.0997 0.1336 0.1522  dev-predicted (U-stat) nan
+GEV xi=-0.10, sd_b 0.0435, iid                H m= 10: true 0.0784±0.0144  obs sd 0.0176  obs pct 0.5/2.5/50/97.5/99.5 = 0.0405 0.0458 0.0771 0.1163 0.1269  dev-predicted (U-stat) 0.0773
+GEV xi=-0.10, sd_b 0.0435, iid                H m=100: true 0.0644±0.0182  obs sd 0.0209  obs pct 0.5/2.5/50/97.5/99.5 = 0.0186 0.0252 0.0625 0.1110 0.1276  dev-predicted (U-stat) 0.0628
+                                              U m= 10: obs mean 0.4218; pred 0.4225; obs-pred sd 0.0313; 99% [-0.0797, +0.0816]
+                                              U m=100: obs mean 0.8029; pred 0.8050; obs-pred sd 0.0292; 99% [-0.0728, +0.0674]
+Gumbel, sd_b 0.0435, finite pool              H m=  1: true 0.1006±0.0100  obs sd 0.0148  obs pct 0.5/2.5/50/97.5/99.5 = 0.0671 0.0724 0.1003 0.1309 0.1402  dev-predicted (U-stat) nan
+Gumbel, sd_b 0.0435, finite pool              H m= 10: true 0.0862±0.0119  obs sd 0.0154  obs pct 0.5/2.5/50/97.5/99.5 = 0.0485 0.0578 0.0857 0.1189 0.1329  dev-predicted (U-stat) 0.0854
+Gumbel, sd_b 0.0435, finite pool              H m=100: true 0.0949±0.0180  obs sd 0.0204  obs pct 0.5/2.5/50/97.5/99.5 = 0.0465 0.0585 0.0944 0.1382 0.1469  dev-predicted (U-stat) 0.0828
+                                              U m= 10: obs mean 0.4424; pred 0.4433; obs-pred sd 0.0306; 99% [-0.0773, +0.0737]
+                                              U m=100: obs mean 0.8854; pred 0.8700; obs-pred sd 0.0236; 99% [-0.0433, +0.0740]
+GEV xi=-0.10, homogeneous, finite pool        H m=  1: true 0.1000±0.0015  obs sd 0.0076  obs pct 0.5/2.5/50/97.5/99.5 = 0.0791 0.0850 0.0997 0.1143 0.1203  dev-predicted (U-stat) nan
+GEV xi=-0.10, homogeneous, finite pool        H m= 10: true 0.1002±0.0047  obs sd 0.0088  obs pct 0.5/2.5/50/97.5/99.5 = 0.0804 0.0831 0.0997 0.1170 0.1243  dev-predicted (U-stat) 0.0999
+GEV xi=-0.10, homogeneous, finite pool        H m=100: true 0.1151±0.0162  obs sd 0.0179  obs pct 0.5/2.5/50/97.5/99.5 = 0.0704 0.0804 0.1143 0.1495 0.1641  dev-predicted (U-stat) 0.0985
+                                              U m= 10: obs mean 0.6517; pred 0.6513; obs-pred sd 0.0137; 99% [-0.0347, +0.0331]
+                                              U m=100: obs mean 1.0000; pred 1.0000; obs-pred sd 0.0001; 99% [-0.0006, +0.0001]
+GEV xi=-0.10, sd_b x1.5, finite pool          H m=  1: true 0.1011±0.0137  obs sd 0.0193  obs pct 0.5/2.5/50/97.5/99.5 = 0.0605 0.0684 0.0997 0.1415 0.1515  dev-predicted (U-stat) nan
+GEV xi=-0.10, sd_b x1.5, finite pool          H m= 10: true 0.0603±0.0165  obs sd 0.0201  obs pct 0.5/2.5/50/97.5/99.5 = 0.0206 0.0266 0.0578 0.1043 0.1170  dev-predicted (U-stat) 0.0593
+GEV xi=-0.10, sd_b x1.5, finite pool          H m=100: true 0.0465±0.0201  obs sd 0.0229  obs pct 0.5/2.5/50/97.5/99.5 = 0.0033 0.0080 0.0449 0.1003 0.1143  dev-predicted (U-stat) 0.0426
+                                              U m= 10: obs mean 0.3285; pred 0.3281; obs-pred sd 0.0339; 99% [-0.0844, +0.0866]
+                                              U m=100: obs mean 0.6296; pred 0.6156; obs-pred sd 0.0387; 99% [-0.1028, +0.1179]
+GEV xi=-0.10, t4 queries, finite pool         H m=  1: true 0.1005±0.0110  obs sd 0.0157  obs pct 0.5/2.5/50/97.5/99.5 = 0.0651 0.0731 0.1003 0.1322 0.1495  dev-predicted (U-stat) nan
+GEV xi=-0.10, t4 queries, finite pool         H m= 10: true 0.0590±0.0233  obs sd 0.0252  obs pct 0.5/2.5/50/97.5/99.5 = 0.0060 0.0140 0.0571 0.1096 0.1270  dev-predicted (U-stat) 0.0584
+GEV xi=-0.10, t4 queries, finite pool         H m=100: true 0.0393±0.0299  obs sd 0.0316  obs pct 0.5/2.5/50/97.5/99.5 = 0.0000 0.0000 0.0352 0.1103 0.1435  dev-predicted (U-stat) 0.0354
+                                              U m= 10: obs mean 0.4391; pred 0.4381; obs-pred sd 0.0301; 99% [-0.0755, +0.0824]
+                                              U m=100: obs mean 0.8703; pred 0.8558; obs-pred sd 0.0252; 99% [-0.0494, +0.0773]

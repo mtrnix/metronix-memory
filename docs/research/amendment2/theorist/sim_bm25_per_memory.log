@@ -1,0 +1,6 @@
+
+[per-memory statistics] calibration pairs 100000, evaluation pairs 10000
+  tau_1            tau=  7.733  N0 rate (200k fresh pairs) 0.04911 | 10x FRR 0.5515 (se 0.0050) ceiling 0.3956 | 100x FRR 0.9998 (se 0.0001) ceiling 0.9935
+  tau_10(Sidak)    tau=  9.513  N0 rate (200k fresh pairs) 0.00494 | 10x FRR 0.1798 (se 0.0038) ceiling 0.0483 | 100x FRR 0.8922 (se 0.0031) ceiling 0.3906
+  tau_100(Sidak)   tau= 11.310  N0 rate (200k fresh pairs) 0.00056 | 10x FRR 0.0348 (se 0.0018) ceiling 0.0056 | 100x FRR 0.4126 (se 0.0049) ceiling 0.0545
+  mean top score: N0 5.068, 10x 8.245, 100x 11.172

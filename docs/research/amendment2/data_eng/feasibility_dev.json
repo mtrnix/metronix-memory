@@ -1,0 +1,82 @@
+{
+  "dev_questions": 199,
+  "dev_sessions": 8666,
+  "dev_distinct_texts": 87631,
+  "dev_turns_in_distinct_sessions": 90045,
+  "texts_per_session": 10.112047080544658,
+  "load_seconds": 2.8,
+  "eligible_foreign": {
+    "total_pairs": 39316,
+    "min": 194,
+    "median": 198,
+    "max": 198
+  },
+  "session_multiplicity": {
+    "slots": 9488,
+    "distinct": 8666,
+    "hist": {
+      "1": 7884,
+      "2": 744,
+      "3": 37,
+      "5": 1
+    },
+    "shared_sessions": 782,
+    "shared_slot_fraction": 0.16905564924114672,
+    "shared_session_fraction": 0.09023771059312255,
+    "mean_len_native_slot": 10.331787521079258,
+    "mean_len_pool_session": 10.390606969766905
+  },
+  "memories": {
+    "count": 1183,
+    "ia": 995,
+    "iii": 188,
+    "all_reached_100x": true,
+    "pilot_10x_mismatches": 0,
+    "n0_min_med_max": [
+      418,
+      489.0,
+      601
+    ],
+    "n100_min_med_max": [
+      41802,
+      48906.0,
+      60113
+    ],
+    "overshoot_100x_max_items": 57,
+    "sessions100_min_med_max": [
+      4027,
+      4741,
+      5868
+    ],
+    "pool_sessions_min_max": [
+      8556,
+      8627
+    ],
+    "max_reachable_min": 87043,
+    "fraction_of_reachable_used_100x_min_med_max": [
+      0.47704579429653887,
+      0.5609893198426082,
+      0.6899255059055796
+    ],
+    "headroom_min": 1.4496006655574043,
+    "build_seconds_all": 11.9
+  },
+  "overlap_100x": {
+    "within_query_pairs_median": 0.5839731429826422,
+    "within_query_pairs_p5_p95": [
+      0.5432269928671062,
+      0.6718820363376681
+    ],
+    "across_query_pairs_median": 0.5795146494328902
+  },
+  "words": {
+    "mean": 159.95146694662847,
+    "p50": 76.0,
+    "p90": 402.0,
+    "p99": 538.0,
+    "frac_gt_197_words(~256 tok)": 0.3476167109812737,
+    "frac_gt_394_words(~512 tok)": 0.10967579965993769,
+    "sum_min_words_394": 13284532,
+    "sum_min_words_197": 9331118
+  }
+}

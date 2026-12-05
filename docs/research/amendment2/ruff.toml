@@ -1,0 +1,3 @@
+# Design scratch for Amendment 2 (docs/research/PROPOSAL.md, Section 8.2), committed
+# exactly as run. It is a record, not package code: ruff neither lints nor formats it.
+exclude = ["*"]

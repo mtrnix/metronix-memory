@@ -1,0 +1,60 @@
+== power g=5 (76s, 20 reps)
+  gamma profile q25/50/75: [2.82, 2.82, 2.82]  marginal: [5.01, 5.01, 5.01]
+   PI-profile {'cal_beyond': 0.0982, 'calibratable': 0.0, 'frr_1x': 0.0, 'beyond_1x': 0.0992, 'frr_10x': 0.0, 'beyond_10x': 0.098, 'frr_100x': 0.0, 'beyond_100x': 0.098}
+   PI-marginal {'cal_beyond': 0.0026, 'calibratable': 1.0, 'frr_1x': 0.0484, 'beyond_1x': 0.003, 'frr_10x': 0.0478, 'beyond_10x': 0.0028, 'frr_100x': 0.0475, 'beyond_100x': 0.0026}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0481, 'beyond_1x': 0.0, 'nominal_1x': 0.0489, 'frr_10x': 0.0474, 'beyond_10x': 0.0, 'nominal_10x': 0.0478, 'frr_100x': 0.0477, 'beyond_100x': 0.0, 'nominal_100x': 0.0477}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0482, 'beyond_1x': 0.0, 'frr_10x': 0.0474, 'beyond_10x': 0.0, 'frr_100x': 0.0478, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0489, 'plain|nominal_1x': 0.0042, 'CP-marginal|nominal_10x': 0.0478, 'plain|nominal_10x': 0.0037, 'CP-marginal|nominal_100x': 0.0477, 'plain|nominal_100x': 0.0038}
+== power g=30 (90s, 20 reps)
+  gamma profile q25/50/75: [6.31, 7.08, 7.08]  marginal: [28.18, 31.62, 39.81]
+   PI-profile {'cal_beyond': 0.007, 'calibratable': 1.0, 'frr_1x': 0.0494, 'beyond_1x': 0.0069, 'frr_10x': 0.0463, 'beyond_10x': 0.0065, 'frr_100x': 0.0489, 'beyond_100x': 0.0069}
+   PI-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0497, 'beyond_1x': 0.0, 'frr_10x': 0.0471, 'beyond_10x': 0.0, 'frr_100x': 0.0498, 'beyond_100x': 0.0}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0498, 'beyond_1x': 0.0, 'nominal_1x': 0.0501, 'frr_10x': 0.0471, 'beyond_10x': 0.0, 'nominal_10x': 0.0472, 'frr_100x': 0.0499, 'beyond_100x': 0.0, 'nominal_100x': 0.0498}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0501, 'beyond_1x': 0.0, 'frr_10x': 0.0473, 'beyond_10x': 0.0, 'frr_100x': 0.0502, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0501, 'plain|nominal_1x': 0.038, 'CP-marginal|nominal_10x': 0.0472, 'plain|nominal_10x': 0.0354, 'CP-marginal|nominal_100x': 0.0498, 'plain|nominal_100x': 0.0373}
+== power g~logU(3,30) (126s, 20 reps)
+  gamma profile q25/50/75: [3.55, 3.98, 3.98]  marginal: [7.08, 7.94, 8.91]
+   PI-profile {'cal_beyond': 0.0576, 'calibratable': 0.4, 'frr_1x': 0.0193, 'beyond_1x': 0.0566, 'frr_10x': 0.0192, 'beyond_10x': 0.057, 'frr_100x': 0.0195, 'beyond_100x': 0.0568}
+   PI-marginal {'cal_beyond': 0.0011, 'calibratable': 1.0, 'frr_1x': 0.0473, 'beyond_1x': 0.0011, 'frr_10x': 0.0482, 'beyond_10x': 0.0011, 'frr_100x': 0.0479, 'beyond_100x': 0.0011}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0479, 'beyond_1x': 0.0, 'nominal_1x': 0.058, 'frr_10x': 0.0484, 'beyond_10x': 0.0, 'nominal_10x': 0.0582, 'frr_100x': 0.0479, 'beyond_100x': 0.0, 'nominal_100x': 0.0576}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0474, 'beyond_1x': 0.0, 'frr_10x': 0.0484, 'beyond_10x': 0.0, 'frr_100x': 0.0479, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.058, 'plain|nominal_1x': 0.0166, 'CP-marginal|nominal_10x': 0.0582, 'plain|nominal_10x': 0.0173, 'CP-marginal|nominal_100x': 0.0576, 'plain|nominal_100x': 0.0173}
+== beta(2,5) (159s, 20 reps)
+  gamma profile q25/50/75: [2.51, 2.51, 2.51]  marginal: [3.98, 3.98, 4.47]
+   PI-profile {'cal_beyond': 0.1366, 'calibratable': 0.0, 'frr_1x': 0.0, 'beyond_1x': 0.1385, 'frr_10x': 0.0, 'beyond_10x': 0.1504, 'frr_100x': 0.0, 'beyond_100x': 0.154}
+   PI-marginal {'cal_beyond': 0.0084, 'calibratable': 1.0, 'frr_1x': 0.0534, 'beyond_1x': 0.0088, 'frr_10x': 0.0595, 'beyond_10x': 0.0105, 'frr_100x': 0.0639, 'beyond_100x': 0.0116}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0535, 'beyond_1x': 0.0, 'nominal_1x': 0.0576, 'frr_10x': 0.0591, 'beyond_10x': 0.0, 'nominal_10x': 0.0642, 'frr_100x': 0.063, 'beyond_100x': 0.0, 'nominal_100x': 0.0685}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0531, 'beyond_1x': 0.0, 'frr_10x': 0.059, 'beyond_10x': 0.0, 'frr_100x': 0.0625, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0576, 'plain|nominal_1x': 0.0027, 'CP-marginal|nominal_10x': 0.0642, 'plain|nominal_10x': 0.003, 'CP-marginal|nominal_100x': 0.0685, 'plain|nominal_100x': 0.0031}
+== cos d=64 (143s, 20 reps)
+  gamma profile q25/50/75: [3.16, 3.55, 3.55]  marginal: [6.31, 6.31, 6.31]
+   PI-profile {'cal_beyond': 0.0772, 'calibratable': 0.1, 'frr_1x': 0.006, 'beyond_1x': 0.078, 'frr_10x': 0.0085, 'beyond_10x': 0.0994, 'frr_100x': 0.0095, 'beyond_100x': 0.1137}
+   PI-marginal {'cal_beyond': 0.0013, 'calibratable': 1.0, 'frr_1x': 0.0514, 'beyond_1x': 0.0014, 'frr_10x': 0.0683, 'beyond_10x': 0.003, 'frr_100x': 0.081, 'beyond_100x': 0.0046}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0508, 'beyond_1x': 0.0, 'nominal_1x': 0.0615, 'frr_10x': 0.0671, 'beyond_10x': 0.0, 'nominal_10x': 0.0799, 'frr_100x': 0.0798, 'beyond_100x': 0.0, 'nominal_100x': 0.0935}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0512, 'beyond_1x': 0.0, 'frr_10x': 0.067, 'beyond_10x': 0.0, 'frr_100x': 0.08, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0615, 'plain|nominal_1x': 0.012, 'CP-marginal|nominal_10x': 0.0799, 'plain|nominal_10x': 0.0186, 'CP-marginal|nominal_100x': 0.0935, 'plain|nominal_100x': 0.0233}
+== cos d=384 (143s, 20 reps)
+  gamma profile q25/50/75: [3.55, 3.55, 3.98]  marginal: [6.31, 7.08, 7.94]
+   PI-profile {'cal_beyond': 0.0663, 'calibratable': 0.2, 'frr_1x': 0.0112, 'beyond_1x': 0.0675, 'frr_10x': 0.0141, 'beyond_10x': 0.0887, 'frr_100x': 0.017, 'beyond_100x': 0.1014}
+   PI-marginal {'cal_beyond': 0.0013, 'calibratable': 1.0, 'frr_1x': 0.0511, 'beyond_1x': 0.0015, 'frr_10x': 0.0685, 'beyond_10x': 0.0029, 'frr_100x': 0.0797, 'beyond_100x': 0.0044}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0506, 'beyond_1x': 0.0, 'nominal_1x': 0.0646, 'frr_10x': 0.0682, 'beyond_10x': 0.0, 'nominal_10x': 0.0845, 'frr_100x': 0.0787, 'beyond_100x': 0.0, 'nominal_100x': 0.0968}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0507, 'beyond_1x': 0.0, 'frr_10x': 0.0674, 'beyond_10x': 0.0, 'frr_100x': 0.0774, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0646, 'plain|nominal_1x': 0.0152, 'CP-marginal|nominal_10x': 0.0845, 'plain|nominal_10x': 0.0232, 'CP-marginal|nominal_100x': 0.0968, 'plain|nominal_100x': 0.0291}
+== gaussian (232s, 20 reps)
+  gamma profile q25/50/75: [3.55, 3.98, 3.98]  marginal: [7.08, 7.08, 7.94]
+   PI-profile {'cal_beyond': 0.0547, 'calibratable': 0.4, 'frr_1x': 0.0221, 'beyond_1x': 0.0583, 'frr_10x': 0.0297, 'beyond_10x': 0.0758, 'frr_100x': 0.0341, 'beyond_100x': 0.0884}
+   PI-marginal {'cal_beyond': 0.0008, 'calibratable': 1.0, 'frr_1x': 0.0527, 'beyond_1x': 0.0011, 'frr_10x': 0.0703, 'beyond_10x': 0.002, 'frr_100x': 0.0818, 'beyond_100x': 0.0023}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0527, 'beyond_1x': 0.0, 'nominal_1x': 0.0629, 'frr_10x': 0.0696, 'beyond_10x': 0.0, 'nominal_10x': 0.0804, 'frr_100x': 0.0809, 'beyond_100x': 0.0, 'nominal_100x': 0.0934}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0531, 'beyond_1x': 0.0, 'frr_10x': 0.0693, 'beyond_10x': 0.0, 'frr_100x': 0.0803, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0629, 'plain|nominal_1x': 0.0156, 'CP-marginal|nominal_10x': 0.0804, 'plain|nominal_10x': 0.0239, 'CP-marginal|nominal_100x': 0.0934, 'plain|nominal_100x': 0.0288}
+.venv/lib/python3.13/site-packages/numpy/_core/_methods.py:188: RuntimeWarning: invalid value encountered in subtract
+  x = um.subtract(arr, arrmean, out=...)
+.venv/lib/python3.13/site-packages/numpy/lib/_function_base_impl.py:4609: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+== exponential (160s, 20 reps)
+  gamma profile q25/50/75: [7.94, 8.91, 9.18]  marginal: [70.79, inf, nan]
+   PI-profile {'cal_beyond': 0.0027, 'calibratable': 1.0, 'frr_1x': 0.0506, 'beyond_1x': 0.0038, 'frr_10x': 0.0512, 'beyond_10x': 0.0038, 'frr_100x': 0.0503, 'beyond_100x': 0.0033}
+   PI-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0504, 'beyond_1x': 0.0, 'frr_10x': 0.0508, 'beyond_10x': 0.0, 'frr_100x': 0.0498, 'beyond_100x': 0.0}
+   CP-marginal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0505, 'beyond_1x': 0.0, 'nominal_1x': 0.0537, 'frr_10x': 0.0508, 'beyond_10x': 0.0, 'nominal_10x': 0.0544, 'frr_100x': 0.0499, 'beyond_100x': 0.0, 'nominal_100x': 0.0532}
+   plain-recal {'cal_beyond': 0.0, 'calibratable': 1.0, 'frr_1x': 0.0503, 'beyond_1x': 0.0, 'frr_10x': 0.0506, 'beyond_10x': 0.0, 'frr_100x': 0.0497, 'beyond_100x': 0.0}
+   nominal: {'CP-marginal|nominal_1x': 0.0537, 'plain|nominal_1x': 0.05, 'CP-marginal|nominal_10x': 0.0544, 'plain|nominal_10x': 0.051, 'CP-marginal|nominal_100x': 0.0532, 'plain|nominal_100x': 0.05}

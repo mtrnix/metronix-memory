@@ -1,0 +1,13 @@
+world A m= 10: truth (mixture growth) 0.0436 | U-stat limit 0.0436 | own-haystack Prop3 0.0436 | Sidak target alpha 0.05
+world A m=100: truth (mixture growth) 0.0403 | U-stat limit 0.0403 | own-haystack Prop3 0.0403 | Sidak target alpha 0.05
+world B m= 10: truth (mixture growth) 0.0443 | U-stat limit 0.0357 | own-haystack Prop3 0.0202 | Sidak target alpha 0.05
+world B m=100: truth (mixture growth) 0.0274 | U-stat limit 0.0252 | own-haystack Prop3 0.0100 | Sidak target alpha 0.05
+world S m= 10: truth (mixture growth) 0.0562 | U-stat limit 0.0349 | own-haystack Prop3 0.0151 | Sidak target alpha 0.05
+world S m=100: truth (mixture growth) 0.0302 | U-stat limit 0.0234 | own-haystack Prop3 0.0055 | Sidak target alpha 0.05
+uncorrected tau_1 (N0 level 0.05):
+world A m= 10: truth 0.2811 | U-stat limit 0.2811 | homogeneous 0.4013
+world A m=100: truth 0.7145 | U-stat limit 0.7145 | homogeneous 0.9941
+world B m= 10: truth 0.2812 | U-stat limit 0.2336 | homogeneous 0.4013
+world B m=100: truth 0.5578 | U-stat limit 0.5334 | homogeneous 0.9941
+world S m= 10: truth 0.3289 | U-stat limit 0.2300 | homogeneous 0.4013
+world S m=100: truth 0.5788 | U-stat limit 0.5163 | homogeneous 0.9941

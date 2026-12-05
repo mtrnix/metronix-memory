@@ -1,0 +1,3 @@
+hub share 0.00: 10x mean 0.0440 actual SD 0.0090 query-cluster SE 0.0089 ratio 1.00 | 100x mean 0.0271 actual SD 0.0082 query-cluster SE 0.0082 ratio 1.01
+hub share 0.05: 10x mean 0.0446 actual SD 0.0100 query-cluster SE 0.0090 ratio 1.11 | 100x mean 0.0283 actual SD 0.0093 query-cluster SE 0.0084 ratio 1.11
+hub share 0.15: 10x mean 0.0445 actual SD 0.0087 query-cluster SE 0.0089 ratio 0.97 | 100x mean 0.0276 actual SD 0.0074 query-cluster SE 0.0083 ratio 0.89

@@ -1,0 +1,4 @@
+P=87631 n=48906 f=0.558 p=1.05e-06: pool-averaged FRR 0.05006  iid 0.05006  'effective m x1.46' rule 0.07239  P(K=0)=0.912
+P=87631 n=48906 f=0.558 p=1.05e-05: pool-averaged FRR 0.40161  iid 0.40161  'effective m x1.46' rule 0.52831  P(K=0)=0.398
+P=194000 n=48906 f=0.252 p=1.05e-06: pool-averaged FRR 0.05006  iid 0.05006  'effective m x1.15' rule 0.05745  P(K=0)=0.816
+P=194000 n=48906 f=0.252 p=1.05e-05: pool-averaged FRR 0.40161  iid 0.40161  'effective m x1.15' rule 0.44662  P(K=0)=0.130

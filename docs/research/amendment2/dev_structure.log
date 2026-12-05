@@ -1,0 +1,15 @@
+rows 995 995 188 188
+N0 I-a s01: mean 0.6135 sd 0.0580; within-query var 0.001472 (sd 0.0384); between-query var 0.001896 (sd 0.0435); ICC 0.563
+N0 items: min 418 median 489.0 max 601
+10x items: min 4185 median 4901.0 max 6019
+10x - N0 s01 shift: mean 0.0635 median 0.0554; frac equal 0.086
+Gumbel scale from within-query var: beta 0.0299; beta*ln10 0.0689; beta*ln100 0.1378
+10x I-a s01: mean 0.6770; within var 0.000930 (sd 0.0305); between var 0.002360 (sd 0.0486); ICC 0.717
+N0 fires at tau'=0.7561: 9 rows in 9 queries; per-query count distribution {0: 190, 1: 9}
+10x fires at tau'=0.7561: 90 rows in 47 queries; per-query count distribution {0: 152, 1: 23, 2: 13, 3: 5, 4: 4, 5: 2}
+N0: threshold at FRR~0.05 (thr 0.7085) realised 0.049, fire ICC 0.057, design effect 1.23
+N0: threshold at FRR~0.10 (thr 0.6853) realised 0.099, fire ICC 0.177, design effect 1.71
+N0: threshold at FRR~0.30 (thr 0.6409) realised 0.299, fire ICC 0.376, design effect 2.51
+10x: threshold at FRR~0.05 (thr 0.7718) realised 0.049, fire ICC 0.315, design effect 2.26
+10x: threshold at FRR~0.10 (thr 0.7510) realised 0.099, fire ICC 0.351, design effect 2.40
+10x: threshold at FRR~0.30 (thr 0.7060) realised 0.299, fire ICC 0.522, design effect 3.09

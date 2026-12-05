@@ -1,0 +1,25 @@
+alpha 0.05 cell; P(trigger) by true FRR p and ICC rho
+  rho 0.0 p 0.012: Bonferroni-bootstrap trigger 0.000 | point obs>alpha 0.000 | point obs>1.5alpha 0.000
+  rho 0.0 p 0.030: Bonferroni-bootstrap trigger 0.000 | point obs>alpha 0.000 | point obs>1.5alpha 0.000
+  rho 0.0 p 0.050: Bonferroni-bootstrap trigger 0.004 | point obs>alpha 0.488 | point obs>1.5alpha 0.000
+  rho 0.0 p 0.060: Bonferroni-bootstrap trigger 0.202 | point obs>alpha 0.953 | point obs>1.5alpha 0.006
+  rho 0.0 p 0.070: Bonferroni-bootstrap trigger 0.764 | point obs>alpha 0.998 | point obs>1.5alpha 0.244
+  rho 0.0 p 0.075: Bonferroni-bootstrap trigger 0.929 | point obs>alpha 1.000 | point obs>1.5alpha 0.521
+  rho 0.0 p 0.080: Bonferroni-bootstrap trigger 0.989 | point obs>alpha 1.000 | point obs>1.5alpha 0.790
+  rho 0.0 p 0.100: Bonferroni-bootstrap trigger 1.000 | point obs>alpha 1.000 | point obs>1.5alpha 1.000
+  rho 0.1 p 0.012: Bonferroni-bootstrap trigger 0.000 | point obs>alpha 0.000 | point obs>1.5alpha 0.000
+  rho 0.1 p 0.030: Bonferroni-bootstrap trigger 0.000 | point obs>alpha 0.000 | point obs>1.5alpha 0.000
+  rho 0.1 p 0.050: Bonferroni-bootstrap trigger 0.004 | point obs>alpha 0.498 | point obs>1.5alpha 0.000
+  rho 0.1 p 0.060: Bonferroni-bootstrap trigger 0.130 | point obs>alpha 0.906 | point obs>1.5alpha 0.026
+  rho 0.1 p 0.070: Bonferroni-bootstrap trigger 0.588 | point obs>alpha 0.995 | point obs>1.5alpha 0.273
+  rho 0.1 p 0.075: Bonferroni-bootstrap trigger 0.832 | point obs>alpha 0.998 | point obs>1.5alpha 0.521
+  rho 0.1 p 0.080: Bonferroni-bootstrap trigger 0.946 | point obs>alpha 1.000 | point obs>1.5alpha 0.755
+  rho 0.1 p 0.100: Bonferroni-bootstrap trigger 1.000 | point obs>alpha 1.000 | point obs>1.5alpha 0.998
+  rho 0.3 p 0.012: Bonferroni-bootstrap trigger 0.000 | point obs>alpha 0.000 | point obs>1.5alpha 0.000
+  rho 0.3 p 0.030: Bonferroni-bootstrap trigger 0.000 | point obs>alpha 0.001 | point obs>1.5alpha 0.000
+  rho 0.3 p 0.050: Bonferroni-bootstrap trigger 0.003 | point obs>alpha 0.502 | point obs>1.5alpha 0.002
+  rho 0.3 p 0.060: Bonferroni-bootstrap trigger 0.069 | point obs>alpha 0.865 | point obs>1.5alpha 0.049
+  rho 0.3 p 0.070: Bonferroni-bootstrap trigger 0.377 | point obs>alpha 0.980 | point obs>1.5alpha 0.308
+  rho 0.3 p 0.075: Bonferroni-bootstrap trigger 0.585 | point obs>alpha 0.992 | point obs>1.5alpha 0.508
+  rho 0.3 p 0.080: Bonferroni-bootstrap trigger 0.775 | point obs>alpha 1.000 | point obs>1.5alpha 0.701
+  rho 0.3 p 0.100: Bonferroni-bootstrap trigger 0.995 | point obs>alpha 1.000 | point obs>1.5alpha 0.987

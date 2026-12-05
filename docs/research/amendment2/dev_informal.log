@@ -1,0 +1,24 @@
+--- alpha 0.05
+tau0 0.7085 (N0 FRR 0.049); H level 0.00512 -> allowed 5 of 995; tau10 0.7770
+10x FRR: corrected 0.035, uncorrected 0.281 (homog. ceiling 0.396)
+  C at N0: AR plain 0.553 strict 0.319
+  C at 10x: AR plain 0.255 strict 0.117
+  U at 10x: AR plain 0.617 strict 0.298
+  margin deployed (tau 0.0454): 10x FRR 0.049; AR plain 0.207 strict 0.138
+  gap deployed: 10x FRR 0.012; AR plain 0.059 strict 0.032
+  margin matched at 10x (allowed 35): FRR 0.035; AR plain 0.165 strict 0.106
+  gap matched at 10x (allowed 35): FRR 0.035; AR plain 0.117 strict 0.074
+  oracle top score at 10x (tau 0.7718): FRR 0.049; AR plain 0.282 strict 0.138
+--- alpha 0.1
+tau0 0.6853 (N0 FRR 0.099); H level 0.01048 -> allowed 10 of 995; tau10 0.7548
+10x FRR: corrected 0.093, uncorrected 0.436 (homog. ceiling 0.649)
+  C at N0: AR plain 0.654 strict 0.399
+  C at 10x: AR plain 0.383 strict 0.186
+  U at 10x: AR plain 0.739 strict 0.346
+  margin deployed (tau 0.0358): 10x FRR 0.102; AR plain 0.319 strict 0.181
+  gap deployed: 10x FRR 0.029; AR plain 0.101 strict 0.064
+  margin matched at 10x (allowed 93): FRR 0.093; AR plain 0.303 strict 0.170
+  gap matched at 10x (allowed 93): FRR 0.093; AR plain 0.165 strict 0.096
+  oracle top score at 10x (tau 0.7510): FRR 0.099; AR plain 0.404 strict 0.202
+dev 10x strict-AR difference C - margin (matched, tau re-fitted per resample): mean 0.014 sd 0.029 95% [-0.043, 0.070] ; P(<=0) 0.3450; sd scaled to 282 answerable 0.024
+dev 10x strict-AR difference C - gap (matched, tau re-fitted per resample): mean 0.059 sd 0.034 95% [-0.005, 0.129] ; P(<=0) 0.0435; sd scaled to 282 answerable 0.027

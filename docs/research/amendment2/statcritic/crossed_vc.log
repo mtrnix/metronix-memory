@@ -1,0 +1,6 @@
+N0 rows 995 queries 199 haystacks 197 rows per haystack min/med/max [1.0, 5.0, 11.0]
+  vc order ['h', 'q']
+  sd query 0.0435  sd haystack main 0.0019  sd residual 0.0383  share haystack 0.001
+10x rows 995 queries 199 haystacks 197 rows per haystack min/med/max [1.0, 5.0, 11.0]
+  vc order ['h', 'q']
+  sd query 0.0486  sd haystack main 0.0024  sd residual 0.0304  share haystack 0.002

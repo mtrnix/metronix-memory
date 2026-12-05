@@ -1,0 +1,4 @@
+s=0.000: N0 0.009 -> 10x realised 0.065 | ceiling 0.086 | Prop3 from N0 maxima 0.065 | from pool tail 0.065 || 100x realised 0.252 from N0 maxima 0.252 ceiling 0.595
+s=0.010: N0 0.009 -> 10x realised 0.065 | ceiling 0.086 | Prop3 from N0 maxima 0.064 | from pool tail 0.065 || 100x realised 0.255 from N0 maxima 0.247 ceiling 0.595
+s=0.016: N0 0.009 -> 10x realised 0.066 | ceiling 0.086 | Prop3 from N0 maxima 0.063 | from pool tail 0.066 || 100x realised 0.258 from N0 maxima 0.240 ceiling 0.595
+s=0.025: N0 0.009 -> 10x realised 0.068 | ceiling 0.086 | Prop3 from N0 maxima 0.061 | from pool tail 0.068 || 100x realised 0.269 from N0 maxima 0.226 ceiling 0.595

@@ -1,0 +1,6 @@
+queries 199, rows 995
+pooled within-query SD of s(1): 0.0384
+mean top spacing s1-s2 (local tail scale at the top): 0.0156
+SD of a max under one common exponential-type null per query = 1.2825*beta: 0.0200
+extra from N0 spread (beta*SD(log N0)): 0.0009
+implied haystack-level location SD: 0.0328

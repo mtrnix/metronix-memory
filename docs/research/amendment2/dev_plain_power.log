@@ -1,0 +1,9 @@
+P(top is evidence) on dev III: N0 0.489, 10x 0.410
+alpha 0.05 10x C - margin plain : point +0.090, dev boot sd 0.044, 95% [+0.005,+0.170], sd at 282 0.036, power(one-sided .025, true=point) 0.72
+alpha 0.05 10x C - margin strict: point +0.011, dev boot sd 0.029, 95% [-0.043,+0.070], sd at 282 0.024, power(one-sided .025, true=point) 0.06
+alpha 0.05 10x C - gap    plain : point +0.138, dev boot sd 0.058, 95% [+0.038,+0.269], sd at 282 0.048, power(one-sided .025, true=point) 0.83
+alpha 0.05 10x C - gap    strict: point +0.043, dev boot sd 0.034, 95% [-0.005,+0.128], sd at 282 0.028, power(one-sided .025, true=point) 0.34
+alpha 0.1 10x C - margin plain : point +0.080, dev boot sd 0.043, 95% [+0.005,+0.174], sd at 282 0.036, power(one-sided .025, true=point) 0.61
+alpha 0.1 10x C - margin strict: point +0.016, dev boot sd 0.030, 95% [-0.042,+0.076], sd at 282 0.024, power(one-sided .025, true=point) 0.10
+alpha 0.1 10x C - gap    plain : point +0.218, dev boot sd 0.050, 95% [+0.128,+0.323], sd at 282 0.040, power(one-sided .025, true=point) 1.00
+alpha 0.1 10x C - gap    strict: point +0.090, dev boot sd 0.032, 95% [+0.032,+0.158], sd at 282 0.026, power(one-sided .025, true=point) 0.93

@@ -1,0 +1,62 @@
+{
+  "memory": {
+    "tau": 9.090773518003237,
+    "1x": {
+      "observed_frr": 0.05,
+      "prop3_het_prediction": 0.049738342959052884,
+      "homogeneous_ceiling": 0.050000000000000044,
+      "frac_rows_s21_zero": 8.333333333333333e-05,
+      "frac_rows_s1_tie_s2": 0.005833333333333334,
+      "frac_rows_any_tie_top21": 0.431125,
+      "median_s1": 6.466292902200506
+    },
+    "10x": {
+      "observed_frr": 0.6608333333333334,
+      "prop3_het_prediction": 0.37943473904461533,
+      "homogeneous_ceiling": 0.4012630607616213,
+      "frac_rows_s21_zero": 0.0,
+      "frac_rows_s1_tie_s2": 0.007833333333333333,
+      "frac_rows_any_tie_top21": 0.6105,
+      "median_s1": 9.600353802911766
+    },
+    "100x": {
+      "observed_frr": 1.0,
+      "prop3_het_prediction": 0.9437124467504137,
+      "homogeneous_ceiling": 0.994079470779666,
+      "frac_rows_s21_zero": 0.0,
+      "frac_rows_s1_tie_s2": 0.009375,
+      "frac_rows_any_tie_top21": 0.6473958333333333,
+      "median_s1": 12.166601804012835
+    }
+  },
+  "frozen": {
+    "tau": 10.009301686110017,
+    "1x": {
+      "observed_frr": 0.049958333333333334,
+      "prop3_het_prediction": 0.05008423041774468,
+      "homogeneous_ceiling": 0.04995833333333333,
+      "frac_rows_s21_zero": 0.000125,
+      "frac_rows_s1_tie_s2": 0.005375,
+      "frac_rows_any_tie_top21": 0.426,
+      "median_s1": 6.75515481919256
+    },
+    "10x": {
+      "observed_frr": 0.4065,
+      "prop3_het_prediction": 0.39076850743043934,
+      "homogeneous_ceiling": 0.4010004050051188,
+      "frac_rows_s21_zero": 0.0,
+      "frac_rows_s1_tie_s2": 0.007833333333333333,
+      "frac_rows_any_tie_top21": 0.6021666666666666,
+      "median_s1": 9.692920608517511
+    },
+    "100x": {
+      "observed_frr": 0.9947916666666666,
+      "prop3_het_prediction": 0.9702101270013231,
+      "homogeneous_ceiling": 0.994053447089154,
+      "frac_rows_s21_zero": 0.0,
+      "frac_rows_s1_tie_s2": 0.008854166666666666,
+      "frac_rows_any_tie_top21": 0.6515625,
+      "median_s1": 12.152619875579218
+    }
+  }
+}

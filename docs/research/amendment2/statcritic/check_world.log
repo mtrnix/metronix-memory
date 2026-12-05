@@ -1,0 +1,18 @@
+world A: sb=0.390 sw=0.000 ICC=0.524
+  m=10: uncorrected 0.2811 sidak(pop) 0.0436 oracle-t minus sidak-t -0.038
+  m=100: uncorrected 0.7145 sidak(pop) 0.0403 oracle-t minus sidak-t -0.055
+  pilot point 0.009 -> 10x 0.0720
+  MC check: N0@t1 0.0493 (0.05); 10x@sidak 0.0414 vs 0.0436; 100x@sidak 0.0390 vs 0.0403
+  within-query fire corr: 10x 0.226, 100x 0.628
+world B: sb=0.850 sw=0.650 ICC=0.563
+  m=10: uncorrected 0.2812 sidak(pop) 0.0443 oracle-t minus sidak-t -0.056
+  m=100: uncorrected 0.5578 sidak(pop) 0.0274 oracle-t minus sidak-t -0.260
+  pilot point 0.009 -> 10x 0.0724
+  MC check: N0@t1 0.0493 (0.05); 10x@sidak 0.0423 vs 0.0443; 100x@sidak 0.0268 vs 0.0274
+  within-query fire corr: 10x 0.491, 100x 0.733
+world S: sb=1.137 sw=0.930 ICC=0.563
+  m=10: uncorrected 0.3289 sidak(pop) 0.0562 oracle-t minus sidak-t +0.072
+  m=100: uncorrected 0.5788 sidak(pop) 0.0302 oracle-t minus sidak-t -0.286
+  pilot point 0.009 -> 10x 0.0905
+  MC check: N0@t1 0.0491 (0.05); 10x@sidak 0.0537 vs 0.0562; 100x@sidak 0.0295 vs 0.0302
+  within-query fire corr: 10x 0.572, 100x 0.772

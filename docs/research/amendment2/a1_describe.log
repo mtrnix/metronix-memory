@@ -1,0 +1,11 @@
+rows 995 queries 199 items range 418 489.0 601
+s01: mean 0.6135 sd 0.0579 min 0.4439 max 0.8398
+sigma_hat per row: median 0.0236 IQR 0.0192-0.0302
+s1: between-query SD 0.0435, within-query(between-haystack+noise) SD 0.0384
+mu: between-query SD 0.0452, within-query(between-haystack+noise) SD 0.0379
+log sigma: between-query SD 0.154, within SD 0.326 (sampling SD of log sigma_hat with r-1=20 exceedances ~ 0.224)
+median sigma 0.023581816034174596
+mean D_i / mean(D_2..D_20): [0.581 0.77  0.843 0.856 0.861 0.944 0.958 0.986 1.021 1.081 0.983 1.146
+ 1.017 1.05  1.089 1.038 1.081 1.055 1.109 1.113]
+gap FRR a=.05 0.0090 .10 0.0201 .20 0.0683
+between-query SD of mu / median sigma: 2.05

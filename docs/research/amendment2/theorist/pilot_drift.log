@@ -1,0 +1,16 @@
+rows 995 queries 199
+N0 items: min 418 median 489 max 601
+realised m = items10x/itemsN0: min 10.0000 mean 10.0111 max 10.1194
+nested check (10x top >= N0 top):  True
+s01 N0: total var 0.00336, within-query var 0.00147, between-query var (corrected) 0.00190, ICC 0.563
+per-row spacing scale sigma_hat (D2..D20): median 0.0240 IQR [0.0195, 0.0306]
+observed s01(10x)-s01(N0): mean 0.0635 ; mean sigma_hat*log(m) 0.0617
+
+ tau      fires_N0 FRR_N0  FRR_10x  ceiling(m=10) ceiling(row m)  ratio_obs/ceil  query-level-ceiling
+0.7772      5   0.0050  0.0342   0.0491        0.0492        0.696         0.0224
+0.7562      9   0.0090  0.0905   0.0869        0.0869        1.041         0.0404
+0.7422     20   0.0201  0.1307   0.1838        0.1839        0.711         0.0778
+0.7084     50   0.0503  0.2824   0.4028        0.4032        0.701         0.1845
+0.6850    100   0.1005  0.4372   0.6533        0.6537        0.669         0.3035
+0.6600    199   0.2000  0.6231   0.8926        0.8929        0.698         0.4590
+0.6409    299   0.3005  0.7377   0.9720        0.9721        0.759         0.5781
