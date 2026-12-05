@@ -1,0 +1,48 @@
+{
+  "base_seed": 20261205,
+  "cells": 880,
+  "command": "python -m research.abstention.experiments.step1_synthetic --workers 8",
+  "environment": {
+    "machine": "arm64",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.15",
+    "scipy": "1.17.1"
+  },
+  "finished_utc": "2026-12-05T18:24:23+00:00",
+  "git": {
+    "commit": "2ce0b3705ec1f62dd869bba2c231a76b12fa99e4",
+    "tracked_changes": false
+  },
+  "label": "full",
+  "plan": {
+    "brute_large_trials": 20000,
+    "brute_small_trials": 100000,
+    "capacity_mc": 200000,
+    "cluster_trials": 100000,
+    "drift_margin_trials": 200000,
+    "drift_quadrature": 400000,
+    "drift_trials": 200000,
+    "family_trials": 100000,
+    "gapped_trials": 100000,
+    "mixture_trials": 100000,
+    "prop1_chunks": 10,
+    "prop1_trials": 100000,
+    "sampled_trials": 100000
+  },
+  "started_utc": "2026-12-05T18:20:26+00:00",
+  "step": 1,
+  "tables": {
+    "capacity_table": 150,
+    "capacity_validation": 72,
+    "clusters": 1080,
+    "drift": 24,
+    "drift_thresholds": 4,
+    "families": 5796,
+    "gapped": 144,
+    "mixtures": 4488,
+    "prop1": 216
+  },
+  "wall_seconds": 237.0,
+  "workers": 8
+}
