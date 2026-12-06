@@ -1,0 +1,32 @@
+bge-small m=  3 first=0.27509010070015083 est21=0.27509010070015083 rerun=0.27509043297088587 estk=0.27509043297088587
+          exact21-first=-2.647e-17 exactk-rerun=9.355e-18 exact rise=3.323e-07 observed rise=3.323e-07
+bge-small m= 10 first=0.473289432882136 est21=0.473289432882136 rerun=0.4732894328821634 estk=0.4732894328821634
+          exact21-first=2.585e-17 exactk-rerun=9.821e-18 exact rise=2.741e-14 observed rise=2.742e-14
+bge-small m= 30 first=0.6407141863206509 est21=0.6407141863206509 rerun=0.6407141863206509 estk=0.6407141863206509
+          exact21-first=-5.680e-17 exactk-rerun=-5.680e-17 exact rise=6.163e-36 observed rise=0.000e+00
+bge-small m=100 first=0.7761543154031865 est21=0.7761543154031865 rerun=0.7761543154031865 estk=0.7761543154031865
+          exact21-first=3.162e-17 exactk-rerun=3.162e-17 exact rise=1.095e-133 observed rise=0.000e+00
+minilm    m=  3 first=0.2967796248788733 est21=0.2967796248788733 rerun=0.29677962488259646 estk=0.29677962488259646
+          exact21-first=-5.299e-17 exactk-rerun=-1.329e-16 exact rise=3.723e-12 observed rise=3.723e-12
+minilm    m= 10 first=0.5148639447090853 est21=0.5148639447090853 rerun=0.5148639447090853 estk=0.5148639447090853
+          exact21-first=-6.249e-17 exactk-rerun=-6.249e-17 exact rise=6.936e-32 observed rise=0.000e+00
+minilm    m= 30 first=0.6982671030883937 est21=0.6982671030883937 rerun=0.6982671030883937 estk=0.6982671030883937
+          exact21-first=3.140e-17 exactk-rerun=3.140e-17 exact rise=1.686e-92 observed rise=0.000e+00
+minilm    m=100 first=0.8498154690024561 est21=0.8498154690024561 rerun=0.8498154690024561 estk=0.8498154690024561
+          exact21-first=-1.905e-17 exactk-rerun=-1.905e-17 exact rise=0.000e+00 observed rise=0.000e+00
+e5-base   m=  3 first=0.27591047038869543 est21=0.27591047038869543 rerun=0.27591047038869543 estk=0.27591047038869543
+          exact21-first=5.783e-17 exactk-rerun=5.783e-17 exact rise=0.000e+00 observed rise=0.000e+00
+e5-base   m= 10 first=0.49899437072930886 est21=0.49899437072930886 rerun=0.49899437072930886 estk=0.49899437072930886
+          exact21-first=-8.897e-17 exactk-rerun=-8.897e-17 exact rise=0.000e+00 observed rise=0.000e+00
+e5-base   m= 30 first=0.6830587063380023 est21=0.6830587063380023 rerun=0.6830587063380023 estk=0.6830587063380023
+          exact21-first=2.945e-17 exactk-rerun=2.945e-17 exact rise=0.000e+00 observed rise=0.000e+00
+e5-base   m=100 first=0.8113053445261504 est21=0.8113053445261504 rerun=0.8113053445261504 estk=0.8113053445261504
+          exact21-first=-1.586e-17 exactk-rerun=-1.586e-17 exact rise=0.000e+00 observed rise=0.000e+00
+bm25      m=  3 first=0.2406674416707194 est21=0.2406674416707194 rerun=0.2406674416707194 estk=0.2406674416707194
+          exact21-first=-9.847e-17 exactk-rerun=-9.847e-17 exact rise=0.000e+00 observed rise=0.000e+00
+bm25      m= 10 first=0.4340390999030366 est21=0.4340390999030366 rerun=0.4340390999030366 estk=0.4340390999030366
+          exact21-first=2.706e-17 exactk-rerun=2.706e-17 exact rise=0.000e+00 observed rise=0.000e+00
+bm25      m= 30 first=0.6192082243393109 est21=0.6192082243393109 rerun=0.6192082243393109 estk=0.6192082243393109
+          exact21-first=-1.622e-17 exactk-rerun=-1.622e-17 exact rise=0.000e+00 observed rise=0.000e+00
+bm25      m=100 first=0.7840723718188762 est21=0.7840723718188762 rerun=0.7840723718188762 estk=0.7840723718188762
+          exact21-first=2.877e-17 exactk-rerun=2.877e-17 exact rise=0.000e+00 observed rise=0.000e+00

@@ -5,7 +5,8 @@ awaiting the author's review (Amendment 2, 2026-12-06)*~~ *Steps 1–2 done; Sec
 reviewed by the author on 2026-12-06; ~~its development stage is next~~ its development
 gate was not passed on 2026-12-06; ~~awaiting the author's review~~ at the gate review
 of 2026-12-06 the author chose to store more scores per calibration pair and rerun the
-gate (8.2.14)*. Date: 2026-12-05.
+gate (8.2.14); the rerun of 2026-12-06 passed the gate and the equality check (8.2.9); the
+freeze awaits the author's review*. Date: 2026-12-05.
 Branch: `research/scale-free-abstention` (from `origin/main` at `dc5012d`).
 
 ## 1. Summary
@@ -592,7 +593,9 @@ decisions are recorded in 8.2.14 ("Review of 2026-12-06") and as dated edits in 
 Result); the work stops for the author's review.* *Gate review of 2026-12-06: the
 author's decisions are recorded in 8.2.14 ("Gate review of 2026-12-06") and as dated
 edits in the number labels below and in 8.2.3, 8.2.6, 8.2.7, 8.2.8, 8.2.9, 8.2.10 and
-8.2.13, committed before the gate is rerun.*
+8.2.13, committed before the gate is rerun.* *Gate rerun of 2026-12-06: the gate is
+passed and the equality check passes (8.2.9, Result of the rerun); the freeze (8.2.10)
+awaits the author's review.*
 
 - This amendment is committed as drafted. Defaults are marked **[DECISION n]** and listed
   in 8.2.14.
@@ -1345,6 +1348,42 @@ Run at `1cf698f` on the development split only; outputs in
    the freeze only if the gate is passed and the equality check passes.
 5. The first run and its outputs stay committed, unchanged, and the paper reports them
    next to the rerun (8.2.13).
+
+**Result of the rerun, 2026-12-06: the gate is passed and the equality check passes.**
+Run at `e2f0296` on the development split only; outputs in
+`research/abstention/results/amend2_dev_rerun/` (`SUMMARY.md`, `readings.json`,
+`COMPARE.md`, `compare.json`) [READ].
+
+- Nothing was embedded: each dense scorer's cache held 87,830 keys before and after.
+- Stored depth (8.2.3), equal to the values measured before the rerun: $t_{\mathrm{low}}$
+  0.676170 / 0.456567 / 0.814171 / 18.725196 and $k$ 28 / 28 / 25 / 25 (bge-small / MiniLM
+  / e5 / BM25); 9 / 13 / 3 / 2 pairs need more than 21 scores.
+- Guards of 8.2.3: every use holds for all four scorers, in both fold fits and in the full
+  fit. The first guard's count is 0 at every use.
+- Gate: passed for all four scorers. Pooled cross-fit FRR at $10\times$ and $100\times$,
+  unchanged: bge-small 0.040 (40 of 995) and 0.050 (50 of 995); MiniLM 0.043 and 0.067;
+  e5 0.045 and 0.042; BM25 0.043 and 0.062.
+- Equality check (step 3): all 200 must-equal values are equal, and so are the memory
+  list, every memory row and ranks 1 to 21 of every calibration pair (9 files). There is
+  no other difference. Expected differences: the guard readings and the verdicts that
+  follow from them, and three F5 predictions at $\alpha=0.10$, each a rise: bge-small at
+  $3\times$ by $3.3\times10^{-7}$ and at $10\times$ by $2.7\times10^{-14}$, MiniLM at $3\times$
+  by $3.7\times10^{-12}$. The other F5 predictions are unchanged. Added: the stored depth
+  and the top-1 ceiling.
+- Each rise is exactly what the deeper store gives [READ-d]. On the rerun pairs cut to 21
+  scores, the estimator reproduces all 16 F5 predictions at $\alpha=0.10$ of the first run
+  bit for bit. The formula of 8.2.3 written out in exact rational arithmetic matches both
+  runs to within $1.4\times10^{-16}$ and gives the same rises
+  (`docs/research/amendment2/review2/rerun_f5_check.py` and `.log`). So the first run's
+  guard failure moved no number by more than $3.3\times10^{-7}$.
+- Top-1 rate with no abstention on Category III (8.2.6, descriptive; 188 memories per
+  size), at $N_0$, $3\times$, $10\times$, $30\times$, $100\times$: bge-small 0.489, 0.452, 0.410,
+  0.330, 0.218; MiniLM 0.420, 0.372, 0.309, 0.245, 0.191; e5 0.484, 0.452, 0.415, 0.330,
+  0.239; BM25 0.521, 0.489, 0.457, 0.394, 0.351.
+- The first run's outputs stay committed, unchanged, in
+  `research/abstention/results/amend2_dev/` (step 5).
+- Next is the freeze (8.2.10). The held-out runner is built and committed first. Nothing
+  is frozen and no held-out data is read before the author's review.
 
 #### 8.2.10 Freeze, and the single held-out run
 

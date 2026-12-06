@@ -11,10 +11,11 @@ What they read:
 - the committed development rows, `research/abstention/results/step2/rows.csv.gz`;
 - the development corpus through `research.abstention.data.longmemeval.load_development`
   (`data_eng/`: texts and ids only, no embedding, no score);
-- `review2/` only: the first development run's committed calibration pairs
-  (`research/abstention/results/amend2_dev/calibration_pairs_*.csv.gz`) and every
-  development pair rescored by the development stage's code: dense scores from its
-  embedding cache (nothing embedded), BM25 from the development texts;
+- `review2/` only: the committed calibration pairs of both development runs
+  (`research/abstention/results/amend2_dev/` and `amend2_dev_rerun/`,
+  `calibration_pairs_*.csv.gz`, with `readings.json`) and every development pair rescored
+  by the development stage's code: dense scores from its embedding cache (nothing
+  embedded), BM25 from the development texts;
 - otherwise synthetic data.
 
 Nothing held-out was embedded or scored, and LoCoMo was not opened.
@@ -110,6 +111,7 @@ Section 8.2.3, which did not exist when those scripts ran.
 | 8.2.6 new seeds in world S (four 400-draw sets) | `review1/claimA_oc/aggregate_main.log`, `trunc_aggregate.log`, `verify/agg_indep.log`, `verify/agg_trunc_exact.log`, `verify/agg_replay.log` |
 | 8.2.10 F5 with $\hat\tau_1$ frozen | `review1/claimA_oc/verify/f5_reading_{A,B,S}.log` |
 | 8.2.3 stored depth: $t_{\mathrm{low}}$, $k$, rows needing more than 21 scores, items above $\hat\tau_1(0.10)$ in the offending rows | `review2/depth_check.py`, `review2/depth_check.log` |
+| 8.2.9 rerun: each F5 rise at $\alpha=0.10$ equals the deeper store's exact effect | `review2/rerun_f5_check.py`, `review2/rerun_f5_check.log` |
 
 ## Review of 2026-12-06 (`review1/`)
 
@@ -140,6 +142,12 @@ statistics frozen on the development split. For every scorer the script asserts 
 rescored rank 21 equals the committed value on all 39,316 pairs, and logs it. Run it from
 the repository root as
 `PYTHONPATH=. .venv/bin/python docs/research/amendment2/review2/depth_check.py`.
+
+`rerun_f5_check.py` was written and run after the rerun. It reads the committed calibration
+pairs and readings of both development runs; nothing is scored. It recomputes the F5
+predictions at $\alpha=0.10$ at 21 scores and at the stored depth, with the estimator and
+with the formula of 8.2.3 written out in exact rational arithmetic. Run it from the
+repository root as `.venv/bin/python docs/research/amendment2/review2/rerun_f5_check.py`.
 
 ## Known limits
 

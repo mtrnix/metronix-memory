@@ -1,0 +1,15 @@
+{
+  "dataset": {
+    "name": "longmemeval-cleaned",
+    "question_count": 500,
+    "sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "source_url": "https://huggingface.co/datasets/xiaowu0162/longmemeval-cleaned/resolve/98d7416c24c778c2fee6e6f3006e7a073259d48f/longmemeval_s_cleaned.json",
+    "upstream_ref": "98d7416c24c778c2fee6e6f3006e7a073259d48f",
+    "variant": "s"
+  },
+  "libraries": {
+    "sentence_transformers": "6.2.0",
+    "torch": "2.13.0",
+    "transformers": "5.14.1"
+  }
+}

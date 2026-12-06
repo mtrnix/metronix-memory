@@ -1,0 +1,91 @@
+{
+  "calibration_pairs": 39316,
+  "development_questions": 199,
+  "device": "mps",
+  "environment": {
+    "machine": "arm64",
+    "numpy": "2.5.4",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.13.15",
+    "scipy": "1.17.1"
+  },
+  "git": {
+    "commit": "e2f0296e63ee4561f1cf9de36aedc38c066ff6ed",
+    "tracked_changes": false
+  },
+  "items": 87631,
+  "memories": {
+    "I-a 100x": 995,
+    "I-a 10x": 995,
+    "I-a 30x": 995,
+    "I-a 3x": 995,
+    "I-a N0": 995,
+    "I-b N0": 188,
+    "II-a 100x": 11,
+    "II-a 10x": 11,
+    "II-a 30x": 11,
+    "II-a 3x": 11,
+    "II-a N0": 11,
+    "III 100x": 188,
+    "III 10x": 188,
+    "III 30x": 188,
+    "III 3x": 188,
+    "III N0": 188
+  },
+  "purpose": "Amendment 2 development stage and gate (PROPOSAL.md 8.2.9); development only",
+  "scorers": {
+    "bge-small": {
+      "batch_size": 64,
+      "item_prefix": "",
+      "max_seq_length": 512,
+      "model": "BAAI/bge-small-en-v1.5",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    },
+    "bm25": "bm25, frozen statistics",
+    "e5-base": {
+      "batch_size": 32,
+      "item_prefix": "passage: ",
+      "max_seq_length": 512,
+      "model": "intfloat/e5-base-v2",
+      "query_prefix": "query: ",
+      "revision": "f52bf8ec8c7124536f0efb74aca902b2995e5bcd"
+    },
+    "minilm": {
+      "batch_size": 64,
+      "item_prefix": "",
+      "max_seq_length": 256,
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "query_prefix": "",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    }
+  },
+  "scoring": {
+    "bge-small": {
+      "cache_keys_after": 87830,
+      "cache_keys_before": 87830,
+      "items": 87631,
+      "queries": 199,
+      "seconds": 0.1
+    },
+    "bm25": {
+      "avgdl": 118.65119649439126,
+      "n": 87631,
+      "stop_list_sha": "2f66c0e3dde5d31c7e919e2ed4d9d91390696480be361bfa143ca9ae0cb7ca13"
+    },
+    "e5-base": {
+      "cache_keys_after": 87830,
+      "cache_keys_before": 87830,
+      "items": 87631,
+      "queries": 199,
+      "seconds": 0.2
+    },
+    "minilm": {
+      "cache_keys_after": 87830,
+      "cache_keys_before": 87830,
+      "items": 87631,
+      "queries": 199,
+      "seconds": 0.1
+    }
+  }
+}
