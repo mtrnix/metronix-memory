@@ -149,6 +149,24 @@ predictions at $\alpha=0.10$ at 21 scores and at the stored depth, with the esti
 with the formula of 8.2.3 written out in exact rational arithmetic. Run it from the
 repository root as `.venv/bin/python docs/research/amendment2/review2/rerun_f5_check.py`.
 
+## Freeze design of 2026-12-06 (`freeze_design/`)
+
+The design behind the freeze builder and the held-out runner (8.2.10), written before
+their code. Nothing in it read held-out data, embedded or scored anything.
+
+- `design.md`: the first draft; `critique.md`: its critique; `design_final.md`: the
+  final design after the critique, which the code follows. Each reading the PROPOSAL leaves
+  open is numbered U1 to U48 there. In both designs, one sentence naming untracked files outside the study was shortened
+  when copying; nothing else changed.
+- `bench/time_tau.py`: the timing run on synthetic data behind the design's section 9.
+- `dry_run.py` and `dry_run.log`: `amend2_freeze.build_config` run on the repository at
+  the runner's commit. It runs every check of the builder and recomputes the frozen
+  numbers, the gate and the stored depth from the development files; it writes nothing.
+  The script wrote the sealed config outside the repository. Nothing is frozen until
+  the author's review: the commit that adds `research/abstention/config/amendment2_frozen.json`
+  is the freeze. Run it from the repository root as
+  `PYTHONPATH=. .venv/bin/python docs/research/amendment2/freeze_design/dry_run.py <path outside the repository>`.
+
 ## Known limits
 
 - `a5_sim.py` seeded its first batch from Python's randomised `hash()`, so those runs

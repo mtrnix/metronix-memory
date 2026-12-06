@@ -1,0 +1,7 @@
+build_config passed every check in 29s
+code commit aea5e6ee774b0435698066b9a56e07d07bd2fdbf, content_sha256 3a54d71fc56ee0c41d3ed955eeeef2c16b450b30fb301593aac649ab6ee2652e
+bge-small: k 28, t_low 0.6761701787421077
+minilm: k 28, t_low 0.4565669298799264
+e5-base: k 25, t_low 0.8141712190176669
+bm25: k 25, t_low 18.72519646478233
+exit 0
