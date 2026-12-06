@@ -1,4 +1,4 @@
-.PHONY: setup dev test lint migrate docker-up docker-down clean test-installer prepare-release eval eval-all eval-save eval-compare eval-history memory-eval grid-search graph-rebuild graph-rebuild-dry graph-process bench-lme-setup bench-lme-smoke bench-lme bench-watch uninstall research-check research-step1 research-step2 research-step2-shape
+.PHONY: setup dev test lint migrate docker-up docker-down clean test-installer prepare-release eval eval-all eval-save eval-compare eval-history memory-eval grid-search graph-rebuild graph-rebuild-dry graph-process bench-lme-setup bench-lme-smoke bench-lme bench-watch uninstall research-check research-step1 research-step2 research-step2-shape research-amend2-dev
 
 setup:
 	python -m venv .venv
@@ -38,6 +38,9 @@ research-step2:
 
 research-step2-shape:
 	.venv/bin/python -m research.abstention.experiments.step2_shape
+
+research-amend2-dev:
+	.venv/bin/python -m research.abstention.experiments.amend2_dev
 
 migrate:
 	.venv/bin/alembic upgrade head
