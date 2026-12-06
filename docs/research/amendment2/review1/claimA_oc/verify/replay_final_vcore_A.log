@@ -1,0 +1,38 @@
+replay world A sb 0.389993 sw 0.000000 draws 0..29; seeds [20261206,1,d,0|1]; B 2000
+draw 0 0.3s
+draw 20 5.5s
+compare with raw_A_0_400.npz on 30 draws:
+  tau1               max |diff| 0.000e+00
+  tau10              max |diff| 0.000e+00
+  tau100             max |diff| 0.000e+00
+  tau1_a10           max |diff| 0.000e+00
+  C_obs10            max |diff| 0.000e+00
+  C_obs100           max |diff| 0.000e+00
+  C_pop10            max |diff| 0.000e+00
+  C_pop100           max |diff| 0.000e+00
+  U_pred3            max |diff| 2.220e-16
+  U_pred10           max |diff| 2.220e-16
+  U_pred30           max |diff| 2.220e-16
+  U_pred100          max |diff| 1.110e-16
+  U_obs3             max |diff| 0.000e+00
+  U_obs10            max |diff| 0.000e+00
+  U_obs30            max |diff| 0.000e+00
+  U_obs100           max |diff| 0.000e+00
+  F5_lo3             max |diff| 9.853e-16
+  F5_lo10            max |diff| 5.412e-16
+  F5_lo30            max |diff| 4.441e-16
+  F5_lo100           max |diff| 2.220e-16
+  F5_hi3             max |diff| 1.093e-15
+  F5_hi10            max |diff| 4.441e-16
+  F5_hi30            max |diff| 4.441e-16
+  F5_hi100           max |diff| 2.220e-16
+  F5_fail3           decisions differing: 0
+  F5_fail10          decisions differing: 0
+  F5_fail30          decisions differing: 0
+  F5_fail100         decisions differing: 0
+  guard_rows_tau1    max |diff| 0.000e+00
+  guard_rows_tau10   max |diff| 0.000e+00
+  guard_rows_tau100  max |diff| 0.000e+00
+  guard_rows_tau1_a10 max |diff| 0.000e+00
+done in 7.9 s
+exit 0

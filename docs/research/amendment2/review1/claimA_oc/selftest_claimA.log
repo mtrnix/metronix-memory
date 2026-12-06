@@ -1,0 +1,23 @@
+selftest seed 20261206; numpy 2.5.4
+m=10: tau_exact 7.178328341819 est_oc-solve 7.178328341819 |diff| 0.00e+00; FRRhat(tau) literal 0.049940 vectorised 0.049940; FRRhat(next lower score) 0.050140
+m=100: tau_exact 7.873706579617 est_oc-solve 7.873706579617 |diff| 0.00e+00; FRRhat(tau) literal 0.049948 vectorised 0.049948; FRRhat(next lower score) 0.052538
+tau1: weighted 5.658695491627 exact-rule 5.658695491627 order-stat 5.658695491627
+resample 0: tau1* vec 5.6722364767 lit 5.6722364767; m3 pred 0.18031/0.18031 obs 0.1382/0.1382; m10 pred 0.29317/0.29317 obs 0.2532/0.2532; m30 pred 0.39831/0.39831 obs 0.3641/0.3641; m100 pred 0.52034/0.52034 obs 0.4997/0.4997
+resample 1: tau1* vec 5.6992050393 lit 5.6992050393; m3 pred 0.19529/0.19529 obs 0.1688/0.1688; m10 pred 0.30603/0.30603 obs 0.2797/0.2797; m30 pred 0.40321/0.40321 obs 0.3860/0.3860; m100 pred 0.52099/0.52099 obs 0.5030/0.5030
+resample 2: tau1* vec 5.7912083135 lit 5.7912083135; m3 pred 0.17897/0.17897 obs 0.1349/0.1349; m10 pred 0.27127/0.27127 obs 0.2292/0.2292; m30 pred 0.35019/0.35019 obs 0.3169/0.3169; m100 pred 0.45926/0.45926 obs 0.4292/0.4292
+resample 3: tau1* vec 5.7752446209 lit 5.7752446209; m3 pred 0.17937/0.17937 obs 0.1342/0.1342; m10 pred 0.29835/0.29835 obs 0.2306/0.2306; m30 pred 0.41964/0.41964 obs 0.3256/0.3256; m100 pred 0.55677/0.55677 obs 0.4684/0.4684
+resample 4: tau1* vec 5.7361030262 lit 5.7361030262; m3 pred 0.19140/0.19140 obs 0.1714/0.1714; m10 pred 0.30346/0.30346 obs 0.2797/0.2797; m30 pred 0.42421/0.42421 obs 0.3900/0.3900; m100 pred 0.58384/0.58384 obs 0.5196/0.5196
+resample 5: tau1* vec 5.7279397432 lit 5.7279397432; m3 pred 0.18578/0.18578 obs 0.1422/0.1422; m10 pred 0.30036/0.30036 obs 0.2505/0.2505; m30 pred 0.40764/0.40764 obs 0.3688/0.3688; m100 pred 0.53128/0.53128 obs 0.5070/0.5070
+world A: nested True, memories past L 0
+   m=  1 t=3.6: sampler mean 0.1460 (MC SE 0.0020) world.frr 0.1430
+   m=  3 t=3.9: sampler mean 0.1463 (MC SE 0.0015) world.frr 0.1426
+   m= 10 t=4.3: sampler mean 0.1084 (MC SE 0.0015) world.frr 0.1067; world.sample_split 0.1089
+   m= 30 t=4.6: sampler mean 0.0934 (MC SE 0.0014) world.frr 0.0929
+   m=100 t=5.0: sampler mean 0.0586 (MC SE 0.0013) world.frr 0.0574; world.sample_split 0.0567
+world S: nested True, memories past L 0
+   m=  1 t=3.6: sampler mean 0.3507 (MC SE 0.0027) world.frr 0.3529
+   m=  3 t=3.9: sampler mean 0.6737 (MC SE 0.0030) world.frr 0.6768
+   m= 10 t=4.3: sampler mean 0.7122 (MC SE 0.0030) world.frr 0.7147; world.sample_split 0.7111
+   m= 30 t=4.6: sampler mean 0.7392 (MC SE 0.0033) world.frr 0.7411
+   m=100 t=5.0: sampler mean 0.7370 (MC SE 0.0034) world.frr 0.7392; world.sample_split 0.7358
+ALL CHECKS PASSED in 3.9 s

@@ -1,0 +1,20 @@
+world A (code 1) sb 0.389993 sw 0.000000; draws 0..399; B 2000; base seed 20261206; P_eval 120000; L_pool 3000; numpy 2.5.4
+draw    0     0.3s C obs10 0.0392 obs100 0.0352 | U pred/obs 10x 0.281/0.236 100x 0.720/0.637 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw   25     7.1s C obs10 0.0751 obs100 0.0571 | U pred/obs 10x 0.271/0.311 100x 0.715/0.714 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw   50    14.0s C obs10 0.0565 obs100 0.0917 | U pred/obs 10x 0.300/0.298 100x 0.755/0.738 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw   75    21.0s C obs10 0.0458 obs100 0.0372 | U pred/obs 10x 0.272/0.286 100x 0.706/0.753 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  100    28.4s C obs10 0.0299 obs100 0.0312 | U pred/obs 10x 0.261/0.217 100x 0.715/0.633 F5 fails[3,10,30,100] ...x | guard rows tau1 0
+draw  125    36.0s C obs10 0.0405 obs100 0.0252 | U pred/obs 10x 0.300/0.261 100x 0.743/0.716 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  150    44.8s C obs10 0.0445 obs100 0.0571 | U pred/obs 10x 0.278/0.286 100x 0.755/0.748 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  175    52.9s C obs10 0.0538 obs100 0.0525 | U pred/obs 10x 0.268/0.266 100x 0.707/0.720 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  200    60.6s C obs10 0.0465 obs100 0.0259 | U pred/obs 10x 0.261/0.233 100x 0.718/0.636 F5 fails[3,10,30,100] ...x | guard rows tau1 0
+draw  225    68.2s C obs10 0.0551 obs100 0.0558 | U pred/obs 10x 0.303/0.298 100x 0.724/0.725 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  250    75.9s C obs10 0.0505 obs100 0.0439 | U pred/obs 10x 0.296/0.314 100x 0.720/0.742 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  275    84.0s C obs10 0.0724 obs100 0.0983 | U pred/obs 10x 0.302/0.351 100x 0.725/0.800 F5 fails[3,10,30,100] ...x | guard rows tau1 0
+draw  300    92.5s C obs10 0.0585 obs100 0.0492 | U pred/obs 10x 0.267/0.308 100x 0.719/0.714 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  325   101.3s C obs10 0.0532 obs100 0.0658 | U pred/obs 10x 0.269/0.272 100x 0.695/0.696 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  350   110.2s C obs10 0.0512 obs100 0.0571 | U pred/obs 10x 0.299/0.326 100x 0.767/0.758 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  375   119.4s C obs10 0.0645 obs100 0.0744 | U pred/obs 10x 0.299/0.316 100x 0.735/0.732 F5 fails[3,10,30,100] .... | guard rows tau1 0
+draw  399   128.1s C obs10 0.0478 obs100 0.0532 | U pred/obs 10x 0.306/0.284 100x 0.743/0.718 F5 fails[3,10,30,100] .... | guard rows tau1 0
+wrote docs/research/amendment2/review1/claimA_oc/raw_A_0_400.npz; 400 draws in 128.1 s (0.32 s/draw)
+exit 0

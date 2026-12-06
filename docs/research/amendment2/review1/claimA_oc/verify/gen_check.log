@@ -1,0 +1,38 @@
+gen_check seed 777001, splits 150
+  cal rank  1: mean 3.03152 vs brute 3.02883; KS p 0.242
+  cal rank  2: mean 2.72562 vs brute 2.72676; KS p 0.910
+  cal rank 10: mean 2.06317 vs brute 2.06395; KS p 0.694
+  cal rank 21: mean 1.72778 vs brute 1.72892; KS p 0.268
+  cal gap r1-r21: KS p 0.071; monotone rows True
+world A (sb 0.3900 sw 0.0000), 150 splits each: reviewed sampler vs brute force
+  fire@1x t=3.6          0.14240 vs 0.14338  z = -0.70
+  fire@3x t=3.9          0.14307 vs 0.14267  z = +0.30
+  fire@10x t=4.3         0.10531 vs 0.10552  z = -0.16
+  fire@30x t=4.6         0.09307 vs 0.09168  z = +1.07
+  fire@100x t=5.0        0.05754 vs 0.05690  z = +0.52
+  fire10&~fire3          0.04398 vs 0.04351  z = +0.69
+  fire100&~fire30        0.02462 vs 0.02440  z = +0.33
+  fire30&~fire10         0.04088 vs 0.03981  z = +1.73
+  agree rows0,1 @100x    0.94875 vs 0.95076  z = -1.44
+  agree rows0,1 @3x      0.82481 vs 0.82709  z = -0.88
+  mean s(1) 3x           3.34868 vs 3.34906  z = -0.14
+  mean s(1) 10x          3.66946 vs 3.66960  z = -0.05
+  mean s(1) 30x          3.94374 vs 3.94209  z = +0.59
+  mean s(1) 100x         4.22428 vs 4.22289  z = +0.46
+world S (sb 1.1371 sw 0.9304), 150 splits each: reviewed sampler vs brute force
+  fire@1x t=3.6          0.35232 vs 0.35173  z = +0.28
+  fire@3x t=3.9          0.67660 vs 0.67586  z = +0.29
+  fire@10x t=4.3         0.71464 vs 0.71430  z = +0.14
+  fire@30x t=4.6         0.74065 vs 0.74017  z = +0.19
+  fire@100x t=5.0        0.73825 vs 0.73855  z = -0.11
+  fire10&~fire3          0.07630 vs 0.07742  z = -1.15
+  fire100&~fire30        0.04270 vs 0.04387  z = -1.46
+  fire30&~fire10         0.05803 vs 0.05945  z = -1.68
+  agree rows0,1 @100x    0.92507 vs 0.92230  z = +1.48
+  agree rows0,1 @3x      0.84746 vs 0.84627  z = +0.52
+  mean s(1) 3x           4.46958 vs 4.47137  z = -0.24
+  mean s(1) 10x          4.99110 vs 4.99249  z = -0.18
+  mean s(1) 30x          5.37949 vs 5.38110  z = -0.21
+  mean s(1) 100x         5.76433 vs 5.76702  z = -0.36
+done in 117.2 s
+exit 0

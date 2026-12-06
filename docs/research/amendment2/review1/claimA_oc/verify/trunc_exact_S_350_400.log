@@ -1,0 +1,8 @@
+trunc_exact world S draws 350..399 B 2000 seed 777003
+draw 350 2.0s pred3 0.1970/0.2080 tau10 6.8803/6.8803
+draw 360 30.7s pred3 0.1853/0.1906 tau10 7.0944/7.0944
+draw 370 60.1s pred3 0.1568/0.1589 tau10 7.0417/7.0417
+draw 380 89.5s pred3 0.1875/0.1968 tau10 7.0245/7.0253
+draw 390 117.8s pred3 0.1984/0.2061 tau10 6.8014/6.8231
+wrote trunc_exact_S_350_400.npz in 142.3 s
+exit 0

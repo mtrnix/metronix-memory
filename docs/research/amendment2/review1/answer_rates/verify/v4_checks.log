@@ -1,0 +1,36 @@
+100x gpd C strict: MC SD per resample 0.0023, bootstrap SD 0.0158, MC share of variance 0.021
+gpd validation: Category III quantities predicted below observed: 11 of 11
+  C@49_strict          pred-obs -0.0254  95% [-0.0745, +0.0249]  validates True
+  C@49_plain           pred-obs -0.0337  95% [-0.1158, +0.0450]  validates True
+  mm@49_strict         pred-obs -0.0589  95% [-0.1063, -0.0094]  validates False
+  mm@49_plain          pred-obs -0.0777  95% [-0.1601, -0.0118]  validates False
+  mg@49_strict         pred-obs -0.0384  95% [-0.0665, -0.0108]  validates False
+  mg@49_plain          pred-obs -0.0627  95% [-0.1027, -0.0229]  validates False
+  dm_strict            pred-obs -0.0246  95% [-0.0503, +0.0005]  validates True
+  dm_plain             pred-obs -0.0254  95% [-0.0672, +0.0048]  validates True
+  dg_strict            pred-obs -0.0079  95% [-0.0304, +0.0147]  validates True
+  dg_plain             pred-obs -0.0227  95% [-0.0516, +0.0048]  validates True
+  iii_top_is_evidence  pred-obs -0.0165  95% [-0.0568, +0.0233]  validates True
+deployed margin FRR at 100x by tail model: {'gpd': 0.056, 'gpd-0.15': 0.0292, 'emp': 0.0115, 'exp': 0.1492} gpd 95%: [0.035, 0.08]
+
+validation (N0 -> 10x): observed | reviewed gpd | mine gpd | mine gpd loo | mine EB scale | mine common scale
+  C_tau         +0.7718 | +0.7776 | +0.7780 | +0.7813 | +0.7663 | +0.7489
+  C_strict      +0.1383 | +0.1129 | +0.1116 | +0.1028 | +0.1513 | +0.2112
+  mm_strict     +0.1383 | +0.0794 | +0.0803 | +0.0768 | +0.0901 | +0.1243
+  mg_strict     +0.0851 | +0.0467 | +0.0466 | +0.0474 | +0.0473 | +0.0520
+  dC-mm_strict  +0.0000 | +0.0335 | +0.0313 | +0.0261 | +0.0612 | +0.0869
+  dC-mg_strict  +0.0532 | +0.0662 | +0.0650 | +0.0554 | +0.1040 | +0.1593
+  dm_frr        +0.0492 | +0.0716 | +0.0711 | +0.0740 | +0.0670 | +0.0585
+  dm-C_strict   +0.0000 | +0.0008 | +0.0016 | +0.0111 | -0.0338 | -0.0742
+  U_frr         +0.2814 | +0.2663 | +0.2669 | +0.2728 | +0.2509 | +0.1946
+
+100x: reviewed gpd | mine gpd | reviewed gpd-0.15 | mine gpd-0.15 | mine gpd loo | mine EB scale | mine common scale
+  C_tau         +0.8296 | +0.8290 | +0.8157 | +0.8158 | +0.8306 | +0.8193 | +0.7991
+  C_strict      +0.0363 | +0.0374 | +0.0514 | +0.0514 | +0.0348 | +0.0482 | +0.0624
+  mm_strict     +0.0603 | +0.0607 | +0.0850 | +0.0853 | +0.0592 | +0.0639 | +0.0744
+  mg_strict     +0.0499 | +0.0501 | +0.0698 | +0.0687 | +0.0494 | +0.0496 | +0.0450
+  dC-mm_strict  -0.0240 | -0.0233 | -0.0335 | -0.0339 | -0.0244 | -0.0157 | -0.0120
+  dC-mg_strict  -0.0136 | -0.0127 | -0.0184 | -0.0173 | -0.0146 | -0.0014 | +0.0174
+  dm_frr        +0.0560 | +0.0558 | +0.0292 | +0.0286 | +0.0576 | +0.0516 | +0.0435
+  dm-C_strict   +0.0309 | +0.0296 | +0.0179 | +0.0183 | +0.0326 | +0.0188 | +0.0109
+  U_frr         +0.5911 | +0.5919 | +0.5525 | +0.5524 | +0.5956 | +0.5940 | +0.6259

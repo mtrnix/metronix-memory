@@ -1,0 +1,56 @@
+replay world B sb 0.849521 sw 0.649760 draws 0..399; seeds [20261206,2,d,0|1]; B 2000
+draw 0 0.6s
+draw 20 12.0s
+draw 40 23.5s
+draw 60 35.7s
+draw 80 47.2s
+draw 100 59.5s
+draw 120 71.9s
+draw 140 85.5s
+draw 160 99.2s
+draw 180 113.0s
+draw 200 126.0s
+draw 220 139.7s
+draw 240 153.1s
+draw 260 166.2s
+draw 280 178.3s
+draw 300 191.5s
+draw 320 205.2s
+draw 340 219.6s
+draw 360 234.0s
+draw 380 248.9s
+compare with raw_B_0_400.npz on 400 draws:
+  tau1               max |diff| 0.000e+00
+  tau10              max |diff| 0.000e+00
+  tau100             max |diff| 0.000e+00
+  tau1_a10           max |diff| 0.000e+00
+  C_obs10            max |diff| 0.000e+00
+  C_obs100           max |diff| 0.000e+00
+  C_pop10            max |diff| 0.000e+00
+  C_pop100           max |diff| 0.000e+00
+  U_pred3            max |diff| 2.220e-16
+  U_pred10           max |diff| 3.331e-16
+  U_pred30           max |diff| 2.220e-16
+  U_pred100          max |diff| 2.220e-16
+  U_obs3             max |diff| 0.000e+00
+  U_obs10            max |diff| 0.000e+00
+  U_obs30            max |diff| 0.000e+00
+  U_obs100           max |diff| 0.000e+00
+  F5_lo3             max |diff| 6.731e-16
+  F5_lo10            max |diff| 7.563e-16
+  F5_lo30            max |diff| 4.406e-16
+  F5_lo100           max |diff| 4.441e-16
+  F5_hi3             max |diff| 9.853e-16
+  F5_hi10            max |diff| 6.523e-16
+  F5_hi30            max |diff| 4.302e-16
+  F5_hi100           max |diff| 4.441e-16
+  F5_fail3           decisions differing: 0
+  F5_fail10          decisions differing: 0
+  F5_fail30          decisions differing: 0
+  F5_fail100         decisions differing: 0
+  guard_rows_tau1    max |diff| 0.000e+00
+  guard_rows_tau10   max |diff| 0.000e+00
+  guard_rows_tau100  max |diff| 0.000e+00
+  guard_rows_tau1_a10 max |diff| 0.000e+00
+done in 262.2 s
+exit 0

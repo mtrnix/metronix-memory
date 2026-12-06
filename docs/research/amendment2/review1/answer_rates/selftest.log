@@ -1,0 +1,22 @@
+seed 7, reps 20000
+gpd xi=-0.10 rank  1: mean grow 0.62032 brute 0.62032; KS D 0.0018 p 1.000
+gpd xi=-0.10 rank  2: mean grow 0.58672 brute 0.58671; KS D 0.0072 p 0.675
+gpd xi=-0.10 rank  5: mean grow 0.56150 brute 0.56127; KS D 0.0126 p 0.085
+gpd xi=-0.10 rank 21: mean grow 0.53190 brute 0.53183; KS D 0.0108 p 0.192
+    P(own top stays top): grow 0.9650 brute 0.9638; incomplete 0.0003
+exp xi=+0.00 rank  1: mean grow 0.62447 brute 0.62454; KS D 0.0041 p 0.995
+exp xi=+0.00 rank  2: mean grow 0.59875 brute 0.59904; KS D 0.0124 p 0.092
+exp xi=+0.00 rank  5: mean grow 0.56650 brute 0.56667; KS D 0.0149 p 0.024
+exp xi=+0.00 rank 21: mean grow 0.53221 brute 0.53225; KS D 0.0062 p 0.834
+    P(own top stays top): grow 0.7852 brute 0.7862; incomplete 0.0009
+emp xi=+nan rank  1: mean grow 0.62000 brute 0.62000; KS D 0.0000 p 1.000
+emp xi=+nan rank  2: mean grow 0.58807 brute 0.58796; KS D 0.0046 p 0.983
+emp xi=+nan rank  5: mean grow 0.56431 brute 0.56432; KS D 0.0029 p 1.000
+emp xi=+nan rank 21: mean grow 0.53241 brute 0.53242; KS D 0.0054 p 0.926
+    P(own top stays top): grow 1.0000 brute 1.0000; incomplete 0.0008
+gpd xi=+0.15 rank  1: mean grow 0.63136 brute 0.63141; KS D 0.0033 p 1.000
+gpd xi=+0.15 rank  2: mean grow 0.59973 brute 0.59987; KS D 0.0059 p 0.875
+gpd xi=+0.15 rank  5: mean grow 0.56216 brute 0.56229; KS D 0.0089 p 0.411
+gpd xi=+0.15 rank 21: mean grow 0.52968 brute 0.52972; KS D 0.0090 p 0.397
+    P(own top stays top): grow 0.6992 brute 0.6989; incomplete 0.0007
+largest KS distance 0.0149 (two-sample 1% critical value about 0.0163)

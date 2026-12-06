@@ -1,0 +1,33 @@
+=== world A (verifier's replay, 400 draws)
+  C met 0.8925 (0.0155) failed 0.0725 (0.0130) not met 0.0350 (0.0092); check met+failed+notmet = 1.0000
+  F5 holds 0.0350 (0.0092); Claim A met 0.8700 (0.0168); C met & F5 holds 0.0225 (0.0074)
+  law fails by size: 3x 0.0375 (0.0095), 10x 0.0350 (0.0092), 30x 0.0375 (0.0095), 100x 0.0500 (0.0109)
+  100x side low/high: 0.0250 / 0.0250
+  guard any 0.0025; Claim A & guard holds 0.8675 (0.0170)
+  mean F5 interval HALF-width: 3x 0.0342, 10x 0.0542, 30x 0.0666, 100x 0.0679
+  C_pop10: reviewed-run mean 0.05064 vs committed 0.05066; diff -0.00002, z = -0.04
+  C_pop100: reviewed-run mean 0.05095 vs committed 0.05178; diff -0.00083, z = -0.97
+  C_obs10: reviewed-run mean 0.05062 vs committed 0.05092; diff -0.00030, z = -0.40
+  C_obs100: reviewed-run mean 0.05104 vs committed 0.05169; diff -0.00064, z = -0.59
+=== world B (verifier's replay, 400 draws)
+  C met 0.8175 (0.0193) failed 0.1475 (0.0177) not met 0.0350 (0.0092); check met+failed+notmet = 1.0000
+  F5 holds 0.0675 (0.0125); Claim A met 0.7875 (0.0205); C met & F5 holds 0.0300 (0.0085)
+  law fails by size: 3x 0.0525 (0.0112), 10x 0.0650 (0.0123), 30x 0.0550 (0.0114), 100x 0.0575 (0.0116)
+  100x side low/high: 0.0000 / 0.0575
+  guard any 1.0000; Claim A & guard holds 0.0000 (0.0000)
+  mean F5 interval HALF-width: 3x 0.0491, 10x 0.0657, 30x 0.0750, 100x 0.0814
+  C_pop10: reviewed-run mean 0.05234 vs committed 0.05306; diff -0.00071, z = -0.90
+  C_pop100: reviewed-run mean 0.05486 vs committed 0.05519; diff -0.00033, z = -0.34
+  C_obs10: reviewed-run mean 0.05241 vs committed 0.05309; diff -0.00069, z = -0.65
+  C_obs100: reviewed-run mean 0.05487 vs committed 0.05613; diff -0.00127, z = -0.99
+=== world S (verifier's replay, 400 draws)
+  C met 0.7350 (0.0221) failed 0.2400 (0.0214) not met 0.0250 (0.0078); check met+failed+notmet = 1.0000
+  F5 holds 0.1125 (0.0158); Claim A met 0.6900 (0.0231); C met & F5 holds 0.0450 (0.0104)
+  law fails by size: 3x 0.0575 (0.0116), 10x 0.0725 (0.0130), 30x 0.1100 (0.0156), 100x 0.1725 (0.0189)
+  100x side low/high: 0.0050 / 0.1675
+  guard any 1.0000; Claim A & guard holds 0.0000 (0.0000)
+  mean F5 interval HALF-width: 3x 0.0575, 10x 0.0717, 30x 0.0787, 100x 0.0829
+  C_pop10: reviewed-run mean 0.05419 vs committed 0.05648; diff -0.00229, z = -2.61
+  C_pop100: reviewed-run mean 0.05932 vs committed 0.06194; diff -0.00261, z = -2.39
+  C_obs10: reviewed-run mean 0.05436 vs committed 0.05685; diff -0.00249, z = -2.19
+  C_obs100: reviewed-run mean 0.05987 vs committed 0.06275; diff -0.00288, z = -2.08

@@ -1,0 +1,25 @@
+=== world A: 400 draws
+ [t21] C met 0.8875 (0.0158) failed 0.0900 (0.0143) | F5 holds 0.0400 (0.0098) | Claim A met 0.8625 (0.0172) | C pop10 0.0503 pop100 0.0517
+        U pred-pop 3x -0.0002, 10x +0.0007, 30x +0.0018, 100x +0.0015 | P(law fails) 3x 0.0500, 10x 0.0500, 30x 0.0325, 100x 0.0350 | draws with a row z_last > tau1 0.000, mean rows 0.0
+ [ext] C met 0.8875 (0.0158) failed 0.0900 (0.0143) | F5 holds 0.0400 (0.0098) | Claim A met 0.8625 (0.0172) | C pop10 0.0503 pop100 0.0517
+        U pred-pop 3x -0.0002, 10x +0.0007, 30x +0.0018, 100x +0.0015 | P(law fails) 3x 0.0500, 10x 0.0500, 30x 0.0325, 100x 0.0350 | draws with a row z_last > tau1 0.000, mean rows 0.0
+   draws where 'C met' differs between 21 and 120 ranks: 0 of 400
+   draws where 'F5 holds' differs between 21 and 120 ranks: 0 of 400
+   max |threshold difference|: tau1 0.00e+00, tau10 0.00e+00, tau100 0.00e+00
+=== world B: 400 draws
+ [t21] C met 0.8000 (0.0200) failed 0.1550 (0.0181) | F5 holds 0.0675 (0.0125) | Claim A met 0.7700 (0.0210) | C pop10 0.0530 pop100 0.0555
+        U pred-pop 3x -0.0035, 10x -0.0052, 30x -0.0087, 100x -0.0137 | P(law fails) 3x 0.0600, 10x 0.0675, 30x 0.0625, 100x 0.0600 | draws with a row z_last > tau1 1.000, mean rows 58.5
+ [ext] C met 0.8000 (0.0200) failed 0.1550 (0.0181) | F5 holds 0.0675 (0.0125) | Claim A met 0.7700 (0.0210) | C pop10 0.0529 pop100 0.0555
+        U pred-pop 3x -0.0026, 10x -0.0050, 30x -0.0087, 100x -0.0137 | P(law fails) 3x 0.0600, 10x 0.0675, 30x 0.0625, 100x 0.0600 | draws with a row z_last > tau1 0.507, mean rows 1.6
+   draws where 'C met' differs between 21 and 120 ranks: 0 of 400
+   draws where 'F5 holds' differs between 21 and 120 ranks: 0 of 400
+   max |threshold difference|: tau1 0.00e+00, tau10 1.86e-02, tau100 0.00e+00
+=== world S: 400 draws
+ [t21] C met 0.7325 (0.0221) failed 0.2450 (0.0215) | F5 holds 0.0875 (0.0141) | Claim A met 0.6900 (0.0231) | C pop10 0.0558 pop100 0.0610
+        U pred-pop 3x -0.0122, 10x -0.0171, 30x -0.0273, 100x -0.0404 | P(law fails) 3x 0.0575, 10x 0.0500, 30x 0.0825, 100x 0.1300 | draws with a row z_last > tau1 1.000, mean rows 180.4
+ [ext] C met 0.7325 (0.0221) failed 0.2450 (0.0215) | F5 holds 0.0900 (0.0143) | Claim A met 0.6875 (0.0232) | C pop10 0.0554 pop100 0.0610
+        U pred-pop 3x -0.0056, 10x -0.0154, 30x -0.0272, 100x -0.0404 | P(law fails) 3x 0.0375, 10x 0.0500, 30x 0.0825, 100x 0.1300 | draws with a row z_last > tau1 1.000, mean rows 16.7
+   draws where 'C met' differs between 21 and 120 ranks: 0 of 400
+   draws where 'F5 holds' differs between 21 and 120 ranks: 1 of 400
+   max |threshold difference|: tau1 0.00e+00, tau10 4.04e-02, tau100 0.00e+00
+wrote docs/research/amendment2/review1/claimA_oc/trunc_summary.json

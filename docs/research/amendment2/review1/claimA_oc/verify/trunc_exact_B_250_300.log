@@ -1,0 +1,8 @@
+trunc_exact world B draws 250..299 B 2000 seed 777003
+draw 250 2.0s pred3 0.1520/0.1538 tau10 5.8959/5.8967
+draw 260 29.9s pred3 0.1487/0.1499 tau10 6.0458/6.0458
+draw 270 58.6s pred3 0.1535/0.1540 tau10 5.9315/5.9315
+draw 280 88.0s pred3 0.1512/0.1520 tau10 5.9337/5.9337
+draw 290 116.1s pred3 0.1614/0.1629 tau10 5.8583/5.8583
+wrote trunc_exact_B_250_300.npz in 140.6 s
+exit 0

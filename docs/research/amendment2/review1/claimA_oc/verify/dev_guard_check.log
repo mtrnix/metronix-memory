@@ -1,0 +1,10 @@
+I-a N0 rows 995, questions 199
+alpha 0.05: tau1 approx 0.7085 (49 rows above); rows with s21 > tau1: 0 of 995 (0.0000) in 0 questions; scaled to 39,316 pairs: about 0
+alpha 0.10: tau1 approx 0.6853 (99 rows above); rows with s21 > tau1: 0 of 995 (0.0000) in 0 questions; scaled to 39,316 pairs: about 0
+s01: mean 0.6135 SD 0.0580 max 0.8398
+s21: mean 0.5335 SD 0.0450 max 0.6665
+s21 within-question SD 0.0143, between-question SD 0.0427, shrink factor 0.978
+alpha 0.05 tau1 0.7085, plug-in: expected calibration rows with s21 > tau1 about 0.0; P(guard holds) about 1.000 (Poisson)
+alpha 0.05 tau1 0.7085, shrunk: expected calibration rows with s21 > tau1 about 0.0; P(guard holds) about 1.000 (Poisson)
+alpha 0.10 tau1 0.6853, plug-in: expected calibration rows with s21 > tau1 about 0.1; P(guard holds) about 0.867 (Poisson)
+alpha 0.10 tau1 0.6853, shrunk: expected calibration rows with s21 > tau1 about 0.1; P(guard holds) about 0.924 (Poisson)

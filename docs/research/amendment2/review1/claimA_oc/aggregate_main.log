@@ -1,0 +1,54 @@
+Claim A operating characteristics [SIM], tag main, files ['0_400']; entries: estimate (Monte Carlo SE)
+
+=== world A: 400 draws; B 2000; base seed 20261206
+ C FRR component: met 0.8925 (0.0155)  failed 0.0725 (0.0130)  not met 0.0350 (0.0092)
+   committed (est_oc POOL_U, 400 draws): met 0.8875 failed 0.0850; z = +0.23 / -0.66
+ C observed FRR 10x mean 0.0506 SD 0.0108; 100x mean 0.0510 SD 0.0159
+ C population FRR 10x mean 0.0506 SD 0.0075; 100x mean 0.0510 SD 0.0123   (committed 0.0507 / 0.0518)
+ U by size:   pred mean | obs mean | pop mean | pred-pop | obs-pred (SD) | CI width | P(law fails) [low side, high side]
+     3x      0.1245 | 0.1248 | 0.1246 | -0.0001 | +0.0003 (0.0168) | 0.0685 | 0.0375 (0.0095) [0.0200, 0.0175]
+    10x      0.2821 | 0.2824 | 0.2814 | +0.0007 | +0.0003 (0.0271) | 0.1085 | 0.0350 (0.0092) [0.0225, 0.0125]
+    30x      0.4870 | 0.4872 | 0.4855 | +0.0016 | +0.0002 (0.0326) | 0.1331 | 0.0375 (0.0095) [0.0200, 0.0175]
+   100x      0.7155 | 0.7150 | 0.7136 | +0.0019 | -0.0004 (0.0335) | 0.1359 | 0.0500 (0.0109) [0.0250, 0.0250]
+   U at N0: obs 0.0504, pop 0.0503
+ sizes failed (0..4): {'0': 0.9, '1': 0.065, '2': 0.02, '3': 0.005, '4': 0.01}
+ F5 holds 0.0350 (0.0092); F5 does not hold 0.9650 (0.0092)
+ CLAIM A met (C met AND F5 not holding) 0.8700 (0.0168); C met AND F5 holds 0.0225 (0.0074)
+ 8.2.3 guard (some row has z21 > t): any threshold 0.0025 (0.0025); per threshold tau1 0.0000, tau10 0.0000, tau100 0.0000, tau1_a10 0.0025; mean rows tau1 0.0, tau10 0.0, tau100 0.0, tau1_a10 0.0
+ Claim A met and guard holds 0.8675 (0.0170); held-out memories past L 0
+
+=== world B: 400 draws; B 2000; base seed 20261206
+ C FRR component: met 0.8175 (0.0193)  failed 0.1475 (0.0177)  not met 0.0350 (0.0092)
+   committed (est_oc POOL_U, 400 draws): met 0.8050 failed 0.1625; z = +0.45 / -0.59
+ C observed FRR 10x mean 0.0524 SD 0.0150; 100x mean 0.0549 SD 0.0177
+ C population FRR 10x mean 0.0523 SD 0.0112; 100x mean 0.0549 SD 0.0139   (committed 0.0531 / 0.0552)
+ U by size:   pred mean | obs mean | pop mean | pred-pop | obs-pred (SD) | CI width | P(law fails) [low side, high side]
+     3x      0.1522 | 0.1566 | 0.1560 | -0.0038 | +0.0044 (0.0252) | 0.0982 | 0.0525 (0.0112) [0.0250, 0.0275]
+    10x      0.2764 | 0.2849 | 0.2831 | -0.0067 | +0.0086 (0.0345) | 0.1313 | 0.0650 (0.0123) [0.0175, 0.0475]
+    30x      0.4023 | 0.4155 | 0.4134 | -0.0111 | +0.0133 (0.0380) | 0.1500 | 0.0550 (0.0114) [0.0050, 0.0500]
+   100x      0.5430 | 0.5612 | 0.5588 | -0.0159 | +0.0182 (0.0402) | 0.1628 | 0.0575 (0.0116) [0.0000, 0.0575]
+   U at N0: obs 0.0507, pop 0.0507
+ sizes failed (0..4): {'0': 0.88, '1': 0.0525, '2': 0.035, '3': 0.0225, '4': 0.01}
+ F5 holds 0.0675 (0.0125); F5 does not hold 0.9325 (0.0125)
+ CLAIM A met (C met AND F5 not holding) 0.7875 (0.0205); C met AND F5 holds 0.0300 (0.0085)
+ 8.2.3 guard (some row has z21 > t): any threshold 1.0000 (0.0000); per threshold tau1 1.0000, tau10 0.5400, tau100 0.1000, tau1_a10 1.0000; mean rows tau1 60.2, tau10 1.9, tau100 0.2, tau1_a10 200.3
+ Claim A met and guard holds 0.0000 (0.0000); held-out memories past L 0
+
+=== world S: 400 draws; B 2000; base seed 20261206
+ C FRR component: met 0.7350 (0.0221)  failed 0.2400 (0.0214)  not met 0.0250 (0.0078)
+   committed (est_oc POOL_U, 400 draws): met 0.6975 failed 0.2800; z = +1.18 / -1.29
+ C observed FRR 10x mean 0.0544 SD 0.0163; 100x mean 0.0599 SD 0.0196
+ C population FRR 10x mean 0.0542 SD 0.0122; 100x mean 0.0593 SD 0.0152   (committed 0.0565 / 0.0619)
+ U by size:   pred mean | obs mean | pop mean | pred-pop | obs-pred (SD) | CI width | P(law fails) [low side, high side]
+     3x      0.1846 | 0.1978 | 0.1964 | -0.0118 | +0.0132 (0.0284) | 0.1151 | 0.0575 (0.0116) [0.0050, 0.0525]
+    10x      0.3094 | 0.3289 | 0.3281 | -0.0187 | +0.0195 (0.0361) | 0.1433 | 0.0725 (0.0130) [0.0050, 0.0675]
+    30x      0.4190 | 0.4499 | 0.4490 | -0.0300 | +0.0309 (0.0402) | 0.1573 | 0.1100 (0.0156) [0.0075, 0.1025]
+   100x      0.5339 | 0.5775 | 0.5768 | -0.0430 | +0.0437 (0.0427) | 0.1658 | 0.1725 (0.0189) [0.0050, 0.1675]
+   U at N0: obs 0.0503, pop 0.0501
+ sizes failed (0..4): {'0': 0.8025, '1': 0.085, '2': 0.0375, '3': 0.0475, '4': 0.0275}
+ F5 holds 0.1125 (0.0158); F5 does not hold 0.8875 (0.0158)
+ CLAIM A met (C met AND F5 not holding) 0.6900 (0.0231); C met AND F5 holds 0.0450 (0.0104)
+ 8.2.3 guard (some row has z21 > t): any threshold 1.0000 (0.0000); per threshold tau1 1.0000, tau10 0.9550, tau100 0.3850, tau1_a10 1.0000; mean rows tau1 188.5, tau10 6.7, tau100 1.0, tau1_a10 534.1
+ Claim A met and guard holds 0.0000 (0.0000); held-out memories past L 0
+
+wrote docs/research/amendment2/review1/claimA_oc/claimA_oc_main.json

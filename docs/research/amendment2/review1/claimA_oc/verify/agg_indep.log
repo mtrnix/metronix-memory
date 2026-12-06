@@ -1,0 +1,45 @@
+=== world A: verifier independent 400 draws (memories past 3000 pool items: 0)
+  C met              verifier 0.8775 (0.0164) | reviewed 0.8925 | z -0.67
+  C failed           verifier 0.1050 (0.0153) | reviewed 0.0725 | z +1.62
+  C not met          verifier 0.0175 (0.0066) | reviewed 0.0350 | z -1.55
+  F5 holds           verifier 0.0425 (0.0101) | reviewed 0.0350 | z +0.55
+  Claim A met        verifier 0.8450 (0.0181) | reviewed 0.8700 | z -1.01
+  C met & F5 holds   verifier 0.0325 (0.0089) | reviewed 0.0225 | z +0.87
+  law fails   3x     verifier 0.0375 | reviewed 0.0375 | z +0.00; pred-pop verifier -0.0014 reviewed -0.0001
+  law fails  10x     verifier 0.0425 | reviewed 0.0350 | z +0.55; pred-pop verifier -0.0009 reviewed +0.0007
+  law fails  30x     verifier 0.0450 | reviewed 0.0375 | z +0.53; pred-pop verifier -0.0002 reviewed +0.0016
+  law fails 100x     verifier 0.0425 | reviewed 0.0500 | z -0.51; pred-pop verifier +0.0001 reviewed +0.0019
+  C pop10: verifier 0.05147 (SD 0.00736) | reviewed 0.05064 | committed 0.05066; z verifier-committed +1.52; max |world.frr - verifier quadrature| 6.9e-13; finite-pool form minus world.frr mean -1.0e-06
+  C pop100: verifier 0.05244 (SD 0.01196) | reviewed 0.05095 | committed 0.05178; z verifier-committed +0.80; max |world.frr - verifier quadrature| 1.2e-10; finite-pool form minus world.frr mean -8.0e-08
+  C met in committed table 0.8875: z verifier-committed -0.44; pooled verifier+reviewed C met 0.8850, Claim A met 0.8575
+  guard rows tau1 mean verifier 0.0 | reviewed 0.0
+=== world B: verifier independent 400 draws (memories past 3000 pool items: 0)
+  C met              verifier 0.8000 (0.0200) | reviewed 0.8175 | z -0.63
+  C failed           verifier 0.1525 (0.0180) | reviewed 0.1475 | z +0.20
+  C not met          verifier 0.0475 (0.0106) | reviewed 0.0350 | z +0.89
+  F5 holds           verifier 0.0525 (0.0112) | reviewed 0.0675 | z -0.89
+  Claim A met        verifier 0.7800 (0.0207) | reviewed 0.7875 | z -0.26
+  C met & F5 holds   verifier 0.0200 (0.0070) | reviewed 0.0300 | z -0.91
+  law fails   3x     verifier 0.0425 | reviewed 0.0525 | z -0.67; pred-pop verifier -0.0024 reviewed -0.0038
+  law fails  10x     verifier 0.0575 | reviewed 0.0650 | z -0.44; pred-pop verifier -0.0054 reviewed -0.0067
+  law fails  30x     verifier 0.0575 | reviewed 0.0550 | z +0.15; pred-pop verifier -0.0099 reviewed -0.0111
+  law fails 100x     verifier 0.0500 | reviewed 0.0575 | z -0.47; pred-pop verifier -0.0156 reviewed -0.0159
+  C pop10: verifier 0.05166 (SD 0.01069) | reviewed 0.05234 | committed 0.05306; z verifier-committed -1.80; max |world.frr - verifier quadrature| 4.0e-07; finite-pool form minus world.frr mean -1.6e-06
+  C pop100: verifier 0.05365 (SD 0.01364) | reviewed 0.05486 | committed 0.05519; z verifier-committed -1.60; max |world.frr - verifier quadrature| 4.2e-06; finite-pool form minus world.frr mean -2.9e-07
+  C met in committed table 0.8050: z verifier-committed -0.18; pooled verifier+reviewed C met 0.8087, Claim A met 0.7837
+  guard rows tau1 mean verifier 56.4 | reviewed 60.2
+=== world S: verifier independent 400 draws (memories past 3000 pool items: 0)
+  C met              verifier 0.7600 (0.0214) | reviewed 0.7350 | z +0.81
+  C failed           verifier 0.2100 (0.0204) | reviewed 0.2400 | z -1.02
+  C not met          verifier 0.0300 (0.0085) | reviewed 0.0250 | z +0.43
+  F5 holds           verifier 0.0850 (0.0139) | reviewed 0.1125 | z -1.31
+  Claim A met        verifier 0.7200 (0.0224) | reviewed 0.6900 | z +0.93
+  C met & F5 holds   verifier 0.0400 (0.0098) | reviewed 0.0450 | z -0.35
+  law fails   3x     verifier 0.0675 | reviewed 0.0575 | z +0.58; pred-pop verifier -0.0123 reviewed -0.0118
+  law fails  10x     verifier 0.0575 | reviewed 0.0725 | z -0.86; pred-pop verifier -0.0179 reviewed -0.0187
+  law fails  30x     verifier 0.0800 | reviewed 0.1100 | z -1.45; pred-pop verifier -0.0289 reviewed -0.0300
+  law fails 100x     verifier 0.1450 | reviewed 0.1725 | z -1.06; pred-pop verifier -0.0423 reviewed -0.0430
+  C pop10: verifier 0.05471 (SD 0.01366) | reviewed 0.05419 | committed 0.05648; z verifier-committed -1.91; max |world.frr - verifier quadrature| 5.0e-06; finite-pool form minus world.frr mean -2.0e-06
+  C pop100: verifier 0.05985 (SD 0.01744) | reviewed 0.05932 | committed 0.06194; z verifier-committed -1.78; max |world.frr - verifier quadrature| 3.4e-05; finite-pool form minus world.frr mean +7.2e-07
+  C met in committed table 0.6975: z verifier-committed +1.99; pooled verifier+reviewed C met 0.7475, Claim A met 0.7050
+  guard rows tau1 mean verifier 189.9 | reviewed 188.5

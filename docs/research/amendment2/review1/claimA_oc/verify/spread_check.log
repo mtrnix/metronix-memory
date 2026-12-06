@@ -1,0 +1,4 @@
+dev pilot (scores): within-question SD s01 0.0384, s21 0.0143, ratio 0.374; mean s01-s21 gap 0.0800; s21 within SD in gap units 0.179
+world A (item-SD units, sb 0.390 sw 0.000): within-question SD z1 0.3822, z21 0.1055, ratio 0.276; mean gap 1.3056; z21 within SD in gap units 0.081
+world B (item-SD units, sb 0.850 sw 0.650): within-question SD z1 0.7716, z21 0.6614, ratio 0.857; mean gap 1.2764; z21 within SD in gap units 0.518
+world S (item-SD units, sb 1.137 sw 0.930): within-question SD z1 1.0377, z21 0.9595, ratio 0.925; mean gap 1.2952; z21 within SD in gap units 0.741

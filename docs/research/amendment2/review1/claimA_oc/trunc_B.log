@@ -1,0 +1,19 @@
+world B sb 0.849521 sw 0.649760; draws 0..399; B 2000; base seed 20261206; L_EXT 120
+draw    0    1.2s pred100 t21 0.5275 ext 0.5275 pop 0.5745; guard rows tau1 t21 36 ext 0
+draw   25   31.8s pred100 t21 0.5285 ext 0.5285 pop 0.5690; guard rows tau1 t21 46 ext 0
+draw   50   60.7s pred100 t21 0.5875 ext 0.5875 pop 0.6303; guard rows tau1 t21 44 ext 0
+draw   75   88.2s pred100 t21 0.5354 ext 0.5354 pop 0.5649; guard rows tau1 t21 124 ext 11
+draw  100  118.9s pred100 t21 0.6083 ext 0.6083 pop 0.6267; guard rows tau1 t21 57 ext 0
+draw  125  152.6s pred100 t21 0.5507 ext 0.5507 pop 0.5404; guard rows tau1 t21 40 ext 0
+draw  150  187.9s pred100 t21 0.5878 ext 0.5878 pop 0.5919; guard rows tau1 t21 86 ext 1
+draw  175  221.2s pred100 t21 0.5173 ext 0.5173 pop 0.5618; guard rows tau1 t21 60 ext 0
+draw  200  251.4s pred100 t21 0.5821 ext 0.5821 pop 0.6315; guard rows tau1 t21 77 ext 2
+draw  225  279.1s pred100 t21 0.5229 ext 0.5229 pop 0.5894; guard rows tau1 t21 44 ext 0
+draw  250  307.4s pred100 t21 0.5809 ext 0.5809 pop 0.6013; guard rows tau1 t21 48 ext 0
+draw  275  337.9s pred100 t21 0.5584 ext 0.5584 pop 0.5907; guard rows tau1 t21 79 ext 2
+draw  300  366.3s pred100 t21 0.5611 ext 0.5611 pop 0.5183; guard rows tau1 t21 152 ext 13
+draw  325  391.1s pred100 t21 0.4701 ext 0.4701 pop 0.5060; guard rows tau1 t21 122 ext 2
+draw  350  415.5s pred100 t21 0.5306 ext 0.5306 pop 0.5835; guard rows tau1 t21 98 ext 8
+draw  375  443.9s pred100 t21 0.5550 ext 0.5550 pop 0.5340; guard rows tau1 t21 37 ext 1
+wrote docs/research/amendment2/review1/claimA_oc/trunc_B_0_400.npz in 472.6 s (1.18 s/draw)
+exit 0

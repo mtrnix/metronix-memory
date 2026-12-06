@@ -1,0 +1,6 @@
+world A: t21: C met 0.8875 F5 holds 0.0400 Claim A 0.8625; draws with a row z_last (21 or 120) > tau1 0.000 | ext: C met 0.8875 F5 holds 0.0400 Claim A 0.8625; draws with a row z_last (21 or 120) > tau1 0.000 | changed C met 0, F5 0
+world B: t21: C met 0.8000 F5 holds 0.0675 Claim A 0.7700; draws with a row z_last (21 or 120) > tau1 1.000 | ext: C met 0.8000 F5 holds 0.0675 Claim A 0.7700; draws with a row z_last (21 or 120) > tau1 0.507 | changed C met 0, F5 0
+world S: t21: C met 0.7325 F5 holds 0.0875 Claim A 0.6900; draws with a row z_last (21 or 120) > tau1 1.000 | ext: C met 0.7325 F5 holds 0.0900 Claim A 0.6875; draws with a row z_last (21 or 120) > tau1 1.000 | changed C met 0, F5 1
+world A F5 interval half-widths: 3x 0.0342, 10x 0.0542, 30x 0.0666, 100x 0.0679
+world B F5 interval half-widths: 3x 0.0491, 10x 0.0657, 30x 0.0750, 100x 0.0814
+world S F5 interval half-widths: 3x 0.0575, 10x 0.0717, 30x 0.0787, 100x 0.0829

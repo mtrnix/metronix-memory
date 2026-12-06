@@ -94,6 +94,35 @@ Section 8.2.3, which did not exist when those scripts ran.
 | BM25 stress test | `theorist/sim_bm25.py`, `theorist/sim_bm25_{frozen,per_memory}.log` |
 | Free-endpoint fit: $\gamma$ 5 became 2.8; rarely calibratable | `sim_compare_all.log` |
 | Transform changes fire counts by about 5% | `sim_power.log`, `sim_power.json` |
+| PROOFS.md §5 remark: the two-type example exceeding $1-(1-\alpha)^m$; sessions against independent items | `review1/proofs_remark_check.py`, `review1/proofs_remark_check.log` |
+| 8.2.5 answer-rate predictions: $10\times$ readings | `review1/answer_rates/read_10x.log`, `read_10x.json` |
+| 8.2.5 answer-rate predictions: $100\times$ under each tail model, paired differences | `review1/answer_rates/predict_100x_{gpd,gpd-0.15,emp,exp}.log`, `summary.log` |
+| 8.2.5 validation from $N_0$ to $10\times$ (11 of 11 Category III rates low) | `review1/answer_rates/validate_10x_*.log`, `verify/v4_checks.log` |
+| 8.2.5 model ranges: shrunk and common tail scales | `review1/answer_rates/verify/v3_*.log` |
+| 8.2.6 operating characteristics of Claim A | `review1/claimA_oc/aggregate_main.log`, `claimA_oc_main.json`, raw `raw_{A,B,S}_0_400.npz` |
+| 8.2.6 replay of the committed C rows with their seeds | `review1/claimA_oc/replicate_est_oc_{A,B,S}.log` |
+| 8.2.6 guard in the worlds; truncation, 21 ranks against all 490 | `review1/claimA_oc/aggregate_main.log`, `review1/claimA_oc/verify/agg_trunc_exact.log` |
+| 8.2.6 guard on the pilot rows (0 of 995 rows; largest $s_{(21)}$ 0.6665); rank-21 spread | `review1/claimA_oc/verify/dev_guard_check.log`, `verify/spread_check.log` |
+| 8.2.6 new seeds in world S (four 400-draw sets) | `review1/claimA_oc/aggregate_main.log`, `trunc_aggregate.log`, `verify/agg_indep.log`, `verify/agg_trunc_exact.log`, `verify/agg_replay.log` |
+| 8.2.10 F5 with $\hat\tau_1$ frozen | `review1/claimA_oc/verify/f5_reading_{A,B,S}.log` |
+
+## Review of 2026-12-06 (`review1/`)
+
+Written and run on 2026-12-06 for the author's review of Section 8.2, before the
+development stage. They read the committed pilot rows and synthetic worlds only; nothing
+was embedded or scored. Run them from the repository root as
+`.venv/bin/python -I <script>`; the `run_*.sh` files show the exact commands and seeds.
+
+Each folder's `verify/` holds second-script checks of its main numbers:
+
+- `answer_rates/verify/`: `v1_read10x.py` recomputes the $10\times$ readings; `v2_growth.py`
+  the gpd and gpd-0.15 validation and $100\times$ predictions; `v4_checks.py` only re-reads
+  the emp and exp outputs. `v3_shrink.py` is itself the source of the shrunk and
+  common-scale ranges, and no other script checks it.
+- `claimA_oc/verify/`: a replay of all 1,200 draws with separate code (`agg_replay.log`),
+  an independent run with new seeds (`agg_indep.log`), exact counts with all 490 ranks
+  (`agg_trunc_exact.log`), the F5 bootstrap with $\hat\tau_1$ frozen (`f5_reading_*.log`),
+  and two reads of the committed pilot rows: `dev_guard_check.log` and `spread_check.log`.
 
 ## Known limits
 

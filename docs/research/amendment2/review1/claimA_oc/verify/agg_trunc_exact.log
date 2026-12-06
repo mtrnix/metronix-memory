@@ -1,0 +1,28 @@
+=== world B: 400 paired draws from 8 files
+  [t21  ] C met 0.8225  F5 holds 0.0500  Claim A met 0.7950  | pred-pop 3x -0.0031, 10x -0.0045, 30x -0.0079, 100x -0.0136 | law fails 3x 0.0450, 10x 0.0425, 30x 0.0550, 100x 0.0350
+  [exact] C met 0.8225  F5 holds 0.0475  Claim A met 0.7950  | pred-pop 3x -0.0022, 10x -0.0043, 30x -0.0079, 100x -0.0136 | law fails 3x 0.0425, 10x 0.0425, 30x 0.0550, 100x 0.0350
+  draws where 'C met' differs (21 ranks vs exact): 0 of 400
+  draws where 'F5 holds' differs (21 ranks vs exact): 1 of 400
+  draws where 'Claim A met' differs (21 ranks vs exact): 0 of 400
+  law-fails decision differs at 3x: 1 of 400
+  law-fails decision differs at 10x: 0 of 400
+  law-fails decision differs at 30x: 0 of 400
+  law-fails decision differs at 100x: 0 of 400
+  tau1: draws with a different threshold 0, max |diff| 0.000e+00
+  tau10: draws with a different threshold 49, max |diff| 9.004e-03
+  tau100: draws with a different threshold 0, max |diff| 0.000e+00
+  U_pred3 exact minus 21-rank: mean +0.0009, SD 0.0005, max +0.0025
+=== world S: 400 paired draws from 8 files
+  [t21  ] C met 0.7200  F5 holds 0.1300  Claim A met 0.6475  | pred-pop 3x -0.0148, 10x -0.0207, 30x -0.0313, 100x -0.0445 | law fails 3x 0.0700, 10x 0.0800, 30x 0.1150, 100x 0.1575
+  [exact] C met 0.7225  F5 holds 0.1275  Claim A met 0.6500  | pred-pop 3x -0.0082, 10x -0.0191, 30x -0.0313, 100x -0.0445 | law fails 3x 0.0475, 10x 0.0750, 30x 0.1150, 100x 0.1575
+  draws where 'C met' differs (21 ranks vs exact): 1 of 400
+  draws where 'F5 holds' differs (21 ranks vs exact): 1 of 400
+  draws where 'Claim A met' differs (21 ranks vs exact): 1 of 400
+  law-fails decision differs at 3x: 13 of 400
+  law-fails decision differs at 10x: 2 of 400
+  law-fails decision differs at 30x: 0 of 400
+  law-fails decision differs at 100x: 0 of 400
+  tau1: draws with a different threshold 0, max |diff| 0.000e+00
+  tau10: draws with a different threshold 237, max |diff| 3.664e-02
+  tau100: draws with a different threshold 0, max |diff| 0.000e+00
+  U_pred3 exact minus 21-rank: mean +0.0066, SD 0.0020, max +0.0149

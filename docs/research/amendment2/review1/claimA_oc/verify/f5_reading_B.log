@@ -1,0 +1,5 @@
+world B draws 0..399: refit reading reproduces raw F5 decisions: True
+  [refit ] law fails by size 3x 0.0525, 10x 0.0650, 30x 0.0550, 100x 0.0575 | F5 holds 0.0675 | Claim A met 0.7875
+  [frozen] law fails by size 3x 0.0675, 10x 0.0750, 30x 0.0625, 100x 0.0650 | F5 holds 0.0775 | Claim A met 0.7800
+done in 423.1 s
+exit 0

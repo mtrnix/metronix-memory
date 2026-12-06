@@ -1,7 +1,8 @@
 # Scale-free abstention for agent memory
 
-Research proposal. Status: agreed direction, ~~nothing built yet~~ *Steps 1–2 done; Section 8.2
-awaiting the author's review (Amendment 2, 2026-12-06)*. Date: 2026-12-05.
+Research proposal. Status: agreed direction, ~~nothing built yet~~ ~~*Steps 1–2 done; Section 8.2
+awaiting the author's review (Amendment 2, 2026-12-06)*~~ *Steps 1–2 done; Section 8.2
+reviewed by the author on 2026-12-06; its development stage is next*. Date: 2026-12-05.
 Branch: `research/scale-free-abstention` (from `origin/main` at `dc5012d`).
 
 ## 1. Summary
@@ -29,8 +30,11 @@ always firing as $N$ grows.
    level-$\alpha$ guarantee costs the same as retrieving from a memory $1/\alpha$ times
    larger (Proposition 4).
 
-*Amendment 2 (2026-12-06).* The primary line is now Section 8.2, awaiting the author's
-review: a top-score threshold calibrated at $N_0$ and corrected for $N$ with Proposition 3.
+*Amendment 2 (2026-12-06).* The primary line is now Section 8.2, ~~awaiting the author's
+review~~ *reviewed by the author on 2026-12-06*: a top-score threshold calibrated at $N_0$
+and corrected for $N$ with Proposition 3. *At the review the verdict was split into two
+claims reported separately, calibration (A) and answer rate (B); bge-small decides, MiniLM
+and e5 are replications, and BM25 is a scope statement.*
 For the gap test, result 1 is tested from $N_0$ to $100\times$ (about $4.9\times10^4$),
 because the full pool is not run (Section 7.3), and F4 is amended. For result 2, under this
 study's growth protocol $1-(1-\alpha)^{N/N_0}$ is not an upper bound (Section 5.3, scope
@@ -578,7 +582,10 @@ the Step 2 pilot (`53c513f`) and before any new data is touched: no new embeddin
 score on a memory larger than $10\times$, no held-out question embedded or scored, LoCoMo
 not opened.
 
-**Status: awaiting the author's review.**
+**Status:** ~~awaiting the author's review.~~ *Reviewed by the author on 2026-12-06. The
+decisions are recorded in 8.2.14 ("Review of 2026-12-06") and as dated edits in 8.2.1,
+8.2.5, 8.2.6, 8.2.7, 8.2.10, 8.2.11 and 8.2.13, committed before the development stage
+(8.2.9) starts.*
 
 - This amendment is committed as drafted. Defaults are marked **[DECISION n]** and listed
   in 8.2.14.
@@ -598,6 +605,8 @@ Section 3 (correction), Section 5.3 (scope of Proposition 3), Section 6, Section
 - [READ-d]: computed from committed development rows, or from the development corpus
   (ids, texts and flags only; nothing embedded or scored).
 - [SIM]: a synthetic simulation.
+- [SIM-d]: a simulation from a model fitted to committed development rows (added at the
+  review of 2026-12-06).
 - [RSN]: reasoned.
 - The design scripts behind every [SIM] and [READ-d] number are committed with their logs
   under `docs/research/amendment2/`. They are design scratch, not package code. Its
@@ -617,8 +626,20 @@ Operational reading:
   $100\times$. The claim is not reworded to "at or below $\alpha$" **[DECISION 4]**.
 - "Higher answer rate": the strict answer rate at matched FRR, against the margin and the
   gap test, at both $10\times$ and $100\times$ **[DECISIONS 2, 3]**.
-- Scorers: bge-small, MiniLM, e5, and BM25 with frozen statistics (8.2.8)
-  **[DECISIONS 5, 6]**.
+- ~~Scorers: bge-small, MiniLM, e5, and BM25 with frozen statistics (8.2.8)
+  **[DECISIONS 5, 6]**.~~
+- *Review of 2026-12-06.* Scorers (8.2.8) **[DECISIONS 5, 6]**:
+  - bge-small decides;
+  - MiniLM and e5 are replications, each reported as replicated or not replicated by the
+    same rules;
+  - BM25 with frozen statistics is a scope statement with no decision.
+- *Review of 2026-12-06.* The claim is read as two claims, reported separately and never
+  combined into one label (8.2.6):
+  - **Claim A, calibration** ("holds the false-retrieval rate at alpha at $10\times$ and
+    $100\times$"): the FRR component for C, plus the F5 reading for U (8.2.10), which
+    tests the growth law that C's correction rests on;
+  - **Claim B, power** ("keeps a higher answer rate than the gap test and the margin"):
+    the answer-rate component.
 
 #### 8.2.2 Growth law of the protocol, and what Proposition 3 gives
 
@@ -768,6 +789,86 @@ favours the baselines.
     U;
   - the gate's cross-fit values (8.2.9).
 
+**Answer rates, predicted before any new data** (added at the review of 2026-12-06;
+bge-small, $\alpha=0.05$, development rows only; files under
+`docs/research/amendment2/review1/answer_rates/`):
+
+- $10\times$ is read from the committed pilot rows [READ-d, `read_10x.log`]. $100\times$ is
+  simulated by growing the $10\times$ rows with a generalised Pareto tail per question,
+  one shape pooled over questions ($\hat\xi=-0.10$) [SIM-d, `predict_100x_gpd.log`]: a
+  model fitted to development rows, not a reading.
+- C cannot be fitted yet, because its calibration pairs are first scored in the
+  development stage. Its stand-in at each size is the in-sample top-score threshold with
+  at most 49 of the 995 development I-a rows above it, so its FRR is 0.049 by
+  construction. The real C will sit elsewhere: the held-out SD of its FRR at a frozen
+  threshold is about 0.01 [SIM].
+- The deployed margin is also a stand-in: matched at $N_0$ on the 995 I-a rows
+  ($\tau=0.04542$), not on the calibration pairs.
+- Brackets: 95% cluster-bootstrap intervals over the 199 development questions, every
+  threshold refitted, 2,000 resamples. At $100\times$ they leave out model uncertainty,
+  which is given below.
+
+| Rule | strict $10\times$ | plain $10\times$ | strict $100\times$ | plain $100\times$ |
+|---|---|---|---|---|
+| C (stand-in) | 0.138 [0.091, 0.196] | 0.282 [0.221, 0.372] | 0.036 [0.011, 0.073] | 0.131 [0.086, 0.190] |
+| Margin, matched | 0.138 [0.085, 0.190] | 0.207 [0.147, 0.293] | 0.060 [0.028, 0.098] | 0.134 [0.091, 0.185] |
+| Gap, matched | 0.085 [0.047, 0.126] | 0.133 [0.085, 0.184] | 0.050 [0.025, 0.082] | 0.097 [0.067, 0.138] |
+| Margin, deployed (FRR 0.049; $100\times$ 0.056 [0.035, 0.080]) | 0.138 | 0.207 | 0.067 | 0.146 |
+| Gap test, deployed (FRR 0.012; $100\times$ 0.017) | 0.032 | 0.059 | 0.030 | 0.050 |
+
+Predicted strict differences, with paired intervals [`summary.log`]:
+
+- $\Delta_{\text{margin}}$: $+0.000$ $[-0.053,+0.063]$ at $10\times$; $-0.024$
+  $[-0.056,+0.009]$ at $100\times$. On development at $10\times$ the matched and the
+  deployed margin fire on the same Category III memories, so this is one comparison, not
+  two.
+- $\Delta_{\text{gap}}$: $+0.053$ $[+0.006,+0.109]$ at $10\times$; $-0.014$
+  $[-0.046,+0.023]$ at $100\times$.
+- **Predicted: Claim B is not met.** C is predicted not above the matched margin at
+  either size, and not above the matched gap at $100\times$.
+
+Limits of the $100\times$ numbers [SIM-d, `verify/v3_*.log`, `verify/v4_checks.log`]:
+
+- Used to predict $10\times$ from $N_0$, the same model predicted every Category III rate
+  too low (11 of 11), and the matched margin and matched gap significantly so (strict
+  $-0.059$ and $-0.038$; `validate_10x_gpd.log`). The $100\times$ levels above are
+  therefore likely low. Differences between rules are less affected, but at $10\times$ the
+  model's differences leaned towards C ($+0.034$ against the margin, $+0.013$ against the
+  gap).
+- C's $100\times$ strict rate is 0.036–0.062 across treatments of the per-question tail
+  scales, and 0.013–0.069 across tail families (`summary.log`). With the scales shrunk
+  towards their mean,
+  $\Delta_{\text{gap}}(100\times)$ is $-0.001$, and $+0.017$ with one common scale;
+  $\Delta_{\text{margin}}(100\times)$ stays negative ($-0.016$ and $-0.012$).
+- The deployed margin's predicted $100\times$ FRR is 0.056 under the chosen model and
+  0.012–0.149 across all fitted models.
+- The model-choice rule was written after a first comparison of the models with the
+  $10\times$ readings had been seen. It fell back to its stated default.
+
+**If Claim A holds and Claim B fails** (verbatim, the author's review of 2026-12-06): "the
+paper's main finding is that a margin calibrated once needs no correction and answers as
+often."
+
+Each part of the sentence is used only as far as named held-out readings support it.
+These readings carry no decision:
+
+- *"Calibrated once needs no correction":* the deployed margin's held-out FRR lies in
+  $[0.025,0.075]$ at both $10\times$ and $100\times$. Predicted: 0.049 and 0.056
+  [READ-d, SIM-d]. If it lies outside at either size, the paper says so instead.
+- *"Answers as often":* $\Delta_{\text{margin}}$ at $10\times$ and $100\times$ with its
+  95% interval, and beside it the deployed margin's strict rate minus C's (predicted
+  $+0.000$ $[-0.066,+0.053]$ and $+0.031$ $[-0.008,+0.063]$). No equivalence margin was set
+  in advance, so the paper reports "no difference detected" with the intervals, not
+  equivalence.
+- Direction, per size. If $\Delta_{\text{margin}}$'s interval lies wholly below 0, or the
+  deployed-minus-C interval wholly above 0, the paper says that margin answered more often
+  at that size. If $\Delta_{\text{margin}}$'s interval lies wholly above 0, or the
+  deployed-minus-C interval wholly below 0, C answered more often there, and "answers as
+  often" is not claimed for that size.
+- If $\Delta_{\text{margin}}$ passes (8.2.6) at a size, C answers more often than the
+  matched margin there: the sentence is not used for that size, and not at all if it
+  passes at both sizes. This covers Claim B failing only against the gap test.
+
 #### 8.2.6 Decision rules
 
 **FRR component**, per scorer, $\alpha=0.05$, held-out I-a with 1,505 rows per size, on
@@ -793,14 +894,35 @@ point estimates as in F1–F3 **[DECISION 4]**:
 - None of these can stand in for that comparison: the plain rate, the deployed operating
   points, $\alpha=0.10$, or $10\times$ alone.
 
-**Verdict.**
+~~**Verdict.**~~
 
-- CONFIRMED if every scorer in {bge-small, MiniLM, e5, BM25 with frozen statistics} meets
-  both components **[DECISION 5]**.
-- Otherwise NOT CONFIRMED.
-- Under the verdict, for each scorer: FRR component met / failed / not met; answer-rate
-  component met / not met. No other label is used.
-- Attribution diagnostics (8.2.10) appear in the discussion and never change the verdict.
+- ~~CONFIRMED if every scorer in {bge-small, MiniLM, e5, BM25 with frozen statistics} meets
+  both components **[DECISION 5]**.~~
+- ~~Otherwise NOT CONFIRMED.~~
+- ~~Under the verdict, for each scorer: FRR component met / failed / not met; answer-rate
+  component met / not met. No other label is used.~~
+- ~~Attribution diagnostics (8.2.10) appear in the discussion and never change the verdict.~~
+
+**Verdict, review of 2026-12-06 [DECISION 5, changed].** The rules, band and tests above
+are unchanged. There are two claims, each with its own label, reported separately and
+never combined into one label:
+
+- **Claim A, calibration**, decided on bge-small:
+  - *met* if C's FRR component is met and F5 does not hold for U (8.2.10);
+  - *not met* otherwise;
+  - both parts are also reported alone: FRR component met / failed / not met; F5 holds /
+    does not hold, with the side of each size where the law fails.
+- **Claim B, power**, decided on bge-small: the answer-rate component, *met* or *not met*,
+  with its four comparisons.
+- **Replications**, MiniLM and e5, each scorer and each claim separately: *replicated* if
+  the claim is met on that scorer by the same rules, otherwise *not replicated*. Beside
+  each, the parts are reported as for bge-small: FRR component met / failed / not met, F5
+  holds / does not hold, answer-rate component met / not met. A replication never changes
+  a bge-small label.
+- **BM25 with frozen statistics** is a scope statement: its FRRs, answer rates and F5
+  reading are reported with no label.
+- No other label is used; there is no overall CONFIRMED or NOT CONFIRMED.
+- Attribution diagnostics (8.2.10) appear in the discussion and never change a label.
 
 **Operating characteristics** [SIM; 400 calibration draws per world; held-out pool
 120,000 items; `synth/est_oc_*_120000.json`]:
@@ -827,11 +949,57 @@ point estimates as in F1–F3 **[DECISION 4]**:
   - held-out sampling at a fixed threshold adds SD 0.008–0.011 at FRR 0.05 [SIM,
     `statcritic/oc_report.txt`];
   - more rows or seeds do not reduce it.
-- With four scorers required, the chance that all meet the FRR component is at most $p$,
+- ~~With four scorers required, the chance that all meet the FRR component is at most $p$,
   and at least $p^4$ if the scorers' outcomes are positively associated, which is likely
   because they share questions and memories (not simulated). For $p$ above that range is
-  0.24–0.89 [RSN from SIM]. In general the lower bound is only $\max(0,4p-3)$.
+  0.24–0.89 [RSN from SIM]. In general the lower bound is only $\max(0,4p-3)$.~~ *Review of
+  2026-12-06: no longer applies, because bge-small alone decides.*
 - The answer-rate component is expected not to be met (8.2.11).
+
+**Operating characteristics of Claim A**, recomputed at the review of 2026-12-06 for
+bge-small deciding alone [SIM; 400 calibration draws per world with new seeds; held-out
+$301\times5$ rows; pool 120,000 items; F5 bootstrap $B=2{,}000$;
+`docs/research/amendment2/review1/claimA_oc/aggregate_main.log`]:
+
+| | world A | world B | world S |
+|---|---|---|---|
+| C: FRR component met | 0.8925 | 0.8175 | 0.735 |
+| F5 holds (a false alarm here: these worlds grow by independent items, so the law is true) | 0.035 | 0.0675 | 0.1125 |
+| **Claim A met** | **0.870** | **0.7875** | **0.690** |
+| C met, but F5 holds | 0.0225 | 0.030 | 0.045 |
+| Claim A met, with the 8.2.3 guard applied as a stop | 0.8675 | 0 | 0 |
+
+- Monte Carlo SE about 0.023 at most. With their recorded seeds, the C rows of the table
+  above (0.8875, 0.805, 0.6975) reproduce exactly (`replicate_est_oc_*.log`). The new
+  seeds' C-met rates agree with them within Monte Carlo error ($z=+0.23$, $+0.45$,
+  $+1.18$; `aggregate_main.log`). In world S the new seeds' mean C FRR is 0.002–0.003
+  lower ($z$ about $-2.1$ to $-2.6$; `verify/agg_replay.log`), so the committed S row (seed
+  124) looks about 2 SE pessimistic: four new 400-draw sets give C met 0.720–0.760 (mean
+  0.737) and Claim A met 0.6475–0.720 (mean 0.687) (`aggregate_main.log`,
+  `trunc_aggregate.log`, `verify/agg_indep.log`, `verify/agg_trunc_exact.log`).
+- F5's false-alarm rate is low in world A (0.035; per-size failure rates 0.035–0.05 against
+  a nominal 0.05). It rises in B and S, almost entirely on the high side: in B about
+  equally at $10\times$, $30\times$ and $100\times$, in S mostly at $30\times$ and
+  $100\times$, where the low side almost vanishes in both. Their calibration rows carry
+  haystack effects that their growth does not, so the prediction falls below the true FRR
+  (by 0.016 and 0.043 at $100\times$).
+- Under the real protocol, growth adds whole sessions, which by 8.2.2 moves the true FRR
+  of U below the prediction, so F5 can also fail on the low side. The net sign on real
+  data is unknown [RSN]. These rates are operating characteristics with the law true, not
+  forecasts.
+- **The guard.** In worlds B and S some calibration row has $z_{j,21}>\hat\tau_1$ in every
+  draw (60 and 189 rows on average), and $z_{j,21}>\hat\tau_{10}$ in 0.54 and 0.955 of
+  draws. There a haystack shift moves every rank alike: the within-question SD of rank 21,
+  in units of the gap from rank 1 to rank 21, is 0.52 and 0.74 in B and S, 0.08 in A, and
+  0.18 in the development pilot rows [SIM, READ-d, `verify/spread_check.log`]. On those
+  995 committed development I-a rows at $N_0$, none has $s_{(21)}$ above the $\hat\tau_1$
+  analog (0.7085 at $\alpha=0.05$, 0.6853 at $0.10$; largest $s_{(21)}$ 0.6665) [READ-d,
+  `verify/dev_guard_check.log`]. With all 490 ranks against 21, at most 1 of 400 C, F5 or
+  Claim A decisions changed in B and S (`verify/agg_trunc_exact.log`). Stated before the
+  development stage: the guard is expected to hold at $\hat\tau_1$ for $\alpha=0.05$,
+  with a small chance of failing at $\alpha=0.10$; the development stage settles it. The
+  guard is kept as written, and a failure stops the work for review (8.2.9).
+- Replications were not simulated.
 
 #### 8.2.7 Statistics
 
@@ -857,7 +1025,8 @@ point estimates as in F1–F3 **[DECISION 4]**:
 - The claim is a conjunction. By intersection-union, each comparison is tested at
   one-sided 0.025 with no adjustment, and all must pass.
 - A comparison quoted alone carries a Holm-adjusted $p$ over the 16 answer-rate
-  comparisons (4 scorers × 4).
+  comparisons (4 scorers × 4). *Kept at the review of 2026-12-06: the family stays 16,
+  BM25 included, although only bge-small decides.*
 - The FRR band is a decision rule, not a test; its error rates are in 8.2.6.
 - Secondary readings are labelled and not adjusted.
 
@@ -1073,7 +1242,15 @@ point estimates as in F1–F3 **[DECISION 4]**:
   - the law fails at a size if that interval excludes 0;
   - F5 holds if it fails at more than one of $3\times$, $10\times$, $30\times$ and
     $100\times$;
-  - the own-haystack form $1-\mathbb E[a^m]$ is reported beside it.
+  - the own-haystack form $1-\mathbb E[a^m]$ is reported beside it;
+  - *review of 2026-12-06:* Claim A uses this reading, so the held-out runner computes it
+    for every scorer: with the labels of 8.2.6 for bge-small, MiniLM and e5, and with no
+    label for BM25, a scope statement (8.2.6). Its two-sample resamples are those of the
+    procedure interval of 8.2.7 (2,000, seed `cell_rng("amend2-procedure", scorer)`),
+    as in the simulation of 8.2.6: $\hat\tau_1$ is refitted in each resample, and observed
+    and predicted are both taken at the refitted $\hat\tau_1^*$. With $\hat\tau_1$ frozen
+    instead, the simulated Claim A met rate falls by 0.010, 0.0075 and 0.0225 in worlds A,
+    B and S (`review1/claimA_oc/verify/f5_reading_*.log`).
 - F6, as written.
 - Ablations of 7.8 that need anything the run does not store run on development only
   (Section 7.8).
@@ -1111,7 +1288,9 @@ Numbers that bear on the outcome (bge-small, development, $10\times$, $\alpha=0.
   [RSN from READ-d]: strict vs margin 0.06; strict vs gap 0.34; plain vs margin 0.72;
   plain vs gap 0.83. The power of C's component, a conjunction of four comparisons per
   scorer over four scorers, was not computed; it is no higher than that of its weakest
-  single comparison.
+  single comparison. *Review of 2026-12-06: Claim B is now decided on bge-small alone, a
+  conjunction of its four comparisons. Its power was still not computed; 8.2.5 gives the
+  predicted rates instead.*
 - Category III strict rate at top-score thresholds 0.83 and 0.85: 0.037 and 0.027
   [READ-d, `theorist/pilot_answer_preview.log`]. The two bracket the bound-inversion
   $100\times$ threshold on the 995 $N_0$ rows, which allows no row above and so is their
@@ -1321,6 +1500,11 @@ reported.
 **Also reported:** the gate results; $\hat\rho$ of the shape variant; the development
 readings of 8.2.11; every deviation from this amendment.
 
+*Review of 2026-12-06.* Claims A and B are reported separately, each under its own label,
+never combined into one. Also: each replication by scorer and claim; BM25's numbers as a
+scope statement; the predictions of 8.2.5 beside the held-out readings; the sentence of
+8.2.5 only as stated there.
+
 #### 8.2.14 Choices for the author's review
 
 The amendment is committed with the defaults below. Each is confirmed or changed at
@@ -1360,6 +1544,35 @@ review, before the development stage starts.
 11. *Nested $3\times$ and $30\times$.* Default: included, reported only. They cannot be
     added later without a second held-out read.
 12. *Second review at the freeze.* Default: yes (8.2.10).
+
+**Review of 2026-12-06.** The author's decisions, recorded before the development stage:
+
+- Confirmed as defaults: 1 (C), 2 (strict), 3, 4, 6 (frozen), 7, 8, 9, 10, 11 and 12.
+- Changed, 5 (verbatim): "bge-small decides. MiniLM and e5 are replications, each
+  reported as replicated or not replicated by the same rules. BM25 is a scope statement
+  with no decision."
+- Structural change (verbatim): "split the verdict of 8.2.6 into two, each reported
+  separately and never combined into one label. Claim A, calibration: the FRR component
+  for C, plus the F5 reading for U. Claim B, power: the answer-rate component. Keep every
+  rule, band and test as written. Recompute the operating characteristics for Claim A
+  under the new confirmation set and state them." Recorded in 8.2.1 and 8.2.6.
+- Added to 8.2.5 before any new data: the predicted strict and plain answer rates of C,
+  the matched margin and the matched gap test at $10\times$ and $100\times$, and the
+  author's sentence for the case where Claim A holds and Claim B fails.
+- Kept: the sentence of 8.2.11 that the strict component is expected not to be met.
+
+How the review is read, stated here so that nothing is decided after the data:
+
+- Claim A is met only when both of its parts hold: C's FRR component is met, and F5 does
+  not hold for U. Each part is also reported alone.
+- A replication is read per claim: a scorer can replicate Claim A and not Claim B.
+- F5 for U is computed by the held-out runner (8.2.10).
+- The Holm family of 8.2.7 stays at 16 comparisons.
+- The sentence of 8.2.5 is tied to named readings, listed there.
+- The 8.2.3 guard is expected to hold at $\hat\tau_1$ for $\alpha=0.05$ on the
+  development pairs (8.2.6). It is not changed here; a failure stops the work for review
+  (8.2.9).
+- In the F5 bootstrap, $\hat\tau_1$ is refitted in each resample (8.2.10).
 
 ## 9. Build order
 
