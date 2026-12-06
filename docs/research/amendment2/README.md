@@ -11,6 +11,10 @@ What they read:
 - the committed development rows, `research/abstention/results/step2/rows.csv.gz`;
 - the development corpus through `research.abstention.data.longmemeval.load_development`
   (`data_eng/`: texts and ids only, no embedding, no score);
+- `review2/` only: the first development run's committed calibration pairs
+  (`research/abstention/results/amend2_dev/calibration_pairs_*.csv.gz`) and every
+  development pair rescored by the development stage's code: dense scores from its
+  embedding cache (nothing embedded), BM25 from the development texts;
 - otherwise synthetic data.
 
 Nothing held-out was embedded or scored, and LoCoMo was not opened.
@@ -105,6 +109,7 @@ Section 8.2.3, which did not exist when those scripts ran.
 | 8.2.6 guard on the pilot rows (0 of 995 rows; largest $s_{(21)}$ 0.6665); rank-21 spread | `review1/claimA_oc/verify/dev_guard_check.log`, `verify/spread_check.log` |
 | 8.2.6 new seeds in world S (four 400-draw sets) | `review1/claimA_oc/aggregate_main.log`, `trunc_aggregate.log`, `verify/agg_indep.log`, `verify/agg_trunc_exact.log`, `verify/agg_replay.log` |
 | 8.2.10 F5 with $\hat\tau_1$ frozen | `review1/claimA_oc/verify/f5_reading_{A,B,S}.log` |
+| 8.2.3 stored depth: $t_{\mathrm{low}}$, $k$, rows needing more than 21 scores, items above $\hat\tau_1(0.10)$ in the offending rows | `review2/depth_check.py`, `review2/depth_check.log` |
 
 ## Review of 2026-12-06 (`review1/`)
 
@@ -123,6 +128,18 @@ Each folder's `verify/` holds second-script checks of its main numbers:
   an independent run with new seeds (`agg_indep.log`), exact counts with all 490 ranks
   (`agg_trunc_exact.log`), the F5 bootstrap with $\hat\tau_1$ frozen (`f5_reading_*.log`),
   and two reads of the committed pilot rows: `dev_guard_check.log` and `spread_check.log`.
+
+## Gate review of 2026-12-06 (`review2/`)
+
+Written and run on 2026-12-06 after the first development run failed the gate, before
+the amendment that sets the stored depth (Section 8.2.3) and before the rerun.
+`depth_check.py` reads the committed calibration pairs of the first run and rescores every
+development pair: the dense scorers from the development stage's embedding cache, where an
+encoder call raises, so nothing is embedded; BM25 from the development texts with the
+statistics frozen on the development split. For every scorer the script asserts that the
+rescored rank 21 equals the committed value on all 39,316 pairs, and logs it. Run it from
+the repository root as
+`PYTHONPATH=. .venv/bin/python docs/research/amendment2/review2/depth_check.py`.
 
 ## Known limits
 

@@ -1,0 +1,37 @@
+development questions 199; calibration pairs 39316
+
+bge-small (13 s)
+  tau_1 at alpha 0.10: {"full": 0.688973, "fold 0": 0.687399, "fold 1": 0.691329}
+  resampled tau_1 at alpha 0.10: min 0.676170, 1st percentile 0.680285, median 0.688889
+  t_low 0.676170
+  pairs with more than 20 scores above t_low: 9; largest count 27
+  k = 28; pairs needing more than 21 scores: 9; scores stored beyond rank 21 with a per-pair depth: 29
+  rank 21 equals the committed value on all 39316 pairs: True (asserted)
+  pairs with rank 21 above the first run's tau_1 at 0.10 (0.688973): 1; of them, with more than 21 items above it: 1 (counts above it: [24])
+
+minilm (12 s)
+  tau_1 at alpha 0.10: {"full": 0.481882, "fold 0": 0.478068, "fold 1": 0.485687}
+  resampled tau_1 at alpha 0.10: min 0.456567, 1st percentile 0.466338, median 0.481738
+  t_low 0.456567
+  pairs with more than 20 scores above t_low: 13; largest count 27
+  k = 28; pairs needing more than 21 scores: 13; scores stored beyond rank 21 with a per-pair depth: 45
+  rank 21 equals the committed value on all 39316 pairs: True (asserted)
+  pairs with rank 21 above the first run's tau_1 at 0.10 (0.481882): 1; of them, with more than 21 items above it: 1 (counts above it: [22])
+
+e5-base (12 s)
+  tau_1 at alpha 0.10: {"full": 0.81939, "fold 0": 0.820064, "fold 1": 0.81818}
+  resampled tau_1 at alpha 0.10: min 0.814171, 1st percentile 0.815212, median 0.819303
+  t_low 0.814171
+  pairs with more than 20 scores above t_low: 3; largest count 24
+  k = 25; pairs needing more than 21 scores: 3; scores stored beyond rank 21 with a per-pair depth: 9
+  rank 21 equals the committed value on all 39316 pairs: True (asserted)
+  pairs with rank 21 above the first run's tau_1 at 0.10 (0.819390): 0; of them, with more than 21 items above it: 0 (counts above it: [])
+
+bm25 (22 s)
+  tau_1 at alpha 0.10: {"full": 20.440808, "fold 0": 20.237994, "fold 1": 20.645947}
+  resampled tau_1 at alpha 0.10: min 18.725196, 1st percentile 19.204912, median 20.442450
+  t_low 18.725196
+  pairs with more than 20 scores above t_low: 2; largest count 24
+  k = 25; pairs needing more than 21 scores: 2; scores stored beyond rank 21 with a per-pair depth: 6
+  rank 21 equals the committed value on all 39316 pairs: True (asserted)
+  pairs with rank 21 above the first run's tau_1 at 0.10 (20.440808): 0; of them, with more than 21 items above it: 0 (counts above it: [])

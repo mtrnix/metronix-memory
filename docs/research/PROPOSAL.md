@@ -3,7 +3,9 @@
 Research proposal. Status: agreed direction, ~~nothing built yet~~ ~~*Steps 1–2 done; Section 8.2
 awaiting the author's review (Amendment 2, 2026-12-06)*~~ *Steps 1–2 done; Section 8.2
 reviewed by the author on 2026-12-06; ~~its development stage is next~~ its development
-gate was not passed on 2026-12-06; awaiting the author's review*. Date: 2026-12-05.
+gate was not passed on 2026-12-06; ~~awaiting the author's review~~ at the gate review
+of 2026-12-06 the author chose to store more scores per calibration pair and rerun the
+gate (8.2.14)*. Date: 2026-12-05.
 Branch: `research/scale-free-abstention` (from `origin/main` at `dc5012d`).
 
 ## 1. Summary
@@ -587,7 +589,10 @@ not opened.
 decisions are recorded in 8.2.14 ("Review of 2026-12-06") and as dated edits in 8.2.1,
 8.2.5, 8.2.6, 8.2.7, 8.2.10, 8.2.11 and 8.2.13, committed before the development stage
 (8.2.9) starts.* *Development stage run on 2026-12-06: the gate is not passed (8.2.9,
-Result); the work stops for the author's review.*
+Result); the work stops for the author's review.* *Gate review of 2026-12-06: the
+author's decisions are recorded in 8.2.14 ("Gate review of 2026-12-06") and as dated
+edits in the number labels below and in 8.2.3, 8.2.6, 8.2.7, 8.2.8, 8.2.9, 8.2.10 and
+8.2.13, committed before the gate is rerun.*
 
 - This amendment is committed as drafted. Defaults are marked **[DECISION n]** and listed
   in 8.2.14.
@@ -609,8 +614,12 @@ Section 3 (correction), Section 5.3 (scope of Proposition 3), Section 6, Section
 - [SIM]: a synthetic simulation.
 - [SIM-d]: a simulation from a model fitted to committed development rows (added at the
   review of 2026-12-06).
+- [RESCORE-d]: computed by scoring development pairs again with the development stage's
+  own code: dense scores as dot products of its cached development embeddings (nothing
+  embedded), BM25 scores from the development texts with the frozen statistics of 8.2.8
+  (added at the gate review of 2026-12-06).
 - [RSN]: reasoned.
-- The design scripts behind every [SIM] and [READ-d] number are committed with their logs
+- The design scripts behind every [SIM], [READ-d] and [RESCORE-d] number are committed with their logs
   under `docs/research/amendment2/`. They are design scratch, not package code. Its
   README maps each number to a file.
 
@@ -678,6 +687,8 @@ $$\mathrm{FRR}_\tau(mN_0)=1-\mathbb E_{q,h}\big[a_{qh}(\tau)\,\bar F_q(\tau)^{(m
 - 39,316 rows, 194–198 per question [READ-d]. No row is excluded. No seed is needed,
   because the pairs are enumerated.
 - Row $j$ keeps $N_{0,j}$ and its top-21 scores $z_{j,1}\ge\dots\ge z_{j,21}$.
+  *Gate review of 2026-12-06: its top $k$ scores, with one $k$ per scorer ("Stored
+  depth", below).*
 
 **Estimator.** For question $q$ with $R_q$ rows and $n_q=\sum_h N_{0,qh}$, threshold $t$
 and size factor $m$:
@@ -712,6 +723,67 @@ and size factor $m$:
   21 can only be too low, which only lowers $\widehat{\mathrm{FRR}}$; so if the guard holds
   at the chosen $\hat\tau_m$, the search returns what exact counts would give [RSN];
 - $d_j<n_q-N_{0,j}$ for every row.
+
+**Stored depth (gate review of 2026-12-06).** Added after the first development run
+failed the first guard at one threshold, $\hat\tau_1$ at $\alpha=0.10$, for bge-small and
+MiniLM (8.2.9, Result; four $(t,m)$ entries each, $m\in\{3,10,30,100\}$), before the rerun.
+
+- Each calibration row stores its top $k$ scores $z_{j,1}\ge\dots\ge z_{j,k}$, one $k$
+  per scorer, instead of 21. In this section the index 21 of $K_q(t)$, of the candidate
+  set of $\hat\tau_m$ and of the first guard names the last stored score; it now reads
+  $k$. The estimator, the guards' wording and use, the gate rule and every band are
+  otherwise unchanged. P3-shift, a side rule, still reads ranks 1 to 21.
+- Where the estimate is used. Every use of $\widehat{\mathrm{FRR}}(t;m)$ with $m>1$ is
+  at a threshold $\hat\tau_m(\alpha;w)$ with $m\ge1$, $\alpha\in\{0.05,0.10\}$ and $w$
+  a set of question weights:
+  - the frozen fit (all 199 questions): every $\hat\tau_m$, and $\hat\tau_1$ for the F5
+    prediction;
+  - the two gate folds (8.2.9);
+  - the development side of each of the 2,000 procedure resamples of 8.2.7, which F5
+    shares (8.2.10). Their draws are fixed in 8.2.7 from development data alone.
+- Since $\hat b\le1$, $\hat\tau_m(\alpha;w)\ge\hat\tau_1(\alpha;w)$; and
+  $\hat\tau_1(0.05;w)\ge\hat\tau_1(0.10;w)$. So every use is at or above
+  $t_{\mathrm{low}}=\min_w\hat\tau_1(0.10;w)$, the minimum over those 2,003 weight sets
+  [RSN].
+- **How many are stored:** $k$ is the smallest depth, at least 21, at which every
+  calibration row's $k$-th score is at or below $t_{\mathrm{low}}$.
+- **Why that is enough** [RSN]: every score of a row above $t_{\mathrm{low}}$ is then
+  stored, so for every $t\ge t_{\mathrm{low}}$ the stored count above $t$ is the exact
+  count, and $K_q(t)$ is exact at every use. The first guard then holds at every use by
+  construction. It is still computed and checked at every use where it was before (the
+  full fit and the gate folds). At the resample uses, where it was never computed, the
+  held-out runner checks it before reading held-out data (8.2.10, Runner guards).
+- Measured on the development pairs before this edit
+  (`docs/research/amendment2/review2/depth_check.log`): $t_{\mathrm{low}}$ and
+  $\hat\tau_1$ [READ-d, from the committed calibration pairs]; $k$ and the row counts
+  [RESCORE-d]. The rescored rank 21 equals the committed value on all 39,316 pairs, for
+  every scorer (the script asserts it):
+
+  | | bge-small | MiniLM | e5 | BM25 |
+  |---|---|---|---|---|
+  | $t_{\mathrm{low}}$ | 0.676170 | 0.456567 | 0.814171 | 18.725196 |
+  | full-fit $\hat\tau_1$ at $\alpha=0.10$ | 0.688973 | 0.481882 | 0.819390 | 20.440808 |
+  | $k$ | 28 | 28 | 25 | 25 |
+  | rows needing more than 21 scores (of 39,316) | 9 | 13 | 3 | 2 |
+
+  The rerun computes $t_{\mathrm{low}}$ and $k$ by committed code and records them. The one
+  row per scorer whose $z_{j,21}$ lay above $\hat\tau_1(0.10)$ has 24 (bge-small) and 22
+  (MiniLM) items above it [RESCORE-d].
+- **Why the guarded values cannot move** [RSN]. More stored scores can only raise
+  $K_q(t)$, which lowers $\hat b$ and raises $\widehat{\mathrm{FRR}}$. So the 21-score
+  estimate is never above the $k$-score estimate, and the two are equal at any $t$ where no
+  row has $z_{j,21}>t$. Take $\hat\tau_m$ found with 21 scores where the guard held: both
+  estimates are equal there and meet $\alpha$. At every smaller real $t$ the 21-score
+  estimate is above $\alpha$: it is above $\alpha$ at each smaller 21-score candidate and
+  constant between candidates, and below every candidate no row has $z_{j,1}\le t$, so it
+  is 1. The $k$-score estimate, at least as high, is above $\alpha$ there too. The search
+  with $k$ scores therefore returns the same $\hat\tau_m$ with the same estimate, and
+  every threshold and gate rate whose guard held in the first run is unchanged.
+  $\hat\tau_1$ uses no counts. The values that can change are the predictions
+  $\widehat{\mathrm{FRR}}(\hat\tau_1;m)$ at the one threshold that failed, $\hat\tau_1$
+  at $\alpha=0.10$, for bge-small and MiniLM (all four $m$). Exact counts there are at
+  least as large, so those predictions cannot fall; they rise here, since both rows have
+  more than 21 items above $\hat\tau_1$.
 
 **Why this estimator** [SIM]:
 
@@ -896,6 +968,18 @@ point estimates as in F1–F3 **[DECISION 4]**:
 - None of these can stand in for that comparison: the plain rate, the deployed operating
   points, $\alpha=0.10$, or $10\times$ alone.
 
+**Top-1 ceiling (gate review of 2026-12-06; descriptive, no decision; fixed before the
+held-out run).**
+
+- For every scorer and at every size ($N_0$, $3\times$, $10\times$, $30\times$,
+  $100\times$): the top-1 rate on Category III with no abstention. That is the share of
+  the Category III memories whose top item is evidence, by the tie rule of 8.2.8.
+- Reported next to the strict answer rates, with its 95% percentile interval from the
+  bootstrap of 8.2.7.
+- Every rule's strict rate is at most this rate, so the cost of the guarantee is read
+  against it. It enters no claim, label or test.
+- The development stage reports it too (8.2.9).
+
 ~~**Verdict.**~~
 
 - ~~CONFIRMED if every scorer in {bge-small, MiniLM, e5, BM25 with frozen statistics} meets
@@ -1021,6 +1105,12 @@ $301\times5$ rows; pool 120,000 items; F5 bootstrap $B=2{,}000$;
 - Beside them, with no decision: a two-sample interval for the procedure. It also
   resamples development ids and refits $\hat\tau_m$ (2,000 resamples, seed
   `cell_rng("amend2-procedure", scorer)`).
+  - *Gate review of 2026-12-06:* the draws come from that generator in this order:
+    first a $2{,}000\times199$ array of indices into the sorted development ids, then a
+    $2{,}000\times301$ array of indices into the sorted held-out ids, each drawn as
+    `bootstrap_draws` (`step2_analysis.py`) draws. The development side is therefore fixed
+    by development data alone; it sets the stored depth of 8.2.3. F5 uses the same
+    resamples (8.2.10).
 
 **Multiplicity.**
 
@@ -1068,6 +1158,10 @@ $301\times5$ rows; pool 120,000 items; F5 bootstrap $B=2{,}000$;
   - every eligible held-out pair at $N_0$;
   - per row: $s_{(1)}$, $s_{(2)}$, and the count of items above each frozen
     $\hat\tau_m$.
+  - *Gate review of 2026-12-06:* "each frozen $\hat\tau_m$" means $m\in\{1,3,10,30,100\}$
+    at $\alpha=0.05$ and $0.10$, so U's $\hat\tau_1$ is included; each count is taken over
+    every item of the pair. Each row also stores `items` ($N_{0,j}$), which the growth-law
+    prediction of 8.2.10 needs.
 
 **Sizes and growth.**
 
@@ -1150,9 +1244,12 @@ $301\times5$ rows; pool 120,000 items; F5 bootstrap $B=2{,}000$;
   float64, `top_is_evidence`, `n_top_ties`, `evidence_best_score`, `evidence_best_rank`,
   `top_item_sha`).
 - Development only: `calibration_pairs_<scorer>.csv.gz` (s01..s21, items,
-  `memory_sha`).
+  `memory_sha`). *Gate review of 2026-12-06: s01 to s$k$, with $k$ per scorer as in
+  8.2.3.*
 - Held-out only: `heldout_pairs_<scorer>.csv.gz`.
-- Size: about 35 MB for four scorers [RSN].
+- Size: about 35 MB for four scorers [RSN]. *Gate review of 2026-12-06: the first
+  development run's outputs are 39.1 MB, 35.0 MB of them calibration pairs [READ]; the
+  rerun's are about 45–50 MB [RSN]. Both runs stay committed (8.2.9).*
 
 **Compute.**
 
@@ -1205,6 +1302,40 @@ Run at `1cf698f` on the development split only; outputs in
   $\alpha=0.10$. As step 5 requires, no estimator, scorer, size or setting was changed,
   and nothing was frozen.
 
+**Rerun (gate review of 2026-12-06).** Written before the rerun.
+
+1. The development stage runs once more, on the same development data and embedding
+   cache, with the stored depth of 8.2.3 and the top-1 ceiling of 8.2.6, into
+   `research/abstention/results/amend2_dev_rerun/`. The manifest's cache key counts
+   show whether anything was embedded; nothing should be.
+2. Steps 1 to 4 above, as written; in step 1 the embeddings come from the cache.
+3. Equality check against the first run, by committed code
+   (`research/abstention/experiments/amend2_dev_compare.py`):
+   - **must be equal, exactly:** every threshold at $\alpha=0.05$ (C's $\hat\tau_m$ and
+     U; the deployed margin; O-dev at every size; bound inversion, P3-shift and
+     own-haystack; each gate fold's $\hat\tau_{10}$ and $\hat\tau_{100}$; the matched
+     margin and matched gap thresholds of the development readings), and every pooled
+     gate rate (rows, fires and FRR at $10\times$ and $100\times$). The reasons: C's
+     $\hat\tau_m$, each fold's thresholds and the pooled gate rates keep their values
+     because their guards held in the first run (8.2.3, "Why the guarded values cannot
+     move"); the other thresholds read nothing beyond rank 21 (U, bound inversion and
+     own-haystack read $z_{j,1}$; the deployed margin $z_{j,1}-z_{j,2}$; P3-shift ranks 1
+     to 21; O-dev the memory rows; the matched thresholds the memory rows and C's fires).
+     If any of them differs, the work stops and the difference is reported;
+   - **compared and reported:** everything else the two runs share (both readings, the
+     memory list, the memory rows, and ranks 1 to 21 of the calibration pairs), and what
+     the rerun adds. Expected to differ: the guard readings (with the renamed count
+     `rows_last_stored_above_t` and the stored depth), the gate verdicts that follow from
+     them (`guards_ok` and `passed` per scorer, and `gate_passed`), and the F5 predictions
+     at $\hat\tau_1$ for $\alpha=0.10$ of bge-small and MiniLM. Expected additions: the
+     stored depth (8.2.3) and the top-1 ceiling (8.2.6). Any other difference or
+     addition is reported and also stops the work. This second stop goes beyond the
+     author's decision (8.2.14).
+4. The gate rule of step 4 above is applied to the rerun as written. The work goes on to
+   the freeze only if the gate is passed and the equality check passes.
+5. The first run and its outputs stay committed, unchanged, and the paper reports them
+   next to the rerun (8.2.13).
+
 #### 8.2.10 Freeze, and the single held-out run
 
 **Freeze.**
@@ -1215,7 +1346,9 @@ Run at `1cf698f` on the development split only; outputs in
   - scorer specs and revisions, and the stop-list hash;
   - every $\hat\tau_m$, the deployed margin thresholds and the O-dev thresholds;
   - the freeze-time predictions and the band limits;
-  - the seeds and $B$.
+  - the seeds and $B$;
+  - *gate review of 2026-12-06:* per scorer, $t_{\mathrm{low}}$ and the stored depth $k$
+    (8.2.3).
 - Only numbers produced by the fixed procedures may be set on development data, plus
   logged bug fixes.
 - **Second review point [DECISION 12]:** the author reviews the gate results and this file
@@ -1227,6 +1360,13 @@ Run at `1cf698f` on the development split only; outputs in
 - The amendment and freeze commits are ancestors of HEAD.
 - The config hash matches.
 - The held-out ids are the complement of the development list, asserted to be 301.
+- *Gate review of 2026-12-06:* from the frozen development calibration pairs (file hashes
+  in the freeze) and the development side of the procedure draws of 8.2.7, drawn with the
+  scorer keys recorded in the freeze (`bge-small`, `minilm`, `e5-base`, `bm25`), the
+  smallest $\hat\tau_1$ at $\alpha=0.10$ over the full fit, the two folds and the 2,000
+  resamples equals the frozen $t_{\mathrm{low}}$ exactly, and every calibration row's last
+  stored score is at or below it. Otherwise the run stops. In the run, the 8.2.3 guards
+  are also recorded at every refitted threshold.
 - Held-out data are read only after these checks.
 
 **Running it.**
@@ -1528,6 +1668,13 @@ never combined into one. Also: each replication by scorer and claim; BM25's numb
 scope statement; the predictions of 8.2.5 beside the held-out readings; the sentence of
 8.2.5 only as stated there.
 
+*Gate review of 2026-12-06.* The first development run, which failed the gate
+(`research/abstention/results/amend2_dev/`, commit `122ab8a`), stays committed with its
+outputs. The paper reports it next to the rerun: the threshold at which the guard failed,
+by how much, what changed (the stored depth, the only change to values the two runs share;
+the top-1 ceiling is added), and the equality check of 8.2.9. Also reported: the top-1
+ceiling of 8.2.6, next to the strict answer rates.
+
 #### 8.2.14 Choices for the author's review
 
 The amendment is committed with the defaults below. Each is confirmed or changed at
@@ -1596,6 +1743,48 @@ How the review is read, stated here so that nothing is decided after the data:
   development pairs (8.2.6). It is not changed here; a failure stops the work for review
   (8.2.9).
 - In the F5 bootstrap, $\hat\tau_1$ is refitted in each resample (8.2.10).
+
+**Gate review of 2026-12-06.** After the first development run failed the gate (8.2.9,
+Result), the author decided:
+
+- Verbatim: "Option 2. Write it as a dated amendment before the freeze: Store enough
+  scores per calibration pair that the counts the 8.2.3 guard protects are exact, at
+  every threshold where the estimate is used. State how many are stored and why that is
+  enough. The estimator, the guard's wording, the gate rule and every band stay as
+  written. Rerun the gate. Every threshold at alpha = 0.05 and every pooled gate rate
+  must equal this run's values, since their guards already held. Report the comparison,
+  and stop if any of them differs. Keep this failed gate run and its outputs committed,
+  and report it in the paper next to the rerun."
+- Confirmed, verbatim: "I confirm the four readings in 8.2.14: Claim A needs C's FRR
+  component met and F5 not holding; replications are judged claim by claim; F5 refits
+  the uncorrected threshold in each resample; the Holm family stays at 16."
+- Added, verbatim: "One addition, descriptive only and fixed before the held-out run:
+  at every size and for every scorer, report the top-1 rate on Category III with no
+  abstention (how often the evidence is ranked first), next to the strict answer rates,
+  so the cost of the guarantee can be read against that ceiling."
+- Then: build the held-out runner and stop at the freeze for the author's review.
+
+Recorded in 8.2.3 (stored depth), 8.2.6 (top-1 ceiling), 8.2.7 (order of the procedure
+draws), 8.2.8 (calibration pair files, held-out pair counts), 8.2.9 (rerun and equality
+check), 8.2.10 (freeze contents, runner guard) and 8.2.13 (reporting); the label
+[RESCORE-d] is added to the list in 8.2. How it is read, stated before the rerun:
+
+- The guard keeps its wording, and its $z_{j,21}$ names the last stored score, now
+  $z_{j,k}$. Read as the 21st score of the pair, the guard's outcome is a property of the
+  data, and no amount of storage could change it.
+- "Every threshold where the estimate is used" includes the development side of the
+  procedure and F5 resamples. That is why 8.2.7 now fixes their draws from development
+  data alone.
+- Held-out pairs need no stored depth: per held-out pair, 8.2.8 stores the count of items
+  above each frozen $\hat\tau_m$, $\hat\tau_1$ included and at both $\alpha$, counted on
+  every item, and `items`. So the growth-law prediction recomputed on those pairs (8.2.10)
+  uses exact counts. 8.2.8 now says so.
+- Added, not in the decision: the rerun also stops on any difference or addition outside
+  the values that must be equal and the expected differences and additions of 8.2.9
+  (Rerun, step 3). This is stricter than "stop if any of them differs". The author
+  confirms or drops it at the freeze review.
+- Added, not in the decision: the held-out runner checks $t_{\mathrm{low}}$ and the stored
+  depth before reading held-out data (8.2.10, Runner guards).
 
 ## 9. Build order
 
