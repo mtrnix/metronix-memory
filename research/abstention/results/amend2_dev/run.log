@@ -1,0 +1,69 @@
+2026-12-06 10:00:59,218 amend2-dev embedding with bge-small
+2026-12-06 10:01:24,540 amend2-dev bge-small: gate passed False
+2026-12-06 10:01:24,540 amend2-dev embedding with minilm
+2026-12-06 10:01:26,953 sentence_transformers.base.model Loading SentenceTransformer model from sentence-transformers/all-MiniLM-L6-v2.
+2026-12-06 10:01:27,655 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 307 Temporary Redirect"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 10:01:27,656 huggingface_hub.utils._http Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+2026-12-06 10:01:27,787 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 200 OK"
+2026-12-06 10:01:27,929 httpx HTTP Request: GET https://huggingface.co/api/resolve-cache/models/sentence-transformers/all-MiniLM-L6-v2/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/README.md "HTTP/1.1 200 OK"
+2026-12-06 10:01:28,075 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/adapter_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8419.18it/s]
+2026-12-06 10:01:28,423 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:28,573 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:28,720 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:28,864 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:29,023 httpx HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:29,179 httpx HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-06 10:01:29,336 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:29,485 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:29,661 httpx HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:01:29,819 httpx HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2 "HTTP/1.1 200 OK"
+2026-12-06 10:01:57,788 abstention-embed embedded 8192 of 87631 new texts
+2026-12-06 10:02:25,803 abstention-embed embedded 16384 of 87631 new texts
+2026-12-06 10:02:54,702 abstention-embed embedded 24576 of 87631 new texts
+2026-12-06 10:03:28,676 abstention-embed embedded 32768 of 87631 new texts
+2026-12-06 10:04:07,137 abstention-embed embedded 40960 of 87631 new texts
+2026-12-06 10:04:29,725 abstention-embed embedded 49152 of 87631 new texts
+2026-12-06 10:04:41,227 abstention-embed embedded 57344 of 87631 new texts
+2026-12-06 10:04:52,152 abstention-embed embedded 65536 of 87631 new texts
+2026-12-06 10:05:02,993 abstention-embed embedded 73728 of 87631 new texts
+2026-12-06 10:05:14,213 abstention-embed embedded 81920 of 87631 new texts
+2026-12-06 10:05:20,764 abstention-embed embedded 87631 of 87631 new texts
+2026-12-06 10:05:21,177 abstention-embed embedded 199 of 199 new texts
+2026-12-06 10:05:46,479 amend2-dev minilm: gate passed False
+2026-12-06 10:05:46,479 amend2-dev embedding with e5-base
+2026-12-06 10:05:47,288 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/config_sentence_transformers.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:47,290 sentence_transformers.base.model Loading SentenceTransformer model from intfloat/e5-base-v2.
+2026-12-06 10:05:47,432 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/config_sentence_transformers.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:47,576 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/README.md "HTTP/1.1 307 Temporary Redirect"
+2026-12-06 10:05:47,708 httpx HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/intfloat/e5-base-v2/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/README.md "HTTP/1.1 200 OK"
+2026-12-06 10:05:47,875 httpx HTTP Request: GET https://huggingface.co/api/resolve-cache/models/intfloat/e5-base-v2/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/README.md "HTTP/1.1 200 OK"
+2026-12-06 10:05:48,026 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/adapter_config.json "HTTP/1.1 404 Not Found"
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6756.96it/s]
+2026-12-06 10:05:48,233 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/processor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:48,378 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:48,527 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/video_preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:48,671 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/preprocessor_config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:48,829 httpx HTTP Request: GET https://huggingface.co/api/models/intfloat/e5-base-v2/tree/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:48,987 httpx HTTP Request: GET https://huggingface.co/api/models/intfloat/e5-base-v2/tree/f52bf8ec8c7124536f0efb74aca902b2995e5bcd?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-06 10:05:49,135 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/added_tokens.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:49,283 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/chat_template.jinja "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:49,465 httpx HTTP Request: HEAD https://huggingface.co/intfloat/e5-base-v2/resolve/f52bf8ec8c7124536f0efb74aca902b2995e5bcd/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+2026-12-06 10:05:49,658 httpx HTTP Request: GET https://huggingface.co/api/models/intfloat/e5-base-v2 "HTTP/1.1 200 OK"
+2026-12-06 10:12:23,643 abstention-embed embedded 8192 of 87631 new texts
+2026-12-06 10:19:25,095 abstention-embed embedded 16384 of 87631 new texts
+2026-12-06 10:26:30,554 abstention-embed embedded 24576 of 87631 new texts
+2026-12-06 10:33:49,763 abstention-embed embedded 32768 of 87631 new texts
+2026-12-06 10:40:54,926 abstention-embed embedded 40960 of 87631 new texts
+2026-12-06 10:44:13,128 abstention-embed embedded 49152 of 87631 new texts
+2026-12-06 10:45:24,130 abstention-embed embedded 57344 of 87631 new texts
+2026-12-06 10:46:33,187 abstention-embed embedded 65536 of 87631 new texts
+2026-12-06 10:47:42,622 abstention-embed embedded 73728 of 87631 new texts
+2026-12-06 10:48:56,777 abstention-embed embedded 81920 of 87631 new texts
+2026-12-06 10:49:42,200 abstention-embed embedded 87631 of 87631 new texts
+2026-12-06 10:49:43,599 abstention-embed embedded 199 of 199 new texts
+2026-12-06 10:50:11,055 amend2-dev e5-base: gate passed True
+2026-12-06 10:50:41,532 amend2-dev bm25: gate passed True
+2026-12-06 10:50:41,930 amend2-dev gate passed: False
+exit 0
