@@ -2,7 +2,8 @@
 
 Research proposal. Status: agreed direction, ~~nothing built yet~~ ~~*Steps 1–2 done; Section 8.2
 awaiting the author's review (Amendment 2, 2026-12-06)*~~ *Steps 1–2 done; Section 8.2
-reviewed by the author on 2026-12-06; its development stage is next*. Date: 2026-12-05.
+reviewed by the author on 2026-12-06; ~~its development stage is next~~ its development
+gate was not passed on 2026-12-06; awaiting the author's review*. Date: 2026-12-05.
 Branch: `research/scale-free-abstention` (from `origin/main` at `dc5012d`).
 
 ## 1. Summary
@@ -585,7 +586,8 @@ not opened.
 **Status:** ~~awaiting the author's review.~~ *Reviewed by the author on 2026-12-06. The
 decisions are recorded in 8.2.14 ("Review of 2026-12-06") and as dated edits in 8.2.1,
 8.2.5, 8.2.6, 8.2.7, 8.2.10, 8.2.11 and 8.2.13, committed before the development stage
-(8.2.9) starts.*
+(8.2.9) starts.* *Development stage run on 2026-12-06: the gate is not passed (8.2.9,
+Result); the work stops for the author's review.*
 
 - This amendment is committed as drafted. Defaults are marked **[DECISION n]** and listed
   in 8.2.14.
@@ -1181,6 +1183,27 @@ $301\times5$ rows; pool 120,000 items; F5 bootstrap $B=2{,}000$;
    changes because of it. A change is a further dated amendment, written before held-out
    data are touched.
 6. Also before the freeze: the PROOFS.md remark (8.2.2).
+
+**Result of 2026-12-06: the gate is not passed; the work stops for review (step 5).**
+Run at `1cf698f` on the development split only; outputs in
+`research/abstention/results/amend2_dev/` (`SUMMARY.md`, `readings.json`) [READ].
+
+- Every memory was built: 1,183 memories at five sizes and 39,316 calibration pairs.
+- Regression check: 2,554 of 2,554 pilot rows are equal (largest score difference 0, item
+  counts equal, no `top_is_evidence` change). Section 3 check: 9 development questions
+  have no flagged turn, all ending in `_abs`.
+- Pooled cross-fit FRR at $10\times$ and $100\times$, all inside $[0.020,0.100]$:
+  bge-small 0.040 and 0.050; MiniLM 0.043 and 0.067; e5 0.045 and 0.042; BM25 0.043 and
+  0.062.
+- Guards of 8.2.3: e5 and BM25 hold at every use. bge-small and MiniLM fail at one use
+  each: $\hat\tau_1$ at $\alpha=0.10$, used only for the F5 prediction at the secondary
+  level. One calibration row each has $z_{j,21}$ above it: bge-small question `6b7dfb22`,
+  haystack `86f00804` (by 0.0086); MiniLM question `06f04340`, haystack `0bc8ad92` (by
+  0.0265). Every guard at every $\hat\tau_m$, and at $\hat\tau_1$ for $\alpha=0.05$,
+  holds for all four scorers.
+- 8.2.6 stated before the run that the guard could fail at $\hat\tau_1$ for
+  $\alpha=0.10$. As step 5 requires, no estimator, scorer, size or setting was changed,
+  and nothing was frozen.
 
 #### 8.2.10 Freeze, and the single held-out run
 
