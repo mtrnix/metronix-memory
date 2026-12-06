@@ -1331,6 +1331,16 @@ Run at `1cf698f` on the development split only; outputs in
      stored depth (8.2.3) and the top-1 ceiling (8.2.6). Any other difference or
      addition is reported and also stops the work. This second stop goes beyond the
      author's decision (8.2.14).
+   - **precision, 2026-12-06, written after code review and before the rerun:** the
+     must-equal values include the gate's record of the full fit at $\alpha=0.05$ (the
+     same $\hat\tau_m$ as C's), 200 values in all. The F5 predictions at $\alpha=0.10$ of
+     bge-small and MiniLM may differ only upward, since a deeper store can only raise
+     $\widehat{\mathrm{FRR}}$ (8.2.3); a fall, or a prediction missing or new, stops the
+     work. In the guard readings only the first guard's count (renamed) and the `ok`
+     flags may differ, and `stored_depth` is added; each use's $t$ and $m$, the second
+     guard's count `rows_d_not_below_other_items` and the list of uses must be equal, and
+     the renamed count must be 0 at every use, since every use is at or above
+     $t_{\mathrm{low}}$. Anything else stops the work.
 4. The gate rule of step 4 above is applied to the rerun as written. The work goes on to
    the freeze only if the gate is passed and the equality check passes.
 5. The first run and its outputs stay committed, unchanged, and the paper reports them
@@ -1781,8 +1791,9 @@ check), 8.2.10 (freeze contents, runner guard) and 8.2.13 (reporting); the label
   uses exact counts. 8.2.8 now says so.
 - Added, not in the decision: the rerun also stops on any difference or addition outside
   the values that must be equal and the expected differences and additions of 8.2.9
-  (Rerun, step 3). This is stricter than "stop if any of them differs". The author
-  confirms or drops it at the freeze review.
+  (Rerun, step 3), with the precision written there before the rerun (F5 at 0.10 only
+  upward; guard uses fixed; the renamed count 0). This is stricter than "stop if any of
+  them differs". The author confirms or drops it at the freeze review.
 - Added, not in the decision: the held-out runner checks $t_{\mathrm{low}}$ and the stored
   depth before reading held-out data (8.2.10, Runner guards).
 
