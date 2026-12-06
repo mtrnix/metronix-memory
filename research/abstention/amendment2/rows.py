@@ -5,7 +5,8 @@
 - "Ties (all scorers)": the top item is evidence only if an evidence item attains
   :math:`s_{(1)}`, no non-evidence item ties it, and, for BM25, :math:`s_{(1)} > 0`. The
   pilot's base-first order is dropped; ``n_top_ties`` is recorded.
-- ``calibration_pairs_<scorer>.csv.gz``: ``s01..s21``, ``items``, ``memory_sha``.
+- ``calibration_pairs_<scorer>.csv.gz``: ``s01..s21``, ``items``, ``memory_sha``; since the
+  gate review of 2026-12-06, ``s01`` to ``s{k}`` with the stored depth ``k`` of 8.2.3.
 
 No text leaves this module: texts are reduced to SHA-256 digests.
 """
@@ -21,7 +22,14 @@ from numpy.typing import NDArray
 from research.abstention.amendment2.memories import memory_sha
 
 TOP = 21
-SCORE_COLUMNS = tuple(f"s{i:02d}" for i in range(1, TOP + 1))
+
+
+def score_columns(depth: int) -> tuple[str, ...]:
+    """``s01`` to ``s{depth}``: the columns of the top ``depth`` scores."""
+    return tuple(f"s{i:02d}" for i in range(1, depth + 1))
+
+
+SCORE_COLUMNS = score_columns(TOP)
 
 FloatArray = NDArray[np.float64]
 BoolArray = NDArray[np.bool_]
@@ -48,11 +56,12 @@ def _checked_flags(is_evidence: BoolArray, size: int) -> BoolArray:
     return flags
 
 
-def _top_scores(scores: FloatArray) -> dict[str, object]:
-    """``s01..s21``: the 21 largest scores, decreasing (ties keep their multiplicity)."""
-    cut = scores.size - TOP
+def _top_scores(scores: FloatArray, depth: int = TOP) -> dict[str, object]:
+    """``s01..s{depth}``: the largest scores, decreasing (ties keep their multiplicity)."""
+    cut = scores.size - depth
     top = np.sort(np.partition(scores, cut)[cut:])[::-1]
-    return {column: float(value) for column, value in zip(SCORE_COLUMNS, top, strict=True)}
+    columns = score_columns(depth)
+    return {column: float(value) for column, value in zip(columns, top, strict=True)}
 
 
 def _evidence_best(scores: FloatArray, flags: BoolArray) -> tuple[float | None, int | None]:
@@ -123,7 +132,13 @@ def nested_readings(
     }
 
 
-def pair_reading(scores: FloatArray, texts: Sequence[str]) -> dict[str, object]:
-    """One calibration or held-out pair: ``s01..s21``, ``items`` and ``memory_sha`` (8.2.8)."""
+def pair_reading(scores: FloatArray, texts: Sequence[str], depth: int = TOP) -> dict[str, object]:
+    """One calibration or held-out pair: ``s01..s{depth}``, ``items``, ``memory_sha`` (8.2.8).
+
+    ``depth`` is the stored depth of 8.2.3 (gate review of 2026-12-06), 21 by default.
+    """
     values = _checked_scores(scores, len(texts))
-    return {**_top_scores(values), "items": len(texts), "memory_sha": memory_sha(texts)}
+    if not TOP <= depth <= values.size:
+        raise ValueError(f"depth {depth} outside [{TOP}, {values.size}]")
+    reading = _top_scores(values, depth)
+    return {**reading, "items": len(texts), "memory_sha": memory_sha(texts)}

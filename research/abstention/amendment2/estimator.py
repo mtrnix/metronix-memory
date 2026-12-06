@@ -4,8 +4,9 @@
 threshold-setting rules of the comparators (8.2.4) and the two-fold gate (8.2.9).
 
 Input is the calibration set of 8.2.3: one row per eligible (development question, foreign
-development haystack) pair at ``N0``, with the memory size ``N0`` and the top 21 scores.
-Nothing here reads data or scores a text.
+development haystack) pair at ``N0``, with the memory size ``N0`` and its top ``k >= 21``
+scores (the stored depth of the gate review of 2026-12-06; ``k = 21`` before it). Nothing
+here reads data or scores a text.
 """
 
 from __future__ import annotations
@@ -30,6 +31,7 @@ GATE_BAND = (Fraction(1, 50), Fraction(1, 10))
 FOLDS = (0, 1)
 FROZEN_ALPHAS = (0.05, 0.10)
 FROZEN_FACTORS = (3, 10, 30, 100)
+DEPTH_ALPHA = 0.10  # the largest alpha at which the estimate is used (8.2.3, stored depth)
 P3_ANCHOR_RANK = 5
 P3_BISECTION_STEPS = 60
 P3_LOW_SPAN = 10.0
@@ -54,9 +56,11 @@ class _Question:
 
 @dataclass(frozen=True, eq=False)
 class Calibration:
-    """The calibration pairs of 8.2.3: one row per pair, scores ``z_1 >= ... >= z_21``.
+    """The calibration pairs of 8.2.3: one row per pair, stored scores ``z_1 >= ... >= z_k``.
 
-    Arrays are copied and made read-only. ``questions`` is the sorted list of question ids.
+    ``k >= 21`` is the stored depth, the same for every row. Every stored score enters
+    ``K_q`` and the candidates of ``tau_hat``; P3-shift reads ranks 1 to 21 only. Arrays are
+    copied and made read-only. ``questions`` is the sorted list of question ids.
     """
 
     query_id: StrArray
@@ -106,14 +110,14 @@ def _validated(
         raise ValueError("query_id must be a non-empty 1-D array")
     if sizes.shape != ids.shape or not np.issubdtype(sizes.dtype, np.integer):
         raise ValueError("n0 must be an integer array with one entry per row")
-    if scores.shape != (ids.size, TOP_SCORES):
-        raise ValueError(f"top must hold the top {TOP_SCORES} scores of every row")
+    if scores.ndim != 2 or scores.shape[0] != ids.size or scores.shape[1] < TOP_SCORES:
+        raise ValueError(f"top must hold at least the top {TOP_SCORES} scores of every row")
     if not np.all(np.isfinite(scores)):
         raise ValueError("scores must be finite")
     if np.any(np.diff(scores, axis=1) > 0):
         raise ValueError("each row's scores must be in decreasing order")
-    if np.any(sizes < TOP_SCORES):
-        raise ValueError(f"every N0 must be at least {TOP_SCORES}")
+    if np.any(sizes < scores.shape[1]):
+        raise ValueError(f"every N0 must be at least the stored depth {scores.shape[1]}")
     return _read_only(ids), _read_only(sizes.astype(np.int64)), _read_only(scores)
 
 
@@ -244,31 +248,75 @@ def _question_index(cal: Calibration) -> tuple[IndexArray, IntArray]:
 
 
 def _guard_use(cal: Calibration, other_items: IntArray, t: float, m: int) -> Reading:
-    z21_above = int(np.count_nonzero(cal.top[:, -1] > t))
+    last_above = int(np.count_nonzero(cal.top[:, -1] > t))
     draws = (m - 1) * cal.n0
     draws_too_many = int(np.count_nonzero(draws >= other_items))
     return {
         "t": float(t),
         "m": m,
-        "rows_z21_above_t": z21_above,
+        "rows_last_stored_above_t": last_above,
         "rows_d_not_below_other_items": draws_too_many,
-        "ok": z21_above == 0 and draws_too_many == 0,
+        "ok": last_above == 0 and draws_too_many == 0,
     }
 
 
 def guard_report(cal: Calibration, uses: Sequence[tuple[float, int]]) -> dict[str, object]:
     """The two guards of 8.2.3 at every ``(t, m)`` where ``frr_hat`` is used.
 
-    Per use: the rows with ``z_{j,21} > t`` (stored counts would miss items above ``t``) and
-    the rows with ``d_j >= n_q - N0_j``; both must be 0. Pass only the uses the proposal
-    guards: every ``(tau_m, m)``, and ``tau_1`` at alpha 0.05 and 0.10 with each ``m > 1``.
+    Per use: the rows whose last stored score ``z_{j,k}`` is above ``t`` (stored counts
+    would miss items above ``t``; 8.2.3 writes it ``z_{j,21}``, and the gate review of
+    2026-12-06 reads the index as the stored depth ``k``) and the rows with
+    ``d_j >= n_q - N0_j``; both must be 0. Pass only the uses the proposal guards: every
+    ``(tau_m, m)``, and ``tau_1`` at alpha 0.05 and 0.10 with each ``m > 1``.
     """
     if not uses:
         raise ValueError("guard_report needs at least one (t, m) use")
     index, totals = _question_index(cal)
     other_items = totals[index] - cal.n0
     entries = [_guard_use(cal, other_items, float(t), _check_m(m)) for t, m in uses]
-    return {"uses": entries, "ok": all(entry["ok"] for entry in entries)}
+    return {
+        "stored_depth": int(cal.top.shape[1]),
+        "uses": entries,
+        "ok": all(entry["ok"] for entry in entries),
+    }
+
+
+def depth_floor(cal: Calibration, draws: ArrayLike, alpha: float = DEPTH_ALPHA) -> float:
+    """``t_low`` of 8.2.3 (stored depth): the smallest ``tau_1`` at ``alpha`` over weight sets.
+
+    The weight sets are the full fit, the two gate folds and one multiset per row of
+    ``draws``, whose entries index ``cal.questions`` (the development side of the procedure
+    resamples of 8.2.7). Every use of the estimate is at or above this value.
+    """
+    indices = np.asarray(draws)
+    width = len(cal.questions)
+    if (
+        indices.ndim != 2
+        or indices.shape[1] != width
+        or not np.issubdtype(indices.dtype, np.integer)
+    ):
+        raise ValueError(f"draws must be whole-number rows of {width} question indices")
+    if indices.size and (indices.min() < 0 or indices.max() >= width):
+        raise ValueError("draws must index the calibration questions")
+    weight_sets: list[Mapping[str, int] | None] = [None]
+    weight_sets += [{q: 1 for q in cal.questions if fold_of(q) == k} for k in FOLDS]
+    for draw in indices:
+        counts = np.bincount(draw, minlength=width)
+        weight_sets.append({q: int(c) for q, c in zip(cal.questions, counts, strict=True) if c})
+    return min(tau_hat(cal, 1, alpha, weights) for weights in weight_sets)
+
+
+def stored_depth(counts_above_floor: ArrayLike) -> int:
+    """``k`` of 8.2.3 (stored depth): the smallest depth >= 21 whose last score is <= the floor.
+
+    ``counts_above_floor`` holds, per calibration pair, its number of items above
+    ``t_low``; storing one more score than the largest count puts every pair's last stored
+    score at or below ``t_low``.
+    """
+    counts = np.asarray(counts_above_floor)
+    if counts.ndim != 1 or counts.size == 0 or not np.issubdtype(counts.dtype, np.integer):
+        raise ValueError("counts must be a non-empty 1-D array of whole numbers")
+    return max(TOP_SCORES, int(counts.max()) + 1)
 
 
 def own_haystack_tau(cal: Calibration, m: int, alpha: float) -> float:
@@ -318,7 +366,7 @@ class _LocalMixture:
     def fit(cls, cal: Calibration) -> _LocalMixture:
         index, _ = _question_index(cal)
         rows = np.bincount(index).astype(np.float64)
-        top = cal.top
+        top = cal.top[:, :TOP_SCORES]  # the design script's 21 ranks, whatever is stored
         last = top[:, -1]
         spread = (top[:, :-1] - last[:, None]).sum(1) / (TOP_SCORES - 1)
         question_spread = _question_mean(index, rows, spread)

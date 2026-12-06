@@ -14,8 +14,10 @@ from typing import Any
 import numpy as np
 import pytest
 
+from research.abstention.amendment2.estimator import depth_floor
 from research.abstention.amendment2.memories import calibration_pairs, split_memories
-from research.abstention.amendment2.rows import nested_readings, pair_reading
+from research.abstention.amendment2.resamples import development_draws
+from research.abstention.amendment2.rows import nested_readings, pair_reading, score_columns
 from research.abstention.data.longmemeval import Corpus, build_corpus
 from research.abstention.embed import EncoderSpec
 from research.abstention.experiments import amend2_dev as dev
@@ -121,6 +123,44 @@ def test_dense_scores_are_float64_dots_of_prefixed_embeddings(
     assert timing["cache_keys_before"] == 0 and timing["cache_keys_after"] == len(table.texts) + 8
 
 
+def test_deepened_pairs_store_every_score_above_the_lowest_used_threshold(
+    corpus: Corpus,
+) -> None:
+    table = dev.ItemTable.build(corpus)
+    split = dev.index_split(corpus, IDS, table)
+    score_of = _fake_scores(table)
+    _, pairs = dev.score_split(split, table, score_of, require_positive_top=False)
+
+    deep, depth = dev.deepen_pairs(split, table, score_of, pairs, "fake", IDS)
+
+    floor = depth_floor(dev._calibration(pairs), development_draws("fake", len(IDS)))
+    above = [int(np.count_nonzero(score_of(p.query_id)[p.rows] > floor)) for p in split.pairs]
+    k = max(21, max(above) + 1)
+    assert depth == {
+        "t_low": floor, "alpha": 0.10, "resamples": 2000, "k": k,
+        "pairs_needing_more_than_21": sum(a >= 21 for a in above),
+        "largest_count_above_t_low": max(above),
+    }  # fmt: skip
+    for pair, shallow, row in zip(split.pairs, pairs, deep, strict=True):
+        assert row == {"query_id": pair.query_id, "haystack_id": pair.haystack_id,
+                       **pair_reading(score_of(pair.query_id)[pair.rows],
+                                      [table.texts[i] for i in pair.rows], depth=k)}  # fmt: skip
+        assert all(row[c] == shallow[c] for c in score_columns(21))
+        assert row[f"s{k:02d}"] <= floor
+
+
+def test_deepened_pairs_need_every_development_question_in_the_calibration(
+    corpus: Corpus,
+) -> None:
+    table = dev.ItemTable.build(corpus)
+    split = dev.index_split(corpus, IDS, table)
+    score_of = _fake_scores(table)
+    _, pairs = dev.score_split(split, table, score_of, require_positive_top=False)
+
+    with pytest.raises(ValueError, match="development"):
+        dev.deepen_pairs(split, table, score_of, pairs, "fake", (*IDS, "q99"))
+
+
 def _pilot_and_new() -> tuple[list[dict[str, str]], list[dict[str, Any]]]:
     pilot = [
         {"category": "I-a", "size": "N0", "query_id": "q", "haystack_id": "h", "items": "30",
@@ -212,9 +252,48 @@ def test_run_writes_every_output_and_a_gate_verdict(corpus: Corpus, tmp_path: Pa
     assert set(readings["scorers"]) == {"fake", "bm25"}
     gate = readings["scorers"]["fake"]["gate"]
     assert set(gate) >= {"pooled", "frr_in_band", "guards_ok"}
+    k = readings["scorers"]["fake"]["stored_depth"]["k"]
+    pairs = dev.read_csv_gz(out / "calibration_pairs_fake.csv.gz")
+    assert [c for c in pairs[0] if c.startswith("s")] == list(score_columns(k))
+    assert gate["full_fit"]["guards"]["stored_depth"] == k
     assert summary["gate_passed"] == all(r["gate"]["passed"] for r in readings["scorers"].values())
     assert readings["all_memories_built"] is True
     assert json.loads((out / "manifest.json").read_text())["device"] == "cpu"
+
+
+def test_run_stores_and_reads_more_than_21_scores_when_t_low_needs_them(
+    corpus: Corpus, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    table = dev.ItemTable.build(corpus)
+    split = dev.index_split(corpus, IDS, table)
+    score_of, _ = dev.dense_scores(FAKE, corpus, IDS, table, tmp_path / "probe", _fake_encode)
+    ranked = [np.sort(score_of(p.query_id)[p.rows])[::-1] for p in split.pairs]
+    floor = max(float(r[21]) for r in ranked)  # one pair has exactly 21 scores above it
+    seen: list[np.ndarray] = []
+
+    def spy(cal: object, draws: np.ndarray) -> float:
+        seen.append(draws)
+        return floor
+
+    monkeypatch.setattr(dev, "depth_floor", spy)
+
+    dev.run_development(
+        corpus, IDS, _raw(), out=tmp_path / "out", cache=tmp_path / "cache",
+        scorers={"fake": FAKE}, encode_for=lambda spec: _fake_encode, pilot_rows=None,
+        device="cpu",
+    )  # fmt: skip
+
+    fake = json.loads((tmp_path / "out" / "readings.json").read_text())["scorers"]["fake"]
+    above = [int(np.count_nonzero(r > floor)) for r in ranked]
+    assert fake["stored_depth"]["k"] == 22
+    assert fake["stored_depth"]["pairs_needing_more_than_21"] == sum(a == 21 for a in above) > 0
+    np.testing.assert_array_equal(seen[0], development_draws("fake", len(IDS)))
+    assert fake["gate"]["full_fit"]["guards"]["stored_depth"] == 22
+    rows = dev.read_csv_gz(tmp_path / "out" / "calibration_pairs_fake.csv.gz")
+    assert [c for c in rows[0] if c.startswith("s")] == list(score_columns(22))
+    deepest = {(r["query_id"], r["haystack_id"]): float(r["s22"]) for r in rows}
+    for pair, scores in zip(split.pairs, ranked, strict=True):
+        assert deepest[(pair.query_id, pair.haystack_id)] == float(scores[21])
 
 
 def test_summary_lists_the_regression_check_and_each_evidence_change(
@@ -236,3 +315,7 @@ def test_summary_lists_the_regression_check_and_each_evidence_change(
     assert "item-count mismatches 1: **no**" in text
     assert "  - III 10x q / q: pilot True, now False" in text
     assert "- Device: cpu" in text
+    depth = readings["scorers"]["bm25"]["stored_depth"]
+    assert f"Stored depth (8.2.3): t_low {depth['t_low']:.6f}, k {depth['k']}" in text
+    top1 = readings["scorers"]["bm25"]["development"]["0.05"]["sizes"]["10x"]["top1_no_abstention"]
+    assert f"| 10x | top-1, no abstention (III) | | {top1:.4f} |" in text

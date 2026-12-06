@@ -191,6 +191,7 @@ def _size_reading(rows: MemoryRows, frozen: Mapping[str, Any], size: str, alpha:
         "frr": {rule: _rates(mask, null) for rule, mask in fired.items()},
         "plain": {rule: _rates(mask, answer) for rule, mask in fired.items()},
         "strict": {rule: _rates(mask & evidence, answer) for rule, mask in fired.items()},
+        "top1_no_abstention": _rates(evidence, answer),  # the ceiling of every strict rate
         "abstention_fire": {rule: _rates(mask, abstain) for rule, mask in fired.items()},
     }
 

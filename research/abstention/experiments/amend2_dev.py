@@ -9,7 +9,10 @@ Development data only:
 3. the Section 3 check on the development flags;
 4. per scorer: the gate of 8.2.9, the values the freeze records (8.2.10) and descriptive
    development rates.
-Outputs go to ``research/abstention/results/amend2_dev/``. No held-out question is read.
+Calibration pairs are stored at the depth of 8.2.3 (gate review of 2026-12-06): every score
+above the lowest threshold at which the estimate is used, and at least 21.
+Outputs go to ``research/abstention/results/amend2_dev/`` (``--out`` for the rerun). No
+held-out question is read.
 """
 
 from __future__ import annotations
@@ -33,14 +36,27 @@ from research.abstention.amendment2.dev_analysis import (
     development_readings,
     frozen_values,
 )
-from research.abstention.amendment2.estimator import Calibration, gate
+from research.abstention.amendment2.estimator import (
+    DEPTH_ALPHA,
+    Calibration,
+    depth_floor,
+    gate,
+    stored_depth,
+)
 from research.abstention.amendment2.memories import (
     MemoryTooSmall,
     calibration_pairs,
     memory_sha,
     split_memories,
 )
-from research.abstention.amendment2.rows import SCORE_COLUMNS, nested_readings, pair_reading
+from research.abstention.amendment2.resamples import PROCEDURE_RESAMPLES, development_draws
+from research.abstention.amendment2.rows import (
+    SCORE_COLUMNS,
+    TOP,
+    nested_readings,
+    pair_reading,
+    score_columns,
+)
 from research.abstention.data.longmemeval import Corpus, _answer_sessions, turn_text
 from research.abstention.data.memories import dedup
 from research.abstention.embed import (
@@ -222,6 +238,45 @@ def _ordered(row: Row) -> Row:
     return {**{k: row[k] for k in head}, **{k: v for k, v in row.items() if k not in head}}
 
 
+def deepen_pairs(
+    split: Split,
+    table: ItemTable,
+    score_of: QueryScores,
+    pairs: Sequence[Row],
+    scorer: str,
+    ids: Sequence[str],
+) -> tuple[list[Row], Row]:
+    """Calibration pairs at the stored depth of 8.2.3 (gate review of 2026-12-06).
+
+    ``t_low`` is the smallest ``tau_1`` at alpha 0.10 over the full fit, the gate folds and
+    the development side of the procedure resamples (8.2.7); ``tau_1`` reads only ``z_1``,
+    so the 21-score ``pairs`` give it. ``k`` is one more than the largest count above it.
+    """
+    cal = _calibration(pairs)
+    if cal.questions != tuple(sorted(set(ids))):
+        raise ValueError("the calibration questions must be exactly the development ids")
+    floor = depth_floor(cal, development_draws(scorer, len(cal.questions)))
+    cached = functools.lru_cache(maxsize=2)(score_of)
+    above = np.array(
+        [np.count_nonzero(cached(p.query_id)[p.rows] > floor) for p in split.pairs],
+        dtype=np.int64,
+    )
+    depth = stored_depth(above)
+    deep = [
+        {"query_id": p.query_id, "haystack_id": p.haystack_id,
+         **pair_reading(cached(p.query_id)[p.rows], _Texts(table, p.rows), depth=depth)}
+        for p in split.pairs
+    ]  # fmt: skip
+    return deep, {
+        "t_low": floor,
+        "alpha": DEPTH_ALPHA,
+        "resamples": PROCEDURE_RESAMPLES,
+        "k": depth,
+        "pairs_needing_more_than_21": int(np.count_nonzero(above >= TOP)),
+        "largest_count_above_t_low": int(above.max()),
+    }
+
+
 def _cache_keys(directory: Path) -> int:
     return len(_load(directory)[0])
 
@@ -339,10 +394,13 @@ def _memory_rows(rows: Sequence[Row]) -> MemoryRows:
 
 
 def _calibration(pairs: Sequence[Row]) -> Calibration:
+    """The calibration of the pair rows, at whatever depth they store (``s01`` on)."""
+    depth = sum(1 for key in pairs[0] if key[:1] == "s" and key[1:].isdigit())
+    columns = score_columns(depth)
     return Calibration(
         query_id=np.array([str(p["query_id"]) for p in pairs]),
         n0=np.array([int(p["items"]) for p in pairs], dtype=np.int64),
-        top=np.array([[float(p[c]) for c in SCORE_COLUMNS] for p in pairs], dtype=np.float64),
+        top=np.array([[float(p[c]) for c in columns] for p in pairs], dtype=np.float64),
     )
 
 
@@ -413,9 +471,10 @@ def run_development(
             name, spec, (corpus, ids, table, cache), encode_for
         )
         rows, pairs = score_split(split, table, score_of, require_positive_top=spec is None)
+        pairs, depth = deepen_pairs(split, table, score_of, pairs, name, ids)
         write_csv_gz(out / f"rows_{name}.csv.gz", rows)
         write_csv_gz(out / f"calibration_pairs_{name}.csv.gz", pairs)
-        readings["scorers"][name] = analyse_scorer(rows, pairs, built)
+        readings["scorers"][name] = {**analyse_scorer(rows, pairs, built), "stored_depth": depth}
         if spec == BGE_SMALL and pilot_rows is not None:
             items = {_key(r): int(r["items"]) for r in records}
             readings["regression"] = regression_check(rows, pilot_rows, items)

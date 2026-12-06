@@ -14,10 +14,12 @@ import pytest
 from numpy.typing import NDArray
 
 from research.abstention.amendment2.estimator import (
+    DEPTH_ALPHA,
     GATE_SIZES,
     Calibration,
     alpha_m,
     bound_inversion_tau,
+    depth_floor,
     fold_of,
     frr_hat,
     gate,
@@ -25,6 +27,7 @@ from research.abstention.amendment2.estimator import (
     matched_rule_threshold,
     own_haystack_tau,
     p3_shift_tau,
+    stored_depth,
     tau_hat,
 )
 from research.abstention.experiments.step2_analysis import matched_threshold
@@ -39,8 +42,12 @@ def _toy_calibration(
     rows: tuple[int, int] = (3, 6),
     n0: tuple[int, int] = (21, 41),
     decimals: int | None = 2,
+    depth: int = TOP,
 ) -> Calibration:
-    """Rows of ``N0`` normal scores with a question shift; rounding makes ties."""
+    """Rows of ``N0`` normal scores with a question shift; rounding makes ties.
+
+    Each row stores its top ``depth`` scores; ``N0`` is drawn from ``n0`` as given.
+    """
     rng = np.random.default_rng(seed)
     ids: list[str] = []
     sizes: list[int] = []
@@ -52,7 +59,7 @@ def _toy_calibration(
             draws = shift + rng.standard_normal(size)
             if decimals is not None:
                 draws = np.round(draws, decimals)
-            tops.append(np.sort(draws)[::-1][:TOP])
+            tops.append(np.sort(draws)[::-1][:depth])
             ids.append(f"q{q}")
             sizes.append(size)
     return Calibration(
@@ -126,6 +133,22 @@ def test_calibration_rejects_rows_that_are_not_the_top_21() -> None:
 
     with pytest.raises(ValueError, match="21"):
         Calibration(query_id=good.query_id, n0=good.n0, top=good.top[:, :20])
+
+
+def test_calibration_stores_more_than_21_scores_per_row() -> None:
+    cal = _toy_calibration(47, n0=(30, 41), depth=30)
+
+    assert cal.top.shape[1] == 30
+    assert cal.for_questions(["q1"]).top.shape[1] == 30
+
+
+def test_calibration_rejects_a_row_with_fewer_items_than_stored_scores() -> None:
+    cal = _toy_calibration(47, n0=(30, 41), depth=30)
+    n0 = cal.n0.copy()
+    n0[0] = 29
+
+    with pytest.raises(ValueError, match="N0"):
+        Calibration(query_id=cal.query_id, n0=n0, top=cal.top)
 
 
 def test_calibration_rejects_scores_that_are_not_decreasing() -> None:
@@ -339,21 +362,151 @@ def test_tau_hat_rejects_alpha_outside_the_unit_interval(alpha: float) -> None:
         tau_hat(_hand_calibration(), 2, alpha)
 
 
+def _truncated(cal: Calibration, depth: int = TOP) -> Calibration:
+    return Calibration(query_id=cal.query_id, n0=cal.n0, top=cal.top[:, :depth])
+
+
+@pytest.mark.parametrize("m", [1, 3, 10])
+def test_frr_hat_counts_every_stored_score(m: int) -> None:
+    deep = _toy_calibration(59, n0=(30, 41), depth=30)
+
+    for t in np.quantile(deep.top, [0.2, 0.5, 0.8, 0.95]):
+        assert frr_hat(deep, float(t), m) == pytest.approx(
+            _brute_frr(deep, float(t), m), abs=1e-14
+        )
+
+
+def test_tau_hat_with_more_stored_scores_is_unchanged_where_the_21_score_guard_holds() -> None:
+    deep = _toy_calibration(61, questions=6, rows=(20, 30), n0=(30, 41), decimals=None, depth=30)
+    shallow = _truncated(deep)
+    held = 0
+
+    for m in (3, 10, 30):
+        for alpha in (0.05, 0.10, 0.20, 0.30):
+            tau = tau_hat(shallow, m, alpha)
+            if not guard_report(shallow, [(tau, m)])["ok"]:
+                continue
+            held += 1
+            assert tau_hat(deep, m, alpha) == tau
+            assert frr_hat(deep, tau, m) == frr_hat(shallow, tau, m)
+    assert held >= 4
+
+
+def test_frr_hat_with_21_scores_is_too_low_where_a_row_has_z21_above_t() -> None:
+    # Question a: row 1 lies below 0.5; row 2 has 30 stored scores above it (N0 = 200).
+    low = np.linspace(0.1, -0.2, 30)
+    high = np.linspace(0.9, 0.55, 30)
+    deep = Calibration(
+        query_id=np.array(["a", "a"]), n0=np.array([30, 200]), top=np.vstack([low, high])
+    )
+    shallow = _truncated(deep)
+    # Row 1 keeps prod_{i<K} (1 - 30/(200 - i)): K = 21 stored above 0.5, 30 in truth.
+    exact = 1 - 0.5 * math.prod(1 - 30 / (200 - i) for i in range(30))
+
+    assert frr_hat(deep, 0.5, 2) == pytest.approx(exact, abs=1e-14)
+    assert frr_hat(shallow, 0.5, 2) < frr_hat(deep, 0.5, 2)
+    assert guard_report(shallow, [(0.5, 2)])["ok"] is False
+
+
+def test_tau_hat_candidates_include_stored_ranks_beyond_21() -> None:
+    # One question: 100 rows far below, one row of 30 scores from 2.0 to 1.0 (N0 = 30 each).
+    low = np.tile(np.linspace(0.2, -0.2, 30), (100, 1))
+    top = np.vstack([low, np.linspace(2.0, 1.0, 30)])
+    cal = Calibration(query_id=np.array(["q"] * 101), n0=np.full(101, 30), top=top)
+    values = _candidates(cal)
+    expected = _smallest_meeting(values, [frr_hat(cal, float(t), 2) for t in values], 0.22)
+
+    assert tau_hat(cal, 2, 0.22) == expected
+    assert expected not in np.unique(cal.top[:, :TOP])  # only a rank 22..30 score
+    assert guard_report(cal, [(expected, 2)])["ok"] is True
+
+
+def test_p3_shift_tau_reads_only_the_first_21_scores() -> None:
+    deep = _toy_calibration(71, questions=6, rows=(10, 12), n0=(30, 41), decimals=None, depth=30)
+
+    for m in (3, 100):
+        assert p3_shift_tau(deep, m, 0.05) == p3_shift_tau(_truncated(deep), m, 0.05)
+
+
+# --- stored depth (gate review of 2026-12-06) ----------------------------------------------
+
+
+def test_depth_floor_is_the_smallest_tau_1_at_alpha_010_over_every_weight_set() -> None:
+    cal = _toy_calibration(73, questions=8, rows=(4, 9))
+    draws = np.random.default_rng(5).integers(0, 8, size=(30, 8))
+    expected = [tau_hat(cal, 1, 0.10)]
+    expected += [
+        tau_hat(cal, 1, 0.10, {q: 1 for q in cal.questions if fold_of(q) == k}) for k in (0, 1)
+    ]
+    for draw in draws:
+        counts = np.bincount(draw, minlength=8)
+        expected.append(
+            tau_hat(
+                cal, 1, 0.10, {q: int(c) for q, c in zip(cal.questions, counts, strict=True) if c}
+            )
+        )
+
+    assert DEPTH_ALPHA == 0.10
+    assert depth_floor(cal, draws) == min(expected)
+    # With no draws, the folds set the floor: the full fit is never below both folds.
+    assert depth_floor(cal, np.zeros((0, 8), dtype=np.intp)) == min(expected[1:3])
+
+
+def test_depth_floor_rejects_draws_of_the_wrong_width() -> None:
+    cal = _toy_calibration(73, questions=8, rows=(4, 9))
+
+    with pytest.raises(ValueError, match="question"):
+        depth_floor(cal, np.zeros((3, 7), dtype=np.intp))
+
+
+@pytest.mark.parametrize("index", [-1, 8])
+def test_depth_floor_rejects_draws_outside_the_calibration_questions(index: int) -> None:
+    cal = _toy_calibration(73, questions=8, rows=(4, 9))
+
+    with pytest.raises(ValueError, match="index the calibration"):
+        depth_floor(cal, np.full((1, 8), index, dtype=np.intp))
+
+
+def test_stored_depth_is_one_more_than_the_largest_count_above_the_floor() -> None:
+    assert stored_depth([0, 3, 20]) == TOP
+    assert stored_depth([0, 21]) == 22
+    assert stored_depth(np.array([27, 4])) == 28
+    with pytest.raises(ValueError):
+        stored_depth([])
+
+
 # --- guard_report -------------------------------------------------------------------------
 
 
-def test_guard_report_counts_rows_with_z21_above_the_threshold() -> None:
+def test_guard_report_counts_rows_whose_last_stored_score_is_above_the_threshold() -> None:
     cal = _hand_calibration()
 
     report = guard_report(cal, [(0.5, 1), (-0.1, 1)])
 
     uses = report["uses"]
     assert isinstance(uses, list)
-    assert uses[0]["rows_z21_above_t"] == 0
+    assert report["stored_depth"] == TOP
+    assert uses[0]["rows_last_stored_above_t"] == 0
     assert uses[0]["ok"] is True
-    assert uses[1]["rows_z21_above_t"] == 4
+    assert uses[1]["rows_last_stored_above_t"] == 4
     assert uses[1]["ok"] is False
     assert report["ok"] is False
+
+
+def test_guard_report_reads_the_last_stored_score_when_more_than_21_are_stored() -> None:
+    shallow = _toy_calibration(43, n0=(30, 41), decimals=None)
+    deep = _toy_calibration(43, n0=(30, 41), decimals=None, depth=30)
+    t = float(np.max(shallow.top[:, -1]))  # one row has z21 = t; just below it, z21 > t
+    below = float(np.nextafter(t, -np.inf))
+    assert np.all(deep.top[:, -1] < below)
+
+    shallow_use = guard_report(shallow, [(below, 1)])["uses"][0]
+    deep_report = guard_report(deep, [(below, 1)])
+
+    assert shallow_use["rows_last_stored_above_t"] >= 1
+    assert deep_report["stored_depth"] == 30
+    assert deep_report["uses"][0]["rows_last_stored_above_t"] == 0
+    assert deep_report["ok"] is True
 
 
 def test_guard_report_counts_rows_whose_draws_reach_the_other_items() -> None:
@@ -668,7 +821,8 @@ def test_gate_fold_fit_guards_count_rows_of_the_other_fold_too() -> None:
     other_fold = np.array([fold_of(q) == 1 for q in cal.query_id.tolist()])
     above = cal.top[:, -1] > tau_10
     assert np.count_nonzero(above & ~other_fold) == 0
-    assert direction["guards"]["uses"][0]["rows_z21_above_t"] == np.count_nonzero(above) > 0
+    assert direction["guards"]["uses"][0]["rows_last_stored_above_t"] == np.count_nonzero(above)
+    assert np.count_nonzero(above) > 0
     assert result["full_fit"]["guards"]["ok"] is True
     assert result["guards_ok"] is False
 

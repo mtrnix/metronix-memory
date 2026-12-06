@@ -58,10 +58,11 @@ def _guard_lines(name: str, guards: Reading) -> list[str]:
     failing = [u for u in guards["uses"] if not u["ok"]]
     if not failing:
         return [f"- {name}: every use holds ({len(guards['uses'])} uses)"]
-    worst = max(failing, key=lambda u: u["rows_z21_above_t"])
+    worst = max(failing, key=lambda u: u["rows_last_stored_above_t"])
     return [
         f"- {name}: **{len(failing)} of {len(guards['uses'])} uses fail**; worst: t "
-        f"{worst['t']:.4f}, m {worst['m']}, {worst['rows_z21_above_t']} rows with z21 > t, "
+        f"{worst['t']:.4f}, m {worst['m']}, {worst['rows_last_stored_above_t']} rows with the "
+        f"last stored score (z{guards['stored_depth']}) > t, "
         f"{worst['rows_d_not_below_other_items']} rows with d >= n_q - N0"
     ]
 
@@ -130,12 +131,27 @@ def _rates(reading: Reading) -> list[str]:
         "|---|---|---|---|---|---|",
     ]
     for size, cell in development.items():
+        lines.append(
+            f"| {size} | top-1, no abstention (III) | | {_num(cell['top1_no_abstention'])} | | |"
+        )
         for rule in (r for r in RULES if r in cell["frr"]):
             lines.append(
                 f"| {size} | {rule} | {_num(cell['frr'][rule])} | {_num(cell['strict'][rule])} | "
                 f"{_num(cell['plain'][rule])} | {_num(cell['abstention_fire'][rule])} |"
             )
     return [*lines, ""]
+
+
+def _depth(reading: Reading) -> list[str]:
+    depth = reading["stored_depth"]
+    return [
+        f"Stored depth (8.2.3): t_low {depth['t_low']:.6f}, k {depth['k']} (smallest tau_1 at "
+        f"alpha {depth['alpha']} over the full fit, both folds and {depth['resamples']} "
+        f"procedure resamples); pairs needing more than 21 scores "
+        f"{depth['pairs_needing_more_than_21']}; largest count above t_low "
+        f"{depth['largest_count_above_t_low']}.",
+        "",
+    ]
 
 
 def _scorer(name: str, reading: Reading) -> list[str]:
@@ -145,6 +161,7 @@ def _scorer(name: str, reading: Reading) -> list[str]:
         f"Calibration pairs: {pairs['rows']} rows over {pairs['questions']} questions "
         f"({pairs['per_question_min']}-{pairs['per_question_max']} per question).",
         "",
+        *_depth(reading),
         *_frozen(reading),
         *_rates(reading),
     ]

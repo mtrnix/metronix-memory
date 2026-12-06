@@ -175,3 +175,19 @@ def test_a_side_reading_that_cannot_be_fitted_is_recorded_not_raised(
     assert "P3-shift" in frozen["p3_shift"]["not_computed"]
     assert "p3_shift" not in reading["sizes"]["10x"]["frr"]
     assert reading["sizes"]["10x"]["frr"]["C"] is not None
+
+
+def test_top1_rate_on_category_iii_is_reported_at_every_size_without_abstention(
+    rows: MemoryRows, frozen: dict[str, object]
+) -> None:
+    reading = development_readings(rows, frozen, 0.05)
+
+    for size in SIZES:
+        answer = rows.cell("III", size)
+        cell = reading["sizes"][size]
+        assert cell["top1_no_abstention"] == pytest.approx(
+            float(rows.top_is_evidence[answer].mean())
+        )
+        assert all(
+            rate is None or rate <= cell["top1_no_abstention"] for rate in cell["strict"].values()
+        )

@@ -13,6 +13,7 @@ from research.abstention.amendment2.rows import (
     TOP,
     nested_readings,
     pair_reading,
+    score_columns,
     top_reading,
 )
 from research.abstention.data.memories import MemorySpec
@@ -365,3 +366,22 @@ def test_pair_reading_rejects_a_memory_smaller_than_21_items() -> None:
 def test_pair_reading_rejects_scores_and_texts_of_different_lengths() -> None:
     with pytest.raises(ValueError, match="length"):
         pair_reading(_descending(), TEXTS[:39])
+
+
+def test_pair_reading_stores_the_top_k_scores_at_a_greater_depth() -> None:
+    scores = np.random.default_rng(11).normal(size=40)
+
+    row = pair_reading(scores, TEXTS, depth=28)
+
+    assert score_columns(28) == tuple(f"s{i:02d}" for i in range(1, 29))
+    assert [row[c] for c in score_columns(28)] == sorted(scores.tolist(), reverse=True)[:28]
+    assert row["items"] == 40
+    assert {k: row[k] for k in (*SCORE_COLUMNS, "items", "memory_sha")} == pair_reading(
+        scores, TEXTS
+    )
+
+
+@pytest.mark.parametrize("depth", [20, 41])
+def test_pair_reading_rejects_a_depth_below_21_or_above_the_memory(depth: int) -> None:
+    with pytest.raises(ValueError, match="depth"):
+        pair_reading(_descending(), TEXTS, depth=depth)
