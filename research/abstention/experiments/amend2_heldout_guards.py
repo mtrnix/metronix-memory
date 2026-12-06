@@ -44,7 +44,9 @@ from research.abstention.amendment2.freeze import (
     draw_digests,
     first_difference,
     heldout_scores_present,
+    recheck_cross_fit,
     recheck_depth,
+    recheck_frozen,
     required,
     seeds_record,
     verify_seal,
@@ -54,6 +56,7 @@ from research.abstention.amendment2.heldout_stats import (
     RunStopped,
     development_side,
     guard_resample_uses,
+    memory_table,
 )
 from research.abstention.amendment2.resamples import development_draws
 from research.abstention.embed import EncoderSpec
@@ -421,6 +424,30 @@ def guard_depth(config: Mapping[str, Any], calibrations: Mapping[str, Calibratio
             raise RunStopped(f"guard 5 ({name}): {error}") from error
 
 
+def guard_frozen(
+    config: Mapping[str, Any], calibrations: Mapping[str, Calibration], layout: Layout = REPOSITORY
+) -> None:
+    """The frozen numbers and the gate, recomputed from the development files; else a stop.
+
+    The author's freeze review of 2026-12-06: before the dataset is opened, each scorer's
+    development rows are checked against their recorded hash, and ``frozen`` and
+    ``gate_cross_fit`` must equal their recomputation (``freeze.recheck_frozen``,
+    ``recheck_cross_fit``) exactly. Development data only.
+    """
+    for name in SCORER_ORDER:
+        entry = required(config, "scorers", name)
+        path = str(required(entry, "development_rows", "path"))
+        found = file_sha256(layout.path(path))
+        if found != required(entry, "development_rows", "sha256"):
+            raise RunStopped(f"{path} hashes to {found}; the config records another hash")
+        rows = memory_table(read_csv_gz(layout.path(path)))
+        try:
+            recheck_frozen(calibrations[name], rows, required(entry, "frozen"))
+            recheck_cross_fit(calibrations[name], rows, required(entry, "gate_cross_fit"))
+        except ValueError as error:
+            raise RunStopped(f"{name}: {error}") from error
+
+
 def development_sides(
     calibrations: Mapping[str, Calibration], keys: Mapping[str, str], layout: Layout = REPOSITORY
 ) -> dict[str, DevelopmentSide]:
@@ -453,6 +480,7 @@ def development_checks(
         raise RunStopped(str(error)) from error
     calibrations = load_calibrations(config, dev, layout)
     guard_depth(config, calibrations)
+    guard_frozen(config, calibrations, layout)
     keys = {name: str(key) for name, key in required(config, "constants", "stream_keys").items()}
     sides = development_sides(calibrations, keys, layout)
     guard_resample_uses(sides)

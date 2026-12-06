@@ -5,8 +5,10 @@ awaiting the author's review (Amendment 2, 2026-12-06)*~~ *Steps 1–2 done; Sec
 reviewed by the author on 2026-12-06; ~~its development stage is next~~ its development
 gate was not passed on 2026-12-06; ~~awaiting the author's review~~ at the gate review
 of 2026-12-06 the author chose to store more scores per calibration pair and rerun the
-gate (8.2.14); the rerun of 2026-12-06 passed the gate and the equality check (8.2.9); the
-freeze awaits the author's review*. Date: 2026-12-05.
+gate (8.2.14); the rerun of 2026-12-06 passed the gate and the equality check (8.2.9); ~~the
+freeze awaits the author's review~~ the held-out runner is built; the author's freeze
+review of 2026-12-06 is recorded in 8.2.15; the config is built and awaits the author's
+review*. Date: 2026-12-05.
 Branch: `research/scale-free-abstention` (from `origin/main` at `dc5012d`).
 
 ## 1. Summary
@@ -1416,6 +1418,9 @@ Run at `e2f0296` on the development split only; outputs in
   resamples equals the frozen $t_{\mathrm{low}}$ exactly, and every calibration row's last
   stored score is at or below it. Otherwise the run stops. In the run, the 8.2.3 guards
   are also recorded at every refitted threshold.
+- *Freeze review of 2026-12-06 (8.2.15):* each scorer's development rows match their hash,
+  and the frozen numbers and the gate's cross-fit values equal their recomputation from
+  the hashed development files exactly; otherwise the run stops.
 - Held-out data are read only after these checks.
 
 **Running it.**
@@ -1430,6 +1435,8 @@ Run at `e2f0296` on the development split only; outputs in
 - Then one pass: all scorers, categories, sizes and held-out pairs. Verdicts are computed
   by code.
 - A crash may be resumed from deterministic caches, with unchanged code.
+  *Freeze review of 2026-12-06 (8.2.15):* and with the same device, library versions and
+  embedding cache, recorded per scorer.
 - If a bug is found after held-out outputs exist:
   - the original outputs are kept and reported;
   - a corrected rerun is labelled "post hoc, not pre-registered";
@@ -1724,6 +1731,10 @@ by how much, what changed (the stored depth, the only change to values the two r
 the top-1 ceiling is added), and the equality check of 8.2.9. Also reported: the top-1
 ceiling of 8.2.6, next to the strict answer rates.
 
+- *Freeze review of 2026-12-06 (8.2.15):* a "Known issues" list names the
+  `amend2_dev._memory_rows` flag parsing (`bool("False")` is true) and states that no
+  committed number goes through it.
+
 #### 8.2.14 Choices for the author's review
 
 The amendment is committed with the defaults below. Each is confirmed or changed at
@@ -1835,6 +1846,75 @@ check), 8.2.10 (freeze contents, runner guard) and 8.2.13 (reporting); the label
   them differs". The author confirms or drops it at the freeze review.
 - Added, not in the decision: the held-out runner checks $t_{\mathrm{low}}$ and the stored
   depth before reading held-out data (8.2.10, Runner guards).
+
+#### 8.2.15 Freeze review of 2026-12-06
+
+*Amendment of 2026-12-06, recording the author's decisions at the freeze review, after the
+held-out runner was built (`aea5e6e`) and before the freeze. No held-out data were read.*
+
+The author's decisions, verbatim:
+
+1. "BM25 F4: confirmed, numbers with no label."
+2. "Hub ties: break by lowest top_item_sha for the 0.10 trigger; also report the combined
+   share of tied items. Do not drop all tied rows."
+3. "O-ho at alpha = 0.10: keep, labelled as a secondary addition to the proposal."
+4. "Recompute the frozen numbers from the development files before the dataset is opened;
+   stop if any differs."
+5. "Resume: record device, library versions and embedding cache state per scorer; refuse a
+   resume when they differ."
+6. "Corrected rerun: as built."
+7. "Design additions accepted, on one condition: under U13 the 301-question assertion and
+   'a memory cannot reach 100x' remain hard stops."
+8. "Leave the dataset-split test excluded and mark it with a comment saying why. Leave the
+   bool("False") bug alone until after the held-out run, and list it in the paper's known
+   issues."
+9. "Before the freeze, run the full held-out analysis path on the development rows as a
+   timing dry run: all four scorers, 10,000 resamples, real sizes. Report wall-clock time
+   and peak memory. Do not start the held-out run if it would not fit in memory."
+
+How each is carried out:
+
+1. BM25 (scope) keeps F4's cells, point FRRs and slope, without "holds"; `SUMMARY.md` prints
+   "no label" (8.2.6, 8.2.14: "BM25 is a scope statement with no decision").
+2. Hub diagnostic (8.2.7): the most frequent top item among C's 100x I-a false fires at
+   $\alpha=0.05$, ties broken by the lowest `top_item_sha`; its share is the trigger
+   ($>0.10$). The combined share of every tied item is reported beside it. The readings
+   without hub rows drop only that item's false fires.
+3. O-ho at $\alpha=0.10$ is refitted with $\lfloor 0.10 \times \text{weighted I-a
+   rows}\rfloor$, as at 0.05, and `readings.json` labels it a secondary addition to the
+   proposal. It enters no label.
+4. Runner guards (8.2.10), before the dataset file is opened: each scorer's development
+   rows must match their hash in the freeze, and the frozen numbers (C, U, deployed
+   margin, O-dev, side rules, F5 predictions) and the gate's cross-fit values must equal
+   their recomputation from the hashed calibration pairs and rows, exactly. Any
+   difference stops the run.
+5. The run's state records the device, the library versions and the resolved embedding
+   cache path, and each scorer records them with its cache key counts. A resume is
+   refused when the device, libraries or cache path differ, or when a finished dense
+   scorer's cache no longer holds the key count its pass ended with.
+6. Unchanged: once held-out outputs exist, the builder refuses any rebuild.
+7. U13 touches neither stop. The 301-question check is guard 4 (the held-out ids are the
+   complement of the development list, asserted to be 301), and a memory that cannot
+   reach $100N_0$ stops the run in the first step (8.2.10). U13 only records the other
+   counts beside their expected values. The equality check's second stop (8.2.9, Rerun
+   step 3) is kept.
+8. `test_pinned_dataset_gives_the_committed_development_split` is skipped, with a comment:
+   it parses the whole LongMemEval-S file, held-out entries included. The bug in
+   `amend2_dev._memory_rows` (`bool("False")` is true; no committed number goes through
+   that path, and the new code parses the flag strictly) stays until after the held-out
+   run; `PAPER.md` lists it under known issues (8.2.13).
+9. Timing dry run [READ-d], 2026-12-06, on this machine (16 GiB RAM, CPU only), with the
+   runner's code from the depth guard to `readings.json`: all four scorers; 10,000
+   bootstrap and 2,000 procedure resamples; 301 clusters (the 199 development questions
+   and renamed copies of 102 of them); 301 x 300 pair rows built from the calibration
+   pairs. The numbers it produces are not readings. Wall clock 1,619 s:
+   - the depth guard and the frozen-number recheck, 29 s;
+   - the development side of the procedure draws, 1,445 s;
+   - the analysis of the four scorers, 137 s.
+   Peak resident memory 554 MiB; peak memory footprint 782 MiB. It fits in memory.
+   Not covered: the scoring pass (embedding and scoring the held-out memories), which the
+   development stage ran at the same sizes for 199 questions.
+   Script and log: `docs/research/amendment2/freeze_review/`.
 
 ## 9. Build order
 

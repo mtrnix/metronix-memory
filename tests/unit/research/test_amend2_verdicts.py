@@ -723,9 +723,11 @@ def test_hub_share_by_hand_with_ties_and_none_without_false_fires() -> None:
         "hub_count": 2,
         "share": 0.4,
         "tied": ["a", "b"],
+        "tied_share": 0.8,
         "above_limit": True,
     }
     assert none["share"] is None and none["hub_sha"] is None and none["tied"] == []
+    assert none["tied_share"] is None and at_limit["tied_share"] == 1.0
     assert none["above_limit"] is False and none["false_fires"] == 0
     assert at_limit["share"] == 0.1 and at_limit["above_limit"] is False
 

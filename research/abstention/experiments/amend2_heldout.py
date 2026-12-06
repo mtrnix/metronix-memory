@@ -59,6 +59,7 @@ from research.abstention.experiments.amend2_dev import SCORERS as DEVELOPMENT_SC
 from research.abstention.experiments.amend2_dev import (
     ItemTable,
     Split,
+    _cache_keys,
     _git,
     _scorer_scores,
     _Texts,
@@ -278,13 +279,30 @@ def finish(partial: Path, out: Path) -> None:
     os.replace(partial, out)
 
 
-def resume_state(partial: Path, code: str, config_sha: str, dataset_sha: str) -> dict[str, Any]:
+def scoring_environment(scoring: Scoring) -> dict[str, Any]:
+    """The device, the library versions and the embedding cache a run scores with."""
+    return {
+        "device": scoring.device,
+        "libraries": dict(scoring.libraries()),
+        "cache": str(scoring.cache.resolve()),
+    }
+
+
+def resume_state(
+    partial: Path, code: str, config_sha: str, dataset_sha: str, env: Mapping[str, Any]
+) -> dict[str, Any]:
     """The partial run's state, or a new one; a resume needs unchanged code (8.2.10; U29).
 
-    Code digest, config and dataset must equal the partial run's (a docs-only commit does
-    not block a resume). A refused resume leaves the partial folder in place.
+    Code digest, config, dataset and environment (device, libraries, cache; the author's
+    freeze review of 2026-12-06) must equal the partial run's (a docs-only commit does not
+    block a resume). A refused resume leaves the partial folder in place.
     """
-    expected = {"code_digest": code, "config_sha256": config_sha, "dataset_sha256": dataset_sha}
+    expected = {
+        "code_digest": code,
+        "config_sha256": config_sha,
+        "dataset_sha256": dataset_sha,
+        "environment": json_ready(dict(env)),
+    }
     path = partial / STATE_FILE
     if not path.exists():
         state = {**expected, "files": {}, "scoring": {}}
@@ -301,6 +319,24 @@ def resume_state(partial: Path, code: str, config_sha: str, dataset_sha: str) ->
             "reported (U29, U43)"
         )
     return dict(found)
+
+
+def check_cache_state(state: Mapping[str, Any], scoring: Scoring) -> None:
+    """Each finished dense scorer's cache still holds the key count its pass ended with.
+
+    The author's freeze review of 2026-12-06: a resume is refused when the embedding cache
+    state differs from the one recorded per scorer.
+    """
+    for name, info in state["scoring"].items():
+        spec = scoring.scorers.get(name)
+        if spec is None or "cache_keys_after" not in info:
+            continue
+        found = _cache_keys(scoring.cache / spec.cache_name)
+        if found != info["cache_keys_after"]:
+            raise RunStopped(
+                f"resume refused: {name}'s embedding cache holds {found} keys; its pass "
+                f"ended with {info['cache_keys_after']} (the author's freeze review)"
+            )
 
 
 def _reusable(partial: Path, state: Mapping[str, Any], name: str) -> bool:
@@ -350,7 +386,8 @@ def _score_all(
             rows_file: write_atomic_csv(partial / rows_file, rows),
             pairs_file: write_atomic_csv(partial / pairs_file, pairs),
         }
-        current = _saved_state(partial, current, files, {name: info})
+        recorded = {**info, "environment": scoring_environment(scoring)}
+        current = _saved_state(partial, current, files, {name: recorded})
     return current
 
 
@@ -445,8 +482,10 @@ def run_heldout(
     raw, identity, ids = _dataset(loader, checked, layout)
     partial = partial_dir(out)
     state = resume_state(
-        partial, checked.code_digest, checked.config_sha256, str(identity["sha256"])
-    )
+        partial, checked.code_digest, checked.config_sha256, str(identity["sha256"]),
+        scoring_environment(scoring),
+    )  # fmt: skip
+    check_cache_state(state, scoring)
     corpus, dev_sessions, heldout_raw = _heldout_corpus(raw, ids, checked.dev_ids)
     expected = required(checked.config, "constants", "expected_counts")
     base = _manifest_base(checked, ids, layout, run, scoring.device)

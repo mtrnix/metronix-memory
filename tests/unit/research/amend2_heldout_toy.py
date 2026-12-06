@@ -302,6 +302,8 @@ def _rehashed(root: Path, config: Mapping[str, Any]) -> dict[str, Any]:
     for name in freeze.SCORER_ORDER:
         pairs = body["scorers"][name]["calibration_pairs"]
         pairs["sha256"] = file_sha256(root / pairs["path"])
+        rows = body["scorers"][name]["development_rows"]
+        rows["sha256"] = file_sha256(root / rows["path"])
     body["development_ids"]["file_sha256"] = file_sha256(root / body["development_ids"]["path"])
     return freeze.seal(body)
 

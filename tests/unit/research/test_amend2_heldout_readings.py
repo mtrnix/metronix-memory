@@ -224,3 +224,28 @@ def test_summary_gives_f4_no_label_for_the_scope_scorer(big_run: BigRun) -> None
     for name in ("bge-small", "minilm", "e5-base"):
         holds = big_run.readings["scorers"][name]["f4"]["holds"]
         assert f4_lines[name].startswith(f"- {name}: holds {holds}; N0/0.05 p=")
+
+
+def test_hub_variant_drops_only_the_lowest_sha_of_tied_items() -> None:
+    """Author's freeze review: ties break by lowest top_item_sha; tied rows are not all dropped."""
+    hub = {"above_limit": True, "hub_sha": "a", "tied": ["a", "b", "c"]}
+
+    assert analysis.hub_items(hub) == ["a"]
+    assert analysis.hub_items({**hub, "above_limit": False}) == []
+
+
+def test_summary_hub_line_reports_the_combined_share_of_tied_items(big_run: BigRun) -> None:
+    lines = (big_run.out / "SUMMARY.md").read_text().splitlines()
+
+    for name in runner_tests.SCORERS:
+        hub = big_run.readings["scorers"][name]["hub"]
+        line = next(
+            line for line in lines if line.startswith(f"- {name}: ") and "hub share" in line
+        )
+        assert f"{len(hub['tied'])} tied" in line and "combined share" in line
+
+
+def test_oho_at_alpha_0_10_is_labelled_a_secondary_addition(big_run: BigRun) -> None:
+    additions = big_run.readings["additions"]
+
+    assert additions["O-ho at alpha 0.10"].startswith("secondary addition to the proposal")

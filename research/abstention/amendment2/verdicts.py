@@ -535,9 +535,11 @@ def hub_diagnostic(top_sha: ArrayLike, false_fire: ArrayLike) -> Reading:
 
     ``top_sha`` and ``false_fire`` are per row of one cell (the runner passes C's fires at
     alpha 0.05, and every other rule's beside, U20). Items tied for most frequent are all
-    listed; the share is the same for any of them, and ``hub_sha`` is the first in sorted
-    order. ``above_limit``: the share is above 0.10, compared exactly; results are then
-    also reported without those rows and no label changes. No false fire: share ``None``.
+    listed. Ties break by the lowest ``top_item_sha`` (the author's freeze review of
+    2026-12-06): ``hub_sha`` is the first in sorted order, its ``share`` is the 0.10 trigger,
+    and ``tied_share`` reports the combined share of every tied item beside it.
+    ``above_limit``: the share is above 0.10, compared exactly; results are then also
+    reported without the hub item's rows and no label changes. No false fire: ``None``.
     """
     sha, fired = _hub_inputs(top_sha, false_fire)
     counts = Counter(str(item) for item in sha[fired])
@@ -549,6 +551,7 @@ def hub_diagnostic(top_sha: ArrayLike, false_fire: ArrayLike) -> Reading:
             "hub_count": 0,
             "share": None,
             "tied": [],
+            "tied_share": None,
             "above_limit": False,
         }
     hub_count = max(counts.values())
@@ -559,6 +562,7 @@ def hub_diagnostic(top_sha: ArrayLike, false_fire: ArrayLike) -> Reading:
         "hub_count": hub_count,
         "share": hub_count / false_fires,
         "tied": tied,
+        "tied_share": len(tied) * hub_count / false_fires,
         "above_limit": Fraction(hub_count, false_fires) > HUB_SHARE_LIMIT,
     }
 

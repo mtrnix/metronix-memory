@@ -100,6 +100,11 @@ def test_abstention_flag_follows_the_id_suffix() -> None:
     assert question.is_abstention
 
 
+# Excluded since the freeze review of 2026-12-06 (PROPOSAL.md 8.2.15): load_development
+# parses the whole LongMemEval-S file, held-out entries included. Nothing held-out is
+# scored, but the run of 8.2.10 is the only read of held-out LongMemEval (7.2), so the
+# test stays out of every run until the held-out run is done.
+@pytest.mark.skip(reason="parses held-out entries; excluded until the held-out run (8.2.15)")
 def test_pinned_dataset_gives_the_committed_development_split() -> None:
     try:
         corpus, dev, identity = load_development()

@@ -516,17 +516,35 @@ def recheck_gate(cal: Calibration, rows: MemoryRows, reading: Mapping[str, Any])
     must pass its FRR band and guards. 8.2.5: "Added at the freeze by fixed procedures ...
     the gate's cross-fit values (8.2.9)" (U47).
     """
+    recomputed = _passed_gate(cal, rows)
+    recorded = {key: required(reading, key) for key in recomputed}
+    _same_gate(recomputed, recorded)
+
+
+def recheck_cross_fit(cal: Calibration, rows: MemoryRows, cross_fit: Mapping[str, Any]) -> None:
+    """The config's ``gate_cross_fit`` must equal the gate recomputed from the hashed files.
+
+    The runner's check before the dataset is opened (the author's freeze review of
+    2026-12-06): the cross-fit directions and pooled rates, which the config copies.
+    """
+    _same_gate(_cross_fit(_passed_gate(cal, rows)), dict(cross_fit))
+
+
+def _passed_gate(cal: Calibration, rows: MemoryRows) -> dict[str, Any]:
     cells = {size: rows.cell("I-a", size) for size in GATE_SIZES}
     recomputed = gate(cal, {size: (rows.query_id[i], rows.top[i, 0]) for size, i in cells.items()})
-    recorded = {key: required(reading, key) for key in recomputed}
-    difference = first_difference(recomputed, recorded)
+    if recomputed["frr_in_band"] is not True or recomputed["guards_ok"] is not True:
+        raise ValueError("the recomputed gate does not pass (8.2.9, Rerun step 4)")
+    return dict(recomputed)
+
+
+def _same_gate(recomputed: Mapping[str, Any], recorded: Mapping[str, Any]) -> None:
+    difference = first_difference(dict(recomputed), dict(recorded))
     if difference is not None:
         raise ValueError(
             "the gate differs from its recomputation (recomputed against recorded) "
             f"at {difference}"
         )
-    if recomputed["frr_in_band"] is not True or recomputed["guards_ok"] is not True:
-        raise ValueError("the recomputed gate does not pass (8.2.9, Rerun step 4)")
 
 
 def depth_reading(cal: Calibration, stream_key: str) -> dict[str, Any]:

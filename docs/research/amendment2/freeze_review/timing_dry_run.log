@@ -1,0 +1,25 @@
+inputs written (not part of the run): 7.4 s; peak RSS so far 403 MiB
+guard 5 and frozen-number recheck: 29.3 s; peak RSS so far 554 MiB
+development sides (2,000 procedure resamples): 1444.7 s; peak RSS so far 554 MiB
+analysis of four scorers (10,000 bootstrap resamples): 136.5 s; peak RSS so far 554 MiB
+readings.json: 0.0 s; peak RSS so far 554 MiB
+total from the guards to readings.json: 1610.6 s; peak RSS so far 554 MiB
+     1618.88 real      1595.57 user        10.95 sys
+           580878336  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              345302  page reclaims
+                1918  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1723  voluntary context switches
+              608159  involuntary context switches
+      19081958206459  instructions retired
+       4790874428203  cycles elapsed
+           820249680  peak memory footprint
+exit 0

@@ -153,7 +153,8 @@ def _hub_lines(scorers: Reading) -> list[str]:
         )
         lines.append(
             f"- {name}: {hub['false_fires']} false fires, hub share {_num(hub['share'])}, "
-            f"above the 0.10 limit: {hub['above_limit']}{dropped}"
+            f"above the 0.10 limit: {hub['above_limit']}; {len(hub['tied'])} tied, "
+            f"combined share {_num(hub['tied_share'])}{dropped}"
         )
     return [*lines, ""]
 

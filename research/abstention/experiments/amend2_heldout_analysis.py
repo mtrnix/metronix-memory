@@ -24,6 +24,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
+from types import MappingProxyType
 from typing import Any
 
 import numpy as np
@@ -72,6 +73,14 @@ SCOPE_ROLE = "scope"
 Reading = dict[str, Any]
 BoolArray = NDArray[np.bool_]
 Grid = Mapping[tuple[str, str], tuple[SizeCells, Resampled]]
+
+ADDITIONS = MappingProxyType(  # readings beyond the PROPOSAL, labelled as such
+    {
+        "O-ho at alpha 0.10": "secondary addition to the proposal: refitted with "
+        "floor(0.10 x weighted I-a rows) as at 0.05; it enters no label (author's freeze "
+        "review of 2026-12-06; design U5)",
+    }
+)
 
 
 @dataclass(frozen=True)
@@ -312,6 +321,14 @@ def hub_reading(found: Grid) -> Reading:
     }
 
 
+def hub_items(hub: Mapping[str, Any]) -> list[str]:
+    """The item whose rows the variant drops: ``hub_sha`` alone, ties broken by the lowest sha.
+
+    The author's freeze review of 2026-12-06: tied items' rows are not all dropped.
+    """
+    return [str(hub["hub_sha"])] if hub["above_limit"] else []
+
+
 def hub_keep(data: ScorerData, tied: Sequence[str]) -> BoolArray:
     """Every row but "those rows" of 8.2.7: C's 100x I-a false fires on a hub item (U20)."""
     table = data.table
@@ -387,7 +404,7 @@ def _numbers(
 ) -> Reading:
     full = procedure(data, side, found, cal)
     hub = hub_reading(found)
-    tied = [str(sha) for sha in hub["tied"]]
+    tied = hub_items(hub)
     return {
         "sizes": {a: {s: summarize(found[(a, s)][1]) for s in SIZES} for a in ALPHA_KEYS},
         "top1_ceiling": top1_ceiling(found),
@@ -465,6 +482,7 @@ def analyse(config: Mapping[str, Any], per_scorer: Mapping[str, Mapping[str, Any
         for key in verdicts.COMPARISON_KEYS
     }
     return {
+        "additions": dict(ADDITIONS),
         "labels": verdicts.labels(scorers),
         "holm": verdicts.holm(p_values),
         "scorers": scorers,

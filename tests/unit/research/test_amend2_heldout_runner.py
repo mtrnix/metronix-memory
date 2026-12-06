@@ -322,6 +322,43 @@ def test_guard_refuses_when_a_draw_digest_differs(small: ToyRepo) -> None:
         guards.guard_config(raw, FREEZE, small.layout, FakeBlob(raw))
 
 
+def _calibrations(repo: ToyRepo) -> dict[str, Any]:
+    dev = sorted(DEV)
+    return guards.load_calibrations(repo.config, dev, repo.layout)
+
+
+def test_frozen_numbers_and_gate_recompute_from_the_development_files(small: ToyRepo) -> None:
+    guards.guard_frozen(small.config, _calibrations(small), small.layout)
+
+
+@pytest.mark.parametrize(
+    ("path", "match"),
+    [
+        (("scorers", "minilm", "frozen", "c", "0.05", "100"), "frozen value"),
+        (("scorers", "e5-base", "gate_cross_fit", "pooled", "10x", "fires"), "gate"),
+    ],
+)
+def test_guard_stops_when_a_frozen_number_differs_from_its_recomputation(
+    small: ToyRepo, path: tuple[str, ...], match: str
+) -> None:
+    node: Any = small.config
+    for key in path:
+        node = node[key]
+    changed = resealed(small.config, path, node + 1)
+
+    with pytest.raises(RunStopped, match=match):
+        guards.guard_frozen(changed, _calibrations(small), small.layout)
+
+
+def test_guard_stops_when_a_development_rows_file_hash_differs(small: ToyRepo) -> None:
+    path = small.layout.path(small.config["scorers"]["bm25"]["development_rows"]["path"])
+    rows = read_csv_gz(path)
+    write_csv_gz(path, [*rows[1:], rows[0]])  # same rows, another order: other bytes
+
+    with pytest.raises(RunStopped, match="rows_bm25"):
+        guards.guard_frozen(small.config, _calibrations(small), small.layout)
+
+
 # ------------------------------------------------------------------ the order of main()
 
 
@@ -332,6 +369,10 @@ def _no_side(*args: Any, **kwargs: Any) -> DevelopmentSide:
         taus=np.ones((resamples, 2, 5)), predictions=np.zeros((resamples, 2, 4)),
         guard_failures=1, max_rows_last_stored_above=1, max_rows_d_not_below_other_items=0,
     )  # fmt: skip
+
+
+def _differs(*args: Any) -> None:
+    raise ValueError("a frozen value differs from its recomputation")
 
 
 def _t_low_moved(repo: ToyRepo) -> dict[str, Any]:
@@ -377,6 +418,7 @@ FAILURES: dict[str, Callable[[ToyRepo, pytest.MonkeyPatch], dict[str, Any]]] = {
         )
     },
     "resample-use guard": lambda repo, mp: mp.setattr(guards, "development_side", _no_side) or {},
+    "frozen-number recheck": lambda repo, mp: mp.setattr(guards, "recheck_frozen", _differs) or {},
 }
 
 
@@ -795,6 +837,58 @@ def test_resume_rescores_a_finished_file_whose_bytes_changed_after_its_hash_was_
     assert read_csv_gz(out / path.name) == rows
 
 
+def test_state_and_each_scorer_record_device_libraries_and_cache(
+    big_checked: Any, big: ToyRepo, tmp_path: Path
+) -> None:
+    out, cache = tmp_path / "results" / "amend2_heldout", tmp_path / "cache"
+    _crashed(big_checked, big, out, MINILM, cache)
+    state = json.loads((amend2_heldout.partial_dir(out) / "state.json").read_text())
+
+    expected = {"device": "cpu", "libraries": dict(LIBRARIES), "cache": str(cache.resolve())}
+    assert state["environment"] == expected
+    assert state["scoring"]["bge-small"]["environment"] == expected
+    assert state["scoring"]["bge-small"]["cache_keys_after"] > 0
+
+
+@pytest.mark.parametrize(
+    "changed",
+    [
+        {"device": "mps"},
+        {"libraries": lambda: {**LIBRARIES, "torch": "0.0.0"}},
+        {"cache": "elsewhere"},
+    ],
+    ids=["device", "libraries", "cache"],
+)
+def test_resume_is_refused_when_the_environment_differs(
+    big_checked: Any, big: ToyRepo, tmp_path: Path, changed: dict[str, Any]
+) -> None:
+    out, cache = tmp_path / "results" / "amend2_heldout", tmp_path / "cache"
+    _crashed(big_checked, big, out, MINILM, cache)
+    if changed.get("cache") == "elsewhere":
+        changed = {"cache": tmp_path / "other_cache"}
+    scoring = replace(_scoring(cache, CountingEncoder()), **changed)
+
+    with pytest.raises(RunStopped, match="resume refused.*environment"):
+        amend2_heldout.run_heldout(
+            big_checked, _loader(buildable_raw(), big.config), out, scoring, big.layout,
+            runner_git(),
+        )  # fmt: skip
+
+
+def test_resume_is_refused_when_a_finished_scorer_s_cache_changed(
+    big_checked: Any, big: ToyRepo, tmp_path: Path
+) -> None:
+    out, cache = tmp_path / "results" / "amend2_heldout", tmp_path / "cache"
+    _crashed(big_checked, big, out, MINILM, cache)
+    shutil.rmtree(cache / BGE_SMALL.cache_name)
+
+    with pytest.raises(RunStopped, match="resume refused.*bge-small.*cache"):
+        amend2_heldout.run_heldout(
+            big_checked, _loader(buildable_raw(), big.config), out,
+            _scoring(cache, CountingEncoder()), big.layout, runner_git(),
+        )  # fmt: skip
+
+
 def test_refused_resume_keeps_the_partial_folder_and_it_counts_as_an_earlier_output(
     big_checked: Any, big: ToyRepo, tmp_path: Path
 ) -> None:
@@ -1005,7 +1099,7 @@ def test_hub_variant_recomputes_every_reading_that_uses_100x_ia_rows_and_changes
 
     without = bge["without_hub"]
 
-    kept = [r for r in null if not (float(r["s01"]) > tau and r["top_item_sha"] in hub["tied"])]
+    kept = [r for r in null if not (float(r["s01"]) > tau and r["top_item_sha"] == hub["hub_sha"])]
     assert without["label"] == "without hub rows"
     assert without["rows_dropped"] == len(null) - len(kept) > 0
     point = without["sizes"]["0.05"]["100x"]["frr/C"]["point"]
