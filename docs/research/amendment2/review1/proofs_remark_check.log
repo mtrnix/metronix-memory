@@ -1,0 +1,15 @@
+(a) two-type pool, exact
+  m=  3  pool FRR 0.144995  homogeneous bound 0.142625  exceeds True
+  m= 10  pool FRR 0.408675  homogeneous bound 0.401263  exceeds True
+  m= 30  pool FRR 0.793806  homogeneous bound 0.785361  exceeds True
+  m=100  pool FRR 0.994838  homogeneous bound 0.994079  exceeds True
+(b) sessions vs independent pool items, exact expectations
+  mean a_h 0.9545 (N0 FRR 0.0455)
+  S=10 m=  3  sessions 0.132717  independent items 0.132760  sessions <= items True  items above 1-(E a)^m True
+  S=10 m= 10  sessions 0.379833  independent items 0.379974  sessions <= items True  items above 1-(E a)^m True
+  S=10 m= 30  sessions 0.762119  independent items 0.762293  sessions <= items True  items above 1-(E a)^m True
+  S=10 m=100  sessions 0.991685  independent items 0.991706  sessions <= items True  items above 1-(E a)^m True
+  S=50 m=  3  sessions 0.132522  independent items 0.132760  sessions <= items True  items above 1-(E a)^m True
+  S=50 m= 10  sessions 0.379206  independent items 0.379974  sessions <= items True  items above 1-(E a)^m True
+  S=50 m= 30  sessions 0.761343  independent items 0.762293  sessions <= items True  items above 1-(E a)^m True
+  S=50 m=100  sessions 0.991593  independent items 0.991706  sessions <= items True  items above 1-(E a)^m True

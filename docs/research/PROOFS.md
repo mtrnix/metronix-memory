@@ -377,6 +377,40 @@ same for all queries.
 - If $\tau$ is set by split-conformal calibration, the realised rate at $N_0$ is a random
   quantity near $\alpha$. Replace $\alpha$ by that realised rate.
 
+**Remark added 2026-12-06 (PROPOSAL.md, Amendment 2, Section 8.2.2): growth by pool
+items.** The experiments do not grow a memory from its own haystack. An I-a memory starts
+from one haystack $h$ of query $q$ and grows by whole sessions from the split's pool, which
+mixes many haystacks.
+
+- *Law.* Let $F_{qh'}$ be the score CDF of query $q$ on haystack $h'$, put
+  $a_{qh}(\tau)=F_{qh}(\tau)^{N_0}$, and let $n_{h'}$ items come from pool haystack $h'$, with
+  $\sum_{h'}n_{h'}=(m-1)N_0$. If items are independent given their haystack,
+  $$\mathrm{FRR}_\tau(mN_0)=1-\mathbb E\Big[a_{qh}(\tau)\prod_{h'}F_{qh'}(\tau)^{n_{h'}}\Big].$$
+  Proposition 3 is the case $F_{qh'}=F_{qh}$ for every $h'$.
+- *Independent pool items.* If the added items are independent draws from the pool CDF
+  $\bar F_q=\mathbb E_{h'}F_{qh'}$, the rate is
+  $1-\mathbb E_{q,h}\big[a_{qh}(\tau)\,\bar F_q(\tau)^{(m-1)N_0}\big]$. This is the form the
+  corrected threshold C of the proposal estimates.
+- *The lower bound survives.* Every factor lies in $[0,1]$, so the product is at most
+  $a_{qh}$ and $\mathrm{FRR}_\tau(mN_0)\ge\mathrm{FRR}_\tau(N_0)=\alpha$.
+- *The upper bound does not.* $x\mapsto x^{N_0}$ is convex, so
+  $\bar F_q^{N_0}=(\mathbb E_{h'}F_{qh'})^{N_0}\le\mathbb E_{h'}a_{qh'}$: pool items fire
+  more often than the $N_0$ maxima suggest, and $1-(1-\alpha)^m$ can be exceeded. Example:
+  one query, half the haystacks with $a_h=1$ and half with $a_h=1-2\alpha$, so that
+  $\mathbb E a_h=1-\alpha$. As $N_0\to\infty$ the pool rate tends to
+  $1-(1-\alpha)(1-2\alpha)^{(m-1)/2}$, which exceeds $1-(1-\alpha)^m$ for every $m>1$,
+  because $(1-2\alpha)^{1/2}<1-\alpha$. At $N_0=490$, $\alpha=0.05$ it is 0.4087 against
+  0.4013 at $m=10$.
+- *Whole sessions fire no more often than independent items.* Suppose the haystack
+  effects are independent across pool haystacks and of $h$, and the items of one session
+  share its haystack. Then $\mathbb E\prod_{h'}F_{qh'}^{n_{h'}}=\prod_{h'}\mathbb E
+  F_{qh'}^{n_{h'}}\ge\prod_{h'}\bar F_q^{\,n_{h'}}$ by Jensen's inequality, so the rate under
+  growth by whole sessions is at most the independent-items rate. A threshold set by the
+  independent-items form errs towards firing less.
+- Checked numerically in `docs/research/amendment2/review1/proofs_remark_check.py`. Its log
+  gives the example at $m\in\{3,10,30,100\}$, and the session inequality, exact in
+  expectation, for sessions of 10 and 50 items.
+
 ## 6. Proposition 4 (capacity under an exponential tail)
 
 **Setting.** There are $n=N-1$ null items and one related item with score $g$. The null
