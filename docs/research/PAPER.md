@@ -634,7 +634,9 @@ Result folders are under `research/abstention/results/`.
 - The embedding cache is `~/.cache/metronix-research`, or `ABSTENTION_EMBEDDING_CACHE`.
 - **Run for this report on 2026-12-07:** the last three commands, `make research-check`
   and the tests under `tests/unit/research/`. The last three commands were also run in a
-  fresh clone of the branch.
+  fresh clone of the branch, with the same virtual environment. They reproduced every
+  committed output; the four `.csv.gz` files of the F6 baseline have the same content
+  and a different gzip timestamp, so git shows them as modified after a rerun.
 - **Not rerun for this report:** every other command, including the dataset download.
   Their committed outputs are from the original runs, at the commits named in each
   `manifest.json`.
