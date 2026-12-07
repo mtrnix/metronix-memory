@@ -1,0 +1,337 @@
+[
+ {
+  "number": "199",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "development_questions"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "301",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "heldout_questions"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "282",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "first_step",
+   "counts",
+   "expected",
+   "iii_memories"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "90132",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "first_step",
+   "chains",
+   "heldout_pairs"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "2025",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "first_step",
+   "shared_sessions_with_development"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "169750",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "scoring",
+   "bge-small",
+   "cache_keys_before"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "87830",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "scoring",
+   "minilm",
+   "cache_keys_before"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "256",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "scorers",
+   "minilm",
+   "max_seq_length"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "39316",
+  "file": "research/abstention/results/amend2_dev_rerun/manifest.json",
+  "path": [
+   "calibration_pairs"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "87631",
+  "file": "research/abstention/results/amend2_dev_rerun/manifest.json",
+  "path": [
+   "items"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "188",
+  "file": "research/abstention/results/step2_shape/readings.json",
+  "path": [
+   "answer_rows"
+  ],
+  "digits": 0
+ },
+ {
+  "number": "0.286",
+  "file": "research/abstention/results/step2/readings.json",
+  "path": [
+   "comparisons",
+   "margin",
+   "rho"
+  ],
+  "digits": 3
+ },
+ {
+  "number": "0.091",
+  "file": "research/abstention/results/step2/readings.json",
+  "path": [
+   "comparisons",
+   "margin",
+   "rho_ci",
+   0
+  ],
+  "digits": 3
+ },
+ {
+  "number": "0.474",
+  "file": "research/abstention/results/step2/readings.json",
+  "path": [
+   "comparisons",
+   "margin",
+   "rho_ci",
+   1
+  ],
+  "digits": 3
+ },
+ {
+  "number": "0.009",
+  "file": "research/abstention/results/step2/readings.json",
+  "path": [
+   "comparisons",
+   "top_score",
+   "baseline_frr"
+  ],
+  "digits": 3
+ },
+ {
+  "number": "0.0905",
+  "file": "research/abstention/results/step2/readings.json",
+  "path": [
+   "comparisons",
+   "top_score",
+   "frr_10x"
+  ],
+  "digits": 4
+ },
+ {
+  "number": "0.364",
+  "file": "research/abstention/results/step2_shape/readings.json",
+  "path": [
+   "rho"
+  ],
+  "digits": 3
+ },
+ {
+  "number": "0.220",
+  "file": "research/abstention/results/step2_shape/readings.json",
+  "path": [
+   "rho_ci",
+   0
+  ],
+  "digits": 3
+ },
+ {
+  "number": "0.550",
+  "file": "research/abstention/results/step2_shape/readings.json",
+  "path": [
+   "rho_ci",
+   1
+  ],
+  "digits": 3
+ },
+ {
+  "number": "6.68",
+  "file": "research/abstention/results/step2_shape/readings.json",
+  "path": [
+   "gamma"
+  ],
+  "digits": 2
+ },
+ {
+  "number": "0.6890",
+  "file": "research/abstention/results/amend2_dev/readings.json",
+  "path": [
+   "scorers",
+   "bge-small",
+   "gate",
+   "full_fit",
+   "guards",
+   "uses",
+   12,
+   "t"
+  ],
+  "digits": 4
+ },
+ {
+  "number": "0.4819",
+  "file": "research/abstention/results/amend2_dev/readings.json",
+  "path": [
+   "scorers",
+   "minilm",
+   "gate",
+   "full_fit",
+   "guards",
+   "uses",
+   12,
+   "t"
+  ],
+  "digits": 4
+ },
+ {
+  "number": "0.01",
+  "file": "research/abstention/results/step1/SUMMARY.md",
+  "text": "significant at family-wise level 0.01"
+ },
+ {
+  "number": "4.94",
+  "file": "research/abstention/results/step1/SUMMARY.md",
+  "text": "| 4.92 | 4.87 | 4.94 | 4.92 |"
+ },
+ {
+  "number": "3.74",
+  "file": "research/abstention/results/step1/SUMMARY.md",
+  "text": "0.0474 (-3.74)"
+ },
+ {
+  "number": "3.15",
+  "file": "research/abstention/results/step1/SUMMARY.md",
+  "text": "0.0478 (-3.15)"
+ },
+ {
+  "number": "3.35",
+  "file": "research/abstention/results/step1/SUMMARY.md",
+  "text": "0.0477 (-3.35)"
+ },
+ {
+  "number": "3.09",
+  "file": "research/abstention/results/step1/SUMMARY.md",
+  "text": "largest $|z|$ = 3.09"
+ },
+ {
+  "number": "1.43",
+  "file": "research/abstention/results/step1/diagnostics/SUMMARY.md",
+  "text": "| 0.01026 | +1.43 |"
+ },
+ {
+  "number": "1.28",
+  "file": "research/abstention/results/step1/diagnostics/SUMMARY.md",
+  "text": "z = +1.28"
+ },
+ {
+  "number": "0.134",
+  "file": "docs/research/amendment2/statcritic/rules_table.txt",
+  "text": "| 0.134 (3 scorers 0.00-0.13)"
+ },
+ {
+  "number": "0.266",
+  "file": "docs/research/amendment2/statcritic/rules_table.txt",
+  "text": "| 0.266 (3 scorers 0.02-0.27)"
+ },
+ {
+  "number": "0.035",
+  "file": "docs/research/amendment2/dev_informal.log",
+  "text": "10x FRR: corrected 0.035"
+ },
+ {
+  "number": "0.138",
+  "file": "docs/research/amendment2/dev_informal.log",
+  "text": "oracle top score at 10x (tau 0.7718): FRR 0.049; AR plain 0.282 strict 0.138"
+ },
+ {
+  "number": "0.09",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "A procedure biased to FRR 0.09 meets the band"
+ },
+ {
+  "number": "0.0086",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "(by 0.0086)"
+ },
+ {
+  "number": "0.0265",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "0.0265). Every guard"
+ },
+ {
+  "number": "0.6",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "below $0.6\\alpha$ at both"
+ },
+ {
+  "number": "0.80",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "<0.80$ at $N_0$"
+ },
+ {
+  "number": "0.10",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "$\\alpha=0.10$ is secondary"
+ },
+ {
+  "number": "0.15",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "At $\\alpha=0.10$ the band is $[0.05,0.15]$"
+ },
+ {
+  "number": "0.20",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "$\\alpha\\in\\{0.01,0.05,0.10,0.20\\}$"
+ },
+ {
+  "number": "0.025",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "$\\mathrm{FRR}_C<0.025$ at either size"
+ },
+ {
+  "number": "0.075",
+  "file": "docs/research/PROPOSAL.md",
+  "text": "$\\mathrm{FRR}_C\\in[0.025,0.075]$"
+ },
+ {
+  "number": "2000",
+  "file": "research/abstention/results/amend2_heldout/manifest.json",
+  "path": [
+   "resamples",
+   "procedure"
+  ],
+  "digits": 0
+ }
+]
