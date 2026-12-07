@@ -1,4 +1,4 @@
-"""SIMULATED verification: aggregate the verifier's independent OC (indep_<W>_0_200.npz + indep_<W>_200_400.npz) and
+"""SIMULATED verification: aggregate the independent OC of indep_oc.py (indep_<W>_0_200.npz + indep_<W>_200_400.npz) and
 compare with the reviewed run (raw_<W>_0_400.npz) and the committed est_oc table (two-sample z).
 Usage (repo root): .venv/bin/python -I -B docs/research/amendment2/review1/claimA_oc/verify/agg_indep.py
 """

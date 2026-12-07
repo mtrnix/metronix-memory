@@ -1,5 +1,7 @@
 # Abstention in a growing agent memory: what a score threshold can guarantee, and what the guarantee costs
 
+Drachev Peter
+
 Technical report, 2026-12-07. Branch `research/scale-free-abstention`. Not published, not
 peer reviewed.
 
@@ -30,6 +32,13 @@ four scorers, and one pre-registered read of the held-out questions.
   dense scorer.
 - **BM25.** The gap test's FRR sits close to its level at every size: an observation, with
   no label.
+- **Meta-recognition (F6, post hoc).** As published, meta-recognition [2] does not match
+  the gap test, because it has no fixed FRR: it fires on 0.201 to 0.268 of the dense
+  nulls, the gap test on 0.007 to 0.019. F6 does not hold as worded. With its threshold
+  set on labelled nulls to the gap test's FRR, it answers about as rarely as the gap
+  test on dense scores. The gap test adds a level known without labels and is too weak
+  to use, so the contribution of this report reduces to the propositions and the
+  measurements; it does not include a method that improves on [2] in practice.
 
 Two analyses, a recheck of failure row F4 and the baseline of failure row F6, were made
 after the held-out outputs existed and are marked **post hoc** wherever they appear.
@@ -476,6 +485,27 @@ at every size. The gap test therefore adds a known level without calibration, an
 dense scores little power. The Weibull is fitted to 20 scores here; [2] uses longer
 tails.
 
+**The outcome against F6, in plain words.** §8 words the row as "Meta-recognition matches
+the gap test on FRR and answer rate at every size", with the consequence "The method adds
+nothing over Scheirer et al. The contribution reduces to the propositions and the two
+laws".
+
+- *As published, meta-recognition does not match the gap test.* It has no fixed FRR. At
+  the $\delta$ of [2] it fires on 0.201 to 0.268 of the dense nulls, where the gap test
+  fires on 0.007 to 0.019. F6 does not hold as worded.
+- *Calibrated on labels, it comes close on dense scores.* With its threshold set on
+  labelled nulls to the gap test's FRR, the interval of the difference in answer rate
+  includes 0 in 12 of the 15 dense cells, and the largest point difference is 0.018. It
+  still matches at every size on no scorer: for each dense scorer one interval lies
+  below 0, and on BM25 all five do.
+- *What follows.* On dense scores the gap test adds over [2] a level that is known in
+  advance without labelled nulls, and at most 0.018 in answer rate. It is also too weak
+  to use (Section 3.1). So the consequence that F6 names is reached without F6: the
+  contribution of this report reduces to the propositions and the measurements, and
+  it does not include a method that improves on [2] in practice.
+- The rule for "matches" and the label-calibrated comparison were both defined after
+  the outputs existed. This reading is post hoc and decides nothing pre-registered.
+
 ## 7. Limits
 
 - **Category II is not covered.** A score cannot separate "related but does not answer"
@@ -542,6 +572,13 @@ number checker were written after the held-out outputs existed. They are in
 `research/posthoc/`, outside the frozen code; the manifest records that the frozen code
 was unchanged at the run.
 
+**Wording edits after the run.** On 2026-12-07 one sentence of `PROOFS.md`, Section 9,
+which describes the review of its first draft, was reworded; no statement or proof
+changed. The frozen config names the earlier version by commit (`11f5bf6`). Notes,
+docstrings and header comments in the design scratch were reworded the same day, with
+no change to code or logs (`docs/research/amendment2/README.md`). `PROPOSAL.md` was
+not edited after the freeze.
+
 **Other deviations, all fixed before the held-out read.** MiniLM runs at 256 tokens
 (§8.2.8). Held-out memories grow from the held-out pool, and the full-pool size was not
 run (§7.3). One draw per memory replaces ten seeds (§7.7). O-ho at the secondary level is
@@ -556,6 +593,9 @@ an addition to the proposal (§8.2.15).
 - One table heading in the held-out `SUMMARY.md` names the FRR wrongly: it says "refusal"
   where §5.1 says "retrieval". The file comes from frozen code and is left as committed;
   the numbers under the heading are the FRR as defined here.
+- The same wrong word is in the frozen code that writes that heading
+  (`research/abstention/experiments/amend2_heldout_report.py`, line 67). It is left
+  unchanged, because the code digest of the run covers the file.
 - The committed `manifest.json` and `state.json` of the held-out run record the absolute
   path of the local embedding cache.
 

@@ -1,4 +1,4 @@
-"""SIMULATED, verifier's independent core (review of claimA_oc). Written from PROPOSAL 8.2.3 / 8.2.6 / 8.2.10 text,
+"""SIMULATED, independent core of the verification (review of claimA_oc). Written from PROPOSAL 8.2.3 / 8.2.6 / 8.2.10 text,
 not from claimA_core.py. Synthetic data only; reads nothing from disk.
 
 Different algorithms from claimA_core on purpose:

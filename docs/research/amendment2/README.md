@@ -167,6 +167,15 @@ their code. Nothing in it read held-out data, embedded or scored anything.
   is the freeze. Run it from the repository root as
   `PYTHONPATH=. .venv/bin/python docs/research/amendment2/freeze_design/dry_run.py <path outside the repository>`.
 
+## Wording edits of 2026-12-07
+
+Some notes, docstrings and header comments in this folder named a part of the design
+work as if it were a person. They were reworded on 2026-12-07: `encoder_configs.txt`,
+`synth/README.txt`, `synth/est_oc.py`, `statcritic/world.py`, and the docstrings and
+header comments of `review1/claimA_oc/verify/` (seven scripts, four `run_*.sh`). No
+statement of code changed, so each script still prints what its committed log holds.
+The logs, the strings the scripts print and the folder names are as they were.
+
 ## Known limits
 
 - `a5_sim.py` seeded its first batch from Python's randomised `hash()`, so those runs
@@ -174,5 +183,5 @@ their code. Nothing in it read held-out data, embedded or scored anything.
 - `synth/log_*.txt` and `synth/log2_*.txt` are earlier versions of the estimator study,
   superseded by `synth/log3_*.txt`.
 - `sim_bm25.json` at the top level is identical to `data_eng/sim_bm25_permemory.json`. Its
-  script was overwritten by a file-name collision between two design agents and survives
+  script was overwritten in a file-name collision during the design work and survives
   as `data_eng/sim_bm25_permemory.py`.

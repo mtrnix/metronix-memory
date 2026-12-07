@@ -2,7 +2,7 @@
 item in haystack h of query q ~ N(mu_q + w_qh, 1), mu_q ~ N(0, sb^2), w_qh ~ N(0, sw^2);
 growth pool item for q ~ N(mu_q, 1 + sw^2) (mixture of haystacks), finite pool of P items, one pool per split.
 Memory of size m*N0 = base haystack (N0 items) + each pool item included w.p. f_m = (m-1)N0/P, nested 10x in 100x.
-Fits follow the theorist's dev-like model (READ-derived targets: ICC of s01 at N0 0.563, FRR10x/ceiling 0.701
+Fits follow the dev-like model of theorist/sim_devlike.py (READ-derived targets: ICC of s01 at N0 0.563, FRR10x/ceiling 0.701
 at alpha0 0.05; stress world W_S fits the pilot point 0.009 -> 0.0905 instead).
 """
 import numpy as np

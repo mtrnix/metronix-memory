@@ -1,4 +1,4 @@
-"""SIMULATED (v3: POOL_U uses the exact leave-one-out hypergeometric non-fire probability): operating characteristics of estimator x tolerance pairs, in the statistics critic's worlds.
+"""SIMULATED (v3: POOL_U uses the exact leave-one-out hypergeometric non-fire probability): operating characteristics of estimator x tolerance pairs, in the worlds of the statistics review.
 World (statcritic/world.py): item in haystack h of query q ~ N(mu_q + w_qh, 1); growth from the pool mixture
 N(mu_q, 1+sw^2) (the 8.1 protocol); nested N0 < 10x < 100x; one finite pool per split.
 Calibration: 199 dev queries x 194 foreign haystacks at N0 = 490, top-21 per row (exact order statistics).

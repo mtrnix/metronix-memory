@@ -1,4 +1,4 @@
-"""SIMULATED verification: Claim A operating characteristics from the verifier's fully independent code (vcore.py):
+"""SIMULATED verification: Claim A operating characteristics from fully independent code (vcore.py):
 brute-force calibration rows and held-out memories, sweep thresholds, own F5 bootstrap. Only world.fit (sb, sw)
 and world.frr (population FRR, cross-checked against vcore.pop_frr) come from the repository.
 Seeds: data np.random.default_rng([SEED, code, d, 10]); bootstrap np.random.default_rng([SEED, code, d, 11]).

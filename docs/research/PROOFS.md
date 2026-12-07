@@ -553,8 +553,9 @@ conservative, not exact, under A2.
 7. The proposal (Section 5.4) says the large-$k$ limit of Proposition 4 was off by up to
    0.11 at $k=50$. On the Step 1 grid at $\alpha=0.05$ the largest gap is 0.127
    ($\lambda=0.02$: 0.543 against 0.670).
-8. An adversarial review of the first draft of this file had five independent reviewers,
-   and two further judges re-derived or re-simulated each flagged item. It found no error
+8. An adversarial review of the first draft of this file was made in five independent
+   passes, and each flagged item was then re-derived or re-simulated in two further
+   checks. It found no error
    in the statements or proofs of Lemmas 1–2 and Propositions 1–4, and no counterexample
    to Proposition 2(4). It found these errors in the surrounding claims, all corrected
    here:

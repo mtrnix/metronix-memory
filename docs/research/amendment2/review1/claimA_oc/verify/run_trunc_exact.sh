@@ -1,5 +1,5 @@
 #!/bin/sh
-# Verifier: 21 stored ranks vs exact counts (all 490 ranks), paired. S: 200 draws, B: 100 draws; B = 2000; seed 777003.
+# Verification: 21 stored ranks vs exact counts (all 490 ranks), paired. S: 200 draws, B: 100 draws; B = 2000; seed 777003.
 D=docs/research/amendment2/review1/claimA_oc/verify
 for job in "S 0 50" "S 50 100" "S 100 150" "S 150 200" "B 0 50" "B 50 100"; do
   set -- $job

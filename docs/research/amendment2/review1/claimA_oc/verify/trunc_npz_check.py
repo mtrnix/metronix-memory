@@ -1,5 +1,5 @@
-"""Verification: recompute the supplementary truncation rows of the reviewed table from trunc_<W>_0_400.npz with the
-verifier's own decision code, and the half-width figures quoted in the reviewed text from claimA_oc_main.json.
+"""Verification: recompute the supplementary truncation rows of the reviewed table from trunc_<W>_0_400.npz with this
+script's own decision code, and the half-width figures quoted in the reviewed text from claimA_oc_main.json.
 Usage (repo root): .venv/bin/python -I -B docs/research/amendment2/review1/claimA_oc/verify/trunc_npz_check.py
 """
 import json

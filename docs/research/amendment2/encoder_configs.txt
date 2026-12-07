@@ -1,7 +1,7 @@
 Encoder settings read while designing Amendment 2 (docs/research/PROPOSAL.md, Section 8.2.8).
 
-Source: the Hugging Face model API and the main branch of each repository, queried by a design
-agent on 2026-12-05. The API reported these main-branch heads, which Section 8.2.8 pins:
+Source: the Hugging Face model API and the main branch of each repository, queried on
+2026-12-05 while the amendment was designed. The API reported these main-branch heads, which Section 8.2.8 pins:
   sentence-transformers/all-MiniLM-L6-v2  1110a243fdf4706b3f48f1d95db1a4f5529b4d41
   intfloat/e5-base-v2                     f52bf8ec8c7124536f0efb74aca902b2995e5bcd
 The files below were downloaded from main at that time. The pinned download at the development

@@ -1,6 +1,6 @@
 """SIMULATED verification: regenerate the reviewed run's data (its own generators and seeds) for draws START..STOP-1,
-recompute every per-draw quantity with the verifier's independent code (vcore.py), and compare draw by draw with
-raw_<W>_0_400.npz. Saves verify/replay_<W>_<START>_<STOP>.npz with the verifier's values.
+recompute every per-draw quantity with the independent code of vcore.py, and compare draw by draw with
+raw_<W>_0_400.npz. Saves verify/replay_<W>_<START>_<STOP>.npz with the recomputed values.
 Usage (repo root): .venv/bin/python -I -B docs/research/amendment2/review1/claimA_oc/verify/replay_check.py W START STOP
 """
 import os

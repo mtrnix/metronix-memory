@@ -1,4 +1,4 @@
-"""SIMULATED verification: aggregate the verifier's replay values (replay_<W>_0_400.npz) with the verifier's own
+"""SIMULATED verification: aggregate the replay values of replay_check.py (replay_<W>_0_400.npz) with this script's own
 decision code, and z-tests of the reviewed run's C numbers against the committed est_oc table.
 Usage (repo root): .venv/bin/python -I -B docs/research/amendment2/review1/claimA_oc/verify/agg_replay.py
 """

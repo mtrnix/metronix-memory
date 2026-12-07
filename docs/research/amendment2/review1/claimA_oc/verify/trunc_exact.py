@@ -1,6 +1,6 @@
 """SIMULATED verification: effect of storing only 21 ranks (8.2.3), against EXACT counts (all N0 = 490 ranks per
 calibration row), paired on the same data, weights and held-out split. The reviewed diagnostic used 120 ranks,
-which still truncates counts in worlds B and S. Verifier's own code (vcore.py), brute-force data.
+which still truncates counts in worlds B and S. Independent code (vcore.py), brute-force data.
 Seeds: data np.random.default_rng([SEED, code, d, 20]); bootstrap np.random.default_rng([SEED, code, d, 21]).
 Usage (repo root): .venv/bin/python -I -B docs/research/amendment2/review1/claimA_oc/verify/trunc_exact.py W START STOP B SEED
 """
