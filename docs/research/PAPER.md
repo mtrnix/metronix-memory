@@ -1,4 +1,4 @@
-# Abstention in a growing agent memory: what a score threshold can guarantee, and what it cost the rules tested, in top-1 answers
+# Abstention in a growing agent memory: holding a false-retrieval rate as the memory grows, and what it cost the rules tested
 
 Drachev Peter
 
@@ -599,7 +599,7 @@ its FRR because it does not hold the level.
    threshold in most cells and still under half of the ceiling at 10x on every dense
    scorer (0.152 against 0.387 on bge-small). So is the fixed margin. No rule tested at
    this FRR reaches half of the ceiling at 10x on a dense scorer.
-4. **The alternative tested is no guarantee.** The fixed threshold keeps a strict rate of
+4. **The alternative tested lets the FRR rise.** The fixed threshold keeps a strict rate of
    0.195 at 100x on bge-small, with an FRR of 0.639.
 5. **BM25 paid less.** The size-corrected threshold keeps 0.74 of its ceiling at the
    native size and 0.46 at 100x, and its ceiling is the highest of the four scorers at
@@ -832,7 +832,7 @@ answer-rate law of Proposition 4.
   threshold's values come from 39,316 labelled null pairs over 87,631 items; a 100x
   memory holds a median of 49,006. The correction reached sizes of the same order as its
   library and no larger. A deployment would need null queries and unrelated items at
-  about the scale it wants a guarantee for (Section 2.4).
+  about the scale at which it wants the rate held (Section 2.4).
 - **The trade-off curves are in-sample.** The thresholds of Section 4.1 are set on the
   null cases they are scored on. A threshold set on other data would not sit exactly at
   its target rate, so the curves say less about deployable rules than Table 9 does.
