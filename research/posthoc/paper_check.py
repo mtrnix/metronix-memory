@@ -1,7 +1,7 @@
 """Check that the numbers of ``docs/research/PAPER.md`` trace to committed result files.
 
 Written after the held-out outputs of Amendment 2 existed; not part of the frozen code.
-Four checks, each a list of problems:
+The checks, each a list of problems:
 
 - every table embedded in the paper equals the table that ``paper_tables`` generates from
   the result files, and ``docs/research/paper/tables.md`` is a fresh generation;
@@ -9,7 +9,12 @@ Four checks, each a list of problems:
   ``docs/research/paper/sources.json``, which gives a file and either a JSON path or a
   quoted line for each remaining number;
 - every source file is tracked by git;
-- the rate of Section 5.1 of the proposal is never called by another name.
+- the rate of Section 5.1 of the proposal is never called by another name;
+- every figure's data file is a fresh generation from the result files, its SVG names
+  the SHA-256 of that data file, and the paper embeds it;
+- a code of the proposal (``names.CODES``) appears outside the glossary appendix at most
+  once, in parentheses; the introduction uses no code and no section reference; the
+  glossary lists every code.
 
 What the prose check covers: decimals, and integers from 100 up. It does not cover smaller
 integers, numbers inside code, headings, references to sections and tables (a section sign,
@@ -20,6 +25,7 @@ that the sentence attributes it correctly.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import logging
 import re
@@ -30,7 +36,8 @@ from pathlib import Path
 from typing import Any
 
 from research.abstention.experiments.common import REPO_ROOT
-from research.posthoc import paper_tables
+from research.posthoc import paper_figures, paper_tables
+from research.posthoc.names import CODES
 
 LOGGER = logging.getLogger("paper-check")
 PAPER = REPO_ROOT / "docs/research/PAPER.md"
@@ -38,6 +45,13 @@ SOURCES = REPO_ROOT / "docs/research/paper/sources.json"
 UNCHECKED_SECTIONS = ("Related work", "References", "Reproduction")
 SMALLEST_CHECKED_INTEGER = 100
 WRONG_TERMS = ("false-refusal", "false refusal")
+INTRODUCTION = "Introduction"
+GLOSSARY = "Appendix A"
+CODE_EXEMPT_SECTIONS = (GLOSSARY, "References")  # the glossary; authors' initials
+RESULT_FILES = (
+    "research/abstention/results/posthoc_tradeoff/readings.json",
+    "research/abstention/results/posthoc_tradeoff/curves.csv",
+)
 
 BLOCK = re.compile(
     r"<!-- table:(?P<name>[\w-]+) -->\n(?P<body>.*?)\n<!-- /table:(?P=name) -->", re.S
@@ -50,6 +64,10 @@ NUMBER = re.compile(
     r"(?<![\w.§])(?<!\w-)(?<!Section )(?<!Table )"
     r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?!\w|[.,]\d|-\d)"
 )
+
+IMAGE = re.compile(r"!\[[^\]]*\]\((?P<target>[^)\s]+)\)")
+PARENTHESISED = re.compile(r"\([^()]*\)")
+SECTION_REFERENCE = re.compile(r"§\d+(?:\.\d+)*|Section \d+(?:\.\d+)*")
 
 Source = Mapping[str, Any]
 
@@ -70,17 +88,31 @@ def table_problems(text: str, generated: Mapping[str, str]) -> list[str]:
     return found
 
 
-def _checked_sections(text: str) -> str:
-    """The text without the sections whose numbers come from cited sources."""
+def _sections(text: str) -> list[tuple[str, str]]:
+    """The second-level sections as ``(title, text)``; the text before the first is ``""``."""
     starts = [(found.start(), found["title"]) for found in HEADING.finditer(text)]
     if not starts:
-        return text
+        return [("", text)]
     ends = [start for start, _ in starts[1:]] + [len(text)]
-    kept = [text[: starts[0][0]]]
-    for (start, title), end in zip(starts, ends, strict=True):
-        if not title.startswith(UNCHECKED_SECTIONS):
-            kept.append(text[start:end])
-    return "".join(kept)
+    head = [("", text[: starts[0][0]])]
+    return head + [
+        (title, text[start:end]) for (start, title), end in zip(starts, ends, strict=True)
+    ]
+
+
+def _without(text: str, titles: tuple[str, ...]) -> str:
+    """The text without the sections whose title starts with one of ``titles``."""
+    return "".join(body for title, body in _sections(text) if not title.startswith(titles))
+
+
+def _section(text: str, title: str) -> str:
+    """The sections whose title starts with ``title``, or ``""``."""
+    return "".join(body for found, body in _sections(text) if found.startswith(title))
+
+
+def _checked_sections(text: str) -> str:
+    """The text without the sections whose numbers come from cited sources."""
+    return _without(text, UNCHECKED_SECTIONS)
 
 
 def _numbers(text: str) -> list[str]:
@@ -144,6 +176,85 @@ def term_problems(text: str) -> list[str]:
     ]
 
 
+def sha256(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def _figure_problem(name: str, fresh: str, folder: Path) -> str | None:
+    data, drawing = folder / f"{name}.csv", folder / f"{name}.svg"
+    if not data.is_file() or data.read_text() != fresh:
+        return f"figure {name}: {name}.csv is not a fresh generation"
+    if not drawing.is_file() or f"data sha256 {sha256(fresh)}" not in drawing.read_text():
+        return f"figure {name}: {name}.svg was not drawn from {name}.csv"
+    return None
+
+
+def figure_problems(text: str, fresh: Mapping[str, str], folder: Path) -> list[str]:
+    """Figures whose data or drawing is stale, that are not embedded, or are unknown.
+
+    ``fresh`` gives, per figure, the data file as generated now from the result files.
+    """
+    embedded = [found["target"] for found in IMAGE.finditer(text)]
+    known = {f"paper/figures/{name}.svg": name for name in fresh}
+    found = [
+        f"image {target} is not a generated figure" for target in embedded if target not in known
+    ]
+    for target, name in known.items():
+        problem = _figure_problem(name, fresh[name], folder)
+        if problem is None and target not in embedded:
+            problem = f"figure {name} is not embedded in the paper"
+        if problem is not None:
+            found.append(problem)
+    return found
+
+
+def _code(pattern: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![\w-]){pattern}(?![\w-])")
+
+
+def code_problems(text: str, codes: Mapping[str, str] = CODES) -> list[str]:
+    """Codes of the proposal used outside the glossary other than once in parentheses."""
+    prose = INLINE.sub("", FENCED.sub("", _without(text, CODE_EXEMPT_SECTIONS)))
+    inside = [found.span() for found in PARENTHESISED.finditer(prose)]
+    problems = []
+    for code, name in codes.items():
+        uses = [found.start() for found in _code(code).finditer(prose)]
+        bare = [use for use in uses if not any(a <= use < b for a, b in inside)]
+        if bare:
+            problems.append(
+                f"code {code!r} appears outside parentheses; the paper's name is {name!r}"
+            )
+        elif len(uses) > 1:
+            problems.append(
+                f"code {code!r} appears {len(uses)} times outside the glossary; once, in "
+                "parentheses, is allowed"
+            )
+    return problems
+
+
+def introduction_problems(text: str, codes: Mapping[str, str] = CODES) -> list[str]:
+    """Codes and section references in the introduction, which must have neither."""
+    prose = INLINE.sub("", _section(text, INTRODUCTION))
+    used = [
+        f"the introduction uses the code {code!r}" for code in codes if _code(code).search(prose)
+    ]
+    referred = [
+        f"the introduction refers to a section: {found.group()!r}"
+        for found in SECTION_REFERENCE.finditer(prose)
+    ]
+    return used + referred
+
+
+def glossary_problems(text: str, codes: Mapping[str, str] = CODES) -> list[str]:
+    """Codes that the glossary appendix does not list."""
+    glossary = _section(text, GLOSSARY)
+    return [
+        f"the glossary does not list the code {code!r}"
+        for code in codes
+        if not _code(code).search(glossary)
+    ]
+
+
 def untracked(files: Iterable[str], root: Path) -> list[str]:
     """Source files that git does not track."""
     names = sorted(set(files))
@@ -163,7 +274,10 @@ def problems() -> list[str]:
     generated = paper_tables.tables()
     entries = json.loads(SOURCES.read_text())
     stale = paper_tables.OUT.read_text() != paper_tables.render(generated)
-    files = [entry["file"] for entry in entries]
+    figures = {name: paper_figures.to_csv(rows) for name, rows in paper_figures.data().items()}
+    folder = paper_figures.FIGURES.relative_to(REPO_ROOT)
+    drawn = [f"{folder}/{name}.{kind}" for name in figures for kind in ("csv", "svg")]
+    files = [*(entry["file"] for entry in entries), *drawn, *RESULT_FILES]
     return [
         *(["docs/research/paper/tables.md is not a fresh generation"] if stale else []),
         *table_problems(text, generated),
@@ -171,6 +285,10 @@ def problems() -> list[str]:
         *source_problems(entries, REPO_ROOT),
         *untracked(files, REPO_ROOT),
         *term_problems(text),
+        *figure_problems(text, figures, paper_figures.FIGURES),
+        *code_problems(text),
+        *introduction_problems(text),
+        *glossary_problems(text),
     ]
 
 

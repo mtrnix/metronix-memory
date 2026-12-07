@@ -333,5 +333,15 @@
    "procedure"
   ],
   "digits": 0
+ },
+ {
+  "number": "0.005",
+  "file": "research/abstention/results/posthoc_tradeoff/SUMMARY.md",
+  "text": "a grid of levels from 0.005 to 0.300"
+ },
+ {
+  "number": "0.300",
+  "file": "research/abstention/results/posthoc_tradeoff/SUMMARY.md",
+  "text": "a grid of levels from 0.005 to 0.300"
  }
 ]

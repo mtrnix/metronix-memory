@@ -18,6 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from research.abstention.experiments.common import REPO_ROOT, read_csv_gz
+from research.posthoc.names import RULE_NAMES, SCORER_NAMES, SIZE_NAMES, STATISTIC_NAMES
 
 RESULTS = REPO_ROOT / "research/abstention/results"
 OUT = REPO_ROOT / "docs/research/paper/tables.md"
@@ -29,6 +30,13 @@ GROWN = ("3x", "10x", "30x", "100x")
 FACTOR = {"3x": "3", "10x": "10", "30x": "30", "100x": "100"}
 PRIMARY = "0.05"
 COMPARISONS = ("margin/10x", "margin/100x", "gap/10x", "gap/100x")
+NAMED_SIZES = tuple(SIZE_NAMES[size] for size in SIZES)
+TRADEOFF_SIZES = ("N0", "10x", "100x")
+TRADEOFF_LEVELS = ("0.01", "0.05", "0.1", "0.2")
+CORRECTED = RULE_NAMES["C"]
+FIXED = RULE_NAMES["U"]
+RECALIBRATED = RULE_NAMES["O-dev"]
+FIXED_MARGIN = RULE_NAMES["margin_deployed"]
 
 Json = Mapping[str, Any]
 
@@ -64,14 +72,15 @@ def pilot() -> str:
     rates = read_csv_gz(RESULTS / "step2/rates.csv.gz")
     rows = [
         (
-            r["size"], r["alpha"], f"{r['fires']} of {r['trials']}", num(float(r["rate"])),
+            SIZE_NAMES[r["size"]], r["alpha"], f"{r['fires']} of {r['trials']}",
+            num(float(r["rate"])),
             span(float(r["ci_low"]), float(r["ci_high"])),
             num(float(r["rate"]) / float(r["alpha"]), 2),
         )
         for r in rates
         if r["category"] == "I-a" and r["alpha"] in ("0.05", "0.1")
     ]  # fmt: skip
-    return table(("size", "alpha", "fires", "FRR", "95% interval", "FRR / alpha"), rows)
+    return table(("size", "level", "fires", "FRR", "95% interval", "FRR / level"), rows)
 
 
 def gap_test(heldout: Json, f4: Json) -> str:
@@ -92,22 +101,25 @@ def gap_test(heldout: Json, f4: Json) -> str:
             cells = [p for cell, p in reading["cells"].items() if cell.endswith(f"/{alpha}")]
             rows.append(
                 (
-                    scorer, alpha, *(num(points[size]["point"]) for size in SIZES),
+                    SCORER_NAMES[scorer], alpha,
+                    *(num(points[size]["point"]) for size in SIZES),
                     span(points["100x"]["ci_low"], points["100x"]["ci_high"]),
                     num(min(cells), 4), with_span(reading["slope"][alpha], 2),
                 )
             )  # fmt: skip
     header = (
-        "scorer", "alpha", *SIZES, "95% interval at 100x", "smallest p_F4", "slope [95%]",
+        "scorer", "level", *NAMED_SIZES, "95% interval at 100x",
+        "smallest p-value of the validity check", "slope [95%]",
     )  # fmt: skip
-    note = "\n\nLargest count of resamples with FRR above alpha in any cell (post hoc recheck): "
-    note += "; ".join(f"{scorer} {above[scorer]} of 10,000" for scorer in SCORERS) + "."
+    note = "\n\nLargest count of resamples with FRR above the level in any cell (post hoc "
+    note += "recheck): "
+    note += "; ".join(f"{SCORER_NAMES[s]} {above[s]} of 10,000" for s in SCORERS) + "."
     largest = {
         alpha: max(c["max_frr_star"] for c in f4["cells"] if c["alpha"] == alpha)
         for alpha in ("0.05", "0.1")
     }
     note += " Largest resampled FRR over the 18 dense cells (post hoc recheck): "
-    note += "; ".join(f"{num(value, 4)} at alpha {alpha}" for alpha, value in largest.items())
+    note += "; ".join(f"{num(value, 4)} at level {alpha}" for alpha, value in largest.items())
     note += "."
     return table(header, rows) + note
 
@@ -118,20 +130,21 @@ def drift(heldout: Json) -> str:
     for scorer in SCORERS:
         reading = heldout["scorers"][scorer]
         n0 = reading["u_transfer_n0"]
-        rows.append((scorer, "N0", num(n0["frr"]), "0.050 (by calibration)", "", ""))
+        name = SCORER_NAMES[scorer]
+        rows.append((name, SIZE_NAMES["N0"], num(n0["frr"]), "0.050 (by calibration)", "", ""))
         for size in GROWN:
             cell = reading["f5"][PRIMARY]["sizes"][size]
             band = span(*cell["band"])
             side = f"; {cell['side']}" if cell.get("side") else ""
             rows.append(
                 (
-                    scorer, size, num(cell["observed"]), num(cell["predicted"]),
+                    name, size, num(cell["observed"]), num(cell["predicted"]),
                     num(cell["own_haystack"]), band + side,
                 )
             )  # fmt: skip
     header = (
-        "scorer", "size", "observed FRR of U", "predicted (growth law)",
-        "own-haystack form", "95% band of observed minus predicted",
+        "scorer", "size", f"observed FRR of the {FIXED}", "predicted",
+        "formula first proposed", "95% band of observed minus predicted",
     )  # fmt: skip
     return table(header, rows)
 
@@ -148,7 +161,8 @@ def corrected(heldout: Json) -> str:
             fires = round(cell["null_fires/C"]["point"])
             rows.append(
                 (
-                    scorer, size, f"{fires} of {round(cell['null_rows']['point'])}",
+                    SCORER_NAMES[scorer], size,
+                    f"{fires} of {round(cell['null_rows']['point'])}",
                     num(cell["frr/C"]["point"], 4),
                     span(cell["frr/C"]["ci_low"], cell["frr/C"]["ci_high"]),
                     span(procedure["ci_low"], procedure["ci_high"]),
@@ -156,8 +170,9 @@ def corrected(heldout: Json) -> str:
                 )
             )  # fmt: skip
     header = (
-        "scorer", "size", "fires", "FRR of C", "95% interval, frozen threshold",
-        "95% interval, procedure", "FRR component",
+        "scorer", "size", "fires", f"FRR of the {CORRECTED}",
+        "95% interval, frozen threshold", "95% interval, whole procedure",
+        "rate in the band at 10x and 100x",
     )  # fmt: skip
     return table(header, rows)
 
@@ -166,7 +181,7 @@ def corrected_secondary(heldout: Json) -> str:
     """C at the secondary level alpha 0.10 (band [0.05, 0.15]; enters no label)."""
     rows = [
         (
-            scorer,
+            SCORER_NAMES[scorer],
             *(
                 num(heldout["scorers"][scorer]["sizes"]["0.1"][size]["frr/C"]["point"], 4)
                 for size in GROWN
@@ -175,6 +190,11 @@ def corrected_secondary(heldout: Json) -> str:
         for scorer in SCORERS
     ]
     return table(("scorer", *GROWN), rows)
+
+
+def _comparison(key: str) -> str:
+    rule, size = key.split("/")
+    return f"{RULE_NAMES[f'{rule}_matched']}, {size}"
 
 
 def claim_b(heldout: Json) -> str:
@@ -188,13 +208,15 @@ def claim_b(heldout: Json) -> str:
             passes = "passes" if cell.get("passes") else "does not pass"
             rows.append(
                 (
-                    scorer, key, f"{cell['point']:+.3f}", span(cell["ci_low"], cell["ci_high"]),
+                    SCORER_NAMES[scorer], _comparison(key), f"{cell['point']:+.3f}",
+                    span(cell["ci_low"], cell["ci_high"]),
                     num(cell["p_one_sided"], 4), num(heldout["holm"][f"{scorer}/{key}"], 4),
                     passes if labelled else "no label",
                 )
             )  # fmt: skip
     header = (
-        "scorer", "comparison", "difference", "95% interval", "one-sided p", "Holm p", "reading",
+        "scorer", "compared with", "difference", "95% interval", "one-sided p", "Holm p",
+        "reading",
     )  # fmt: skip
     return table(header, rows)
 
@@ -210,7 +232,7 @@ def cost(heldout: Json) -> str:
             strict = cell["strict/C"]["point"]
             rows.append(
                 (
-                    scorer, size, with_span(ceiling), num(strict),
+                    SCORER_NAMES[scorer], SIZE_NAMES[size], with_span(ceiling), num(strict),
                     num(strict / ceiling["point"], 2),
                     num(cell["strict/margin_deployed"]["point"]),
                     num(cell["strict/gap_deployed"]["point"]),
@@ -219,8 +241,8 @@ def cost(heldout: Json) -> str:
                 )
             )  # fmt: skip
     header = (
-        "scorer", "size", "top-1 ceiling [95%]", "C", "C / ceiling", "margin, deployed",
-        "gap test", "O-ho (in-sample oracle)", "U (its FRR)",
+        "scorer", "size", "top-1 ceiling [95%]", CORRECTED, "share of the ceiling",
+        FIXED_MARGIN, RULE_NAMES["gap_deployed"], RULE_NAMES["O-ho"], f"{FIXED} (its FRR)",
     )  # fmt: skip
     return table(header, rows)
 
@@ -230,11 +252,14 @@ def deployed(heldout: Json) -> str:
     rows = []
     for scorer in SCORERS:
         sizes = heldout["scorers"][scorer]["sizes"][PRIMARY]
-        for rule, name in (("margin_deployed", "margin, deployed"), ("gap_deployed", "gap test")):
+        for rule in ("margin_deployed", "gap_deployed"):
             rows.append(
-                (scorer, name, *(num(sizes[size][f"frr/{rule}"]["point"]) for size in SIZES))
-            )
-    return table(("scorer", "rule", *SIZES), rows)
+                (
+                    SCORER_NAMES[scorer], RULE_NAMES[rule],
+                    *(num(sizes[size][f"frr/{rule}"]["point"]) for size in SIZES),
+                )
+            )  # fmt: skip
+    return table(("scorer", "rule", *NAMED_SIZES), rows)
 
 
 def category_two(heldout: Json) -> str:
@@ -245,11 +270,11 @@ def category_two(heldout: Json) -> str:
         for rule in ("C", "margin_deployed", "gap_deployed"):
             rows.append(
                 (
-                    scorer, rule.replace("_deployed", ", deployed"),
+                    SCORER_NAMES[scorer], RULE_NAMES[rule],
                     *(num(sizes[size][f"abstention/{rule}"]["point"], 2) for size in SIZES),
                 )
             )  # fmt: skip
-    return table(("scorer", "rule", *SIZES), rows)
+    return table(("scorer", "rule", *NAMED_SIZES), rows)
 
 
 def predictions(heldout: Json) -> str:
@@ -264,7 +289,9 @@ def predictions(heldout: Json) -> str:
             continue
         kind = quoted["reading"].split()[0]
         cell = sizes[quoted["size"]][f"{kind}/{names[quoted['rule']]}"]
-        rows.append((quoted["rule"], kind, quoted["size"], quoted["text"], with_span(cell)))
+        rule = RULE_NAMES[names[quoted["rule"]]]
+        stand_in = " (stand-in)" if "stand-in" in quoted["rule"] else ""
+        rows.append((rule + stand_in, kind, quoted["size"], quoted["text"], with_span(cell)))
     return table(("rule", "rate", "size", "predicted (development)", "held-out"), rows)
 
 
@@ -277,8 +304,8 @@ def f6(found: Json) -> str:
             difference = cell["difference/plain/meta_matched-gap"]
             rows.append(
                 (
-                    scorer,
-                    size,
+                    SCORER_NAMES[scorer],
+                    SIZE_NAMES[size],
                     num(cell["frr/meta"]["point"]),
                     num(cell["paper_delta"]["frr"]),
                     num(cell["frr/gap"]["point"]),
@@ -312,16 +339,17 @@ def sentence(heldout: Json) -> str:
             rate = cell["margin_frr"]
             rows.append(
                 (
-                    scorer, size, f"{num(rate['frr'], 4)} ({rate['fires']} of {rate['rows']})",
+                    SCORER_NAMES[scorer], size,
+                    f"{num(rate['frr'], 4)} ({rate['fires']} of {rate['rows']})",
                     "yes" if rate["in_band"] else "no",
                     signed_span(cell["delta_margin"]), signed_span(cell["deployed_minus_c"]),
                     cell["direction"], "yes" if found["applies"] else "no",
                 )
             )  # fmt: skip
     header = (
-        "scorer", "size", "FRR of the deployed margin", "in [0.025, 0.075]",
-        "C minus matched margin [95%]", "deployed margin minus C [95%]", "direction",
-        "sentence applies",
+        "scorer", "size", f"FRR of the {FIXED_MARGIN}", "in [0.025, 0.075]",
+        f"{CORRECTED} minus matched margin [95%]",
+        f"{FIXED_MARGIN} minus {CORRECTED} [95%]", "direction", "sentence applies",
     )  # fmt: skip
     return table(header, rows)
 
@@ -340,15 +368,15 @@ def hub(heldout: Json) -> str:
             rerun = f"{num(cell['frr/C']['point'], 4)} ({fires} of {kept})"
         rows.append(
             (
-                scorer, str(found["false_fires"]), str(found["hub_count"]),
+                SCORER_NAMES[scorer], str(found["false_fires"]), str(found["hub_count"]),
                 num(found["share"]), str(len(found["tied"])), num(found["tied_share"]),
                 "yes" if found["above_limit"] else "no", rerun,
             )
         )  # fmt: skip
     header = (
-        "scorer", "false fires of C at 100x", "on the most frequent top item", "share",
-        "items tied for most frequent", "their combined share", "above 0.10",
-        "FRR of C at 100x without that item's false fires",
+        "scorer", f"false fires of the {CORRECTED} at 100x", "on the most frequent top item",
+        "share", "items tied for most frequent", "their combined share", "above 0.10",
+        "FRR at 100x without that item's false fires",
     )  # fmt: skip
     return table(header, rows)
 
@@ -363,13 +391,36 @@ def transfer(heldout: Json) -> str:
             cell = reading["sizes"][PRIMARY][size]
             rows.append(
                 (
-                    scorer, size, num(cell["frr/C"]["point"], 4),
+                    SCORER_NAMES[scorer], size, num(cell["frr/C"]["point"], 4),
                     num(cell["frr/O-dev"]["point"], 4), num(law[FACTOR[size]], 4),
+                    num(cell["strict/C"]["point"]), num(cell["strict/O-dev"]["point"]),
                 )
             )  # fmt: skip
     header = (
-        "scorer", "size", "FRR of C", "FRR of O-dev",
-        "growth law at C's threshold, held-out pairs",
+        "scorer", "size", f"FRR, {CORRECTED}", f"FRR, {RECALIBRATED}",
+        "prediction refitted on the held-out pairs, at the same threshold",
+        f"strict answer rate, {CORRECTED}", f"strict answer rate, {RECALIBRATED}",
+    )  # fmt: skip
+    return table(header, rows)
+
+
+def tradeoff(found: Json) -> str:
+    """Post hoc trade-off: the share of the top-1 ceiling kept at four levels, in-sample."""
+    rows = []
+    for scorer in SCORERS:
+        for size in TRADEOFF_SIZES:
+            for statistic, name in STATISTIC_NAMES.items():
+                cells = found["scorers"][scorer]["sizes"][size][statistic]
+                rows.append(
+                    (
+                        SCORER_NAMES[scorer], SIZE_NAMES[size], name,
+                        num(cells[PRIMARY]["ceiling"]["point"]),
+                        *(with_span(cells[level]["share"], 2) for level in TRADEOFF_LEVELS),
+                    )
+                )  # fmt: skip
+    header = (
+        "scorer", "size", "threshold on the", "top-1 ceiling",
+        *(f"share at FRR {level} [95%]" for level in ("0.01", "0.05", "0.10", "0.20")),
     )  # fmt: skip
     return table(header, rows)
 
@@ -383,7 +434,8 @@ def sizes() -> str:
             int(m["items"]) for m in memories if m["category"] == "I-a" and m["size"] == size
         )
         middle = items[len(items) // 2]  # 1,505 memories per size: the middle one is the median
-        rows.append((size, f"{len(items):,}", f"{items[0]:,}", f"{middle:,}", f"{items[-1]:,}"))
+        counts = (f"{len(items):,}", f"{items[0]:,}", f"{middle:,}", f"{items[-1]:,}")
+        rows.append((SIZE_NAMES[size], *counts))
     return table(("size", "memories", "fewest items", "median", "most items"), rows)
 
 
@@ -397,12 +449,16 @@ def gate() -> str:
             pooled = found["pooled"]
             rows.append(
                 (
-                    name, scorer, num(pooled["10x"]["frr"]), num(pooled["100x"]["frr"]),
+                    name, SCORER_NAMES[scorer], num(pooled["10x"]["frr"]),
+                    num(pooled["100x"]["frr"]),
                     "hold" if found["guards_ok"] else "fail",
                     "passed" if found["passed"] else "not passed",
                 )
             )  # fmt: skip
-    header = ("run", "scorer", "pooled FRR 10x", "pooled FRR 100x", "8.2.3 guards", "gate")
+    header = (
+        "run", "scorer", "pooled FRR at 10x", "pooled FRR at 100x", "storage guards",
+        "development check",
+    )  # fmt: skip
     return table(header, rows)
 
 
@@ -417,12 +473,15 @@ def thresholds() -> str:
         digits = 2 if scorer == "bm25" else 4
         rows.append(
             (
-                scorer,
+                SCORER_NAMES[scorer],
                 *(num(frozen["c"][PRIMARY][m], digits) for m in ("1", "3", "10", "30", "100")),
                 num(frozen["margin_deployed"][PRIMARY], digits),
             )
         )
-    header = ("scorer", "U = tau_1", "tau_3", "tau_10", "tau_30", "tau_100", "deployed margin")
+    header = (
+        "scorer", f"{FIXED} (native size)", "corrected for 3x", "for 10x", "for 30x",
+        "for 100x", FIXED_MARGIN,
+    )  # fmt: skip
     return table(header, rows)
 
 
@@ -448,6 +507,7 @@ def tables() -> dict[str, str]:
         "transfer": lambda: transfer(heldout),
         "hub": lambda: hub(heldout),
         "f6": lambda: f6(load("posthoc_f6/readings.json")),
+        "tradeoff": lambda: tradeoff(load("posthoc_tradeoff/readings.json")),
     }
     return {name: build() for name, build in builders.items()}
 

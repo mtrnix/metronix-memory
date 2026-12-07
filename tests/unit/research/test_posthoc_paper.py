@@ -214,3 +214,132 @@ def test_the_committed_paper_passes_every_check() -> None:
 
     # Assert
     assert found == []
+
+
+FIGURE = "![Figure 1](paper/figures/one.svg)"
+
+
+def _figure_folder(tmp_path: Path, data: str, described: str) -> Path:
+    (tmp_path / "one.csv").write_text(data)
+    (tmp_path / "one.svg").write_text(f"<svg><desc>data sha256 {described}</desc></svg>")
+    return tmp_path
+
+
+def test_figure_problems_is_empty_for_an_embedded_figure_drawn_from_the_fresh_data(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    data = "a,b\n1,2\n"
+    folder = _figure_folder(tmp_path, data, paper_check.sha256(data))
+
+    # Act
+    found = paper_check.figure_problems(f"text\n\n{FIGURE}\n", {"one": data}, folder)
+
+    # Assert
+    assert found == []
+
+
+def test_figure_problems_reports_stale_data_a_stale_drawing_and_a_missing_embed(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    folder = _figure_folder(tmp_path, "a,b\n1,2\n", "0" * 64)
+
+    # Act
+    stale_data = paper_check.figure_problems(FIGURE, {"one": "a,b\n1,3\n"}, folder)
+    stale_drawing = paper_check.figure_problems(FIGURE, {"one": "a,b\n1,2\n"}, folder)
+    not_embedded = paper_check.figure_problems("text", {}, folder)
+    unknown = paper_check.figure_problems("![x](paper/figures/two.svg)", {}, folder)
+
+    # Assert
+    assert stale_data == ["figure one: one.csv is not a fresh generation"]
+    assert stale_drawing == ["figure one: one.svg was not drawn from one.csv"]
+    assert not_embedded == []
+    assert unknown == ["image paper/figures/two.svg is not a generated figure"]
+
+
+def test_figure_problems_reports_a_generated_figure_the_paper_does_not_embed(
+    tmp_path: Path,
+) -> None:
+    # Arrange
+    data = "a,b\n1,2\n"
+    folder = _figure_folder(tmp_path, data, paper_check.sha256(data))
+
+    # Act
+    found = paper_check.figure_problems("no image here", {"one": data}, folder)
+
+    # Assert
+    assert found == ["figure one is not embedded in the paper"]
+
+
+def test_code_problems_allows_a_code_once_in_parentheses_and_in_the_glossary() -> None:
+    # Arrange
+    text = "\n\n".join(
+        [
+            "## 1. Rules",
+            "The fixed threshold (U) drifts. C-RAG is a method. `rows_C.csv` is a file.",
+            "## Appendix A: Glossary",
+            "| fixed threshold | U | O-ho | F4 |",
+        ]
+    )
+
+    # Act
+    found = paper_check.code_problems(text)
+
+    # Assert
+    assert found == []
+
+
+def test_code_problems_reports_a_bare_code_and_a_repeated_one() -> None:
+    # Arrange
+    text = "\n\n".join(
+        [
+            "## 1. Rules",
+            "The fixed threshold (U) drifts, and F4 does not hold.",
+            "| scorer | FRR of O-ho |",
+            "Later (U) again.",
+        ]
+    )
+
+    # Act
+    found = paper_check.code_problems(text)
+
+    # Assert
+    assert found == [
+        "code 'U' appears 2 times outside the glossary; once, in parentheses, is allowed",
+        "code 'O-ho' appears outside parentheses; the paper's name is 'in-sample oracle'",
+        "code 'F4' appears outside parentheses; the paper's name is 'validity check'",
+    ]
+
+
+def test_introduction_problems_reports_codes_and_section_references() -> None:
+    # Arrange
+    text = "\n\n".join(
+        [
+            "## Introduction",
+            "A memory answers (C). See §8.2 and Section 4.",
+            "## Summary",
+            "Here §8 and (F4) are allowed.",
+        ]
+    )
+
+    # Act
+    found = paper_check.introduction_problems(text)
+
+    # Assert
+    assert found == [
+        "the introduction uses the code 'C'",
+        "the introduction refers to a section: '§8.2'",
+        "the introduction refers to a section: 'Section 4'",
+    ]
+
+
+def test_glossary_problems_reports_a_code_the_glossary_does_not_list() -> None:
+    # Arrange
+    text = "## Appendix A: Glossary\n\n| fixed threshold | U | §8.2.1 |\n"
+
+    # Act
+    found = paper_check.glossary_problems(text, {"U": "fixed threshold", "O-ho": "oracle"})
+
+    # Assert
+    assert found == ["the glossary does not list the code 'O-ho'"]

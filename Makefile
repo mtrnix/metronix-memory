@@ -66,6 +66,7 @@ research-posthoc-tradeoff:
 
 research-paper:
 	.venv/bin/python -m research.posthoc.paper_tables
+	.venv/bin/python -m research.posthoc.paper_figures
 	.venv/bin/python -m research.posthoc.paper_check
 
 migrate:
