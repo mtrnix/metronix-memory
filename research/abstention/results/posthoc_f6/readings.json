@@ -1,0 +1,4012 @@
+{
+ "bootstrap_resamples": 10000,
+ "gap_test_rates_equal_the_run": true,
+ "label": "post hoc: computed after the held-out run, with code written after its outputs existed",
+ "match_rule": "defined after the outputs existed: at a size, the 95% intervals of the deployed differences in FRR and in the answer rate (Section 5.1) both contain 0; F6 holds if so at every size",
+ "scorers": {
+  "bge-small": {
+   "f6": {
+    "0.05": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    },
+    "0.1": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    }
+   },
+   "sizes": {
+    "0.05": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9920265780730897,
+       "ci_low": 0.9767441860465117,
+       "point": 0.9853820598006645,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9928057553956835,
+       "ci_low": 0.9565217391304348,
+       "point": 0.975177304964539,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.0034722222222222238,
+       "ci_low": -0.02867383512544803,
+       "point": -0.014184397163120569,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.27622377622377625,
+       "ci_low": 0.17883211678832117,
+       "point": 0.22695035460992907,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": 0.0,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.021926910299003323,
+       "ci_low": 0.007308970099667774,
+       "point": 0.013953488372093023,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9980066445182725,
+       "point": 0.9993355481727575,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.021926910299003323,
+       "ci_low": 0.006644518272425249,
+       "point": 0.013953488372093023,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.26843853820598007,
+       "plain": 0.28368794326241137,
+       "strict": 0.09574468085106383
+      },
+      "plain/gap": {
+       "ci_high": 0.043478260869565216,
+       "ci_low": 0.007194244604316547,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.024734982332155476,
+       "ci_low": 0.0,
+       "point": 0.010638297872340425,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.017921146953405017,
+       "ci_low": 0.0,
+       "point": 0.0070921985815602835,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.28368794326241137,
+       "ci_low": 0.18571428571428572,
+       "point": 0.23404255319148937,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.017921146953405017,
+       "ci_low": 0.0,
+       "point": 0.0070921985815602835,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 660.1901092513579,
+       "ci_low": 365.5193565824615,
+       "point": 447.9529361308349,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9906976744186047,
+       "ci_low": 0.9767441860465116,
+       "point": 0.9840531561461794,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9893617021276596,
+       "ci_low": 0.9507042253521126,
+       "point": 0.9716312056737588,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.017543859649122806,
+       "ci_low": -0.014184397163120567,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4193548387096774,
+       "ci_low": 0.3063380281690141,
+       "point": 0.3617021276595745,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.010638297872340427,
+       "ci_low": -0.014707238984154535,
+       "point": -0.0035460992907801435,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.023255813953488372,
+       "ci_low": 0.008637873754152824,
+       "point": 0.015282392026578074,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9980066445182725,
+       "point": 0.9993355481727575,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.022591362126245847,
+       "ci_low": 0.008637873754152824,
+       "point": 0.015282392026578074,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.21993355481727575,
+       "plain": 0.2765957446808511,
+       "strict": 0.1453900709219858
+      },
+      "plain/gap": {
+       "ci_high": 0.04929577464788732,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.0539568345323741,
+       "ci_low": 0.01048951048951049,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.04513888888888889,
+       "ci_low": 0.007272727272727273,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.4432624113475177,
+       "ci_low": 0.33093525179856115,
+       "point": 0.38652482269503546,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.045454545454545456,
+       "ci_low": 0.006920415224913495,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 505.0289656664796,
+       "ci_low": 237.99064726676104,
+       "point": 349.95746795765814,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9920265780730897,
+       "ci_low": 0.9807308970099667,
+       "point": 0.9867109634551495,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.974910394265233,
+       "ci_low": 0.9236111111111112,
+       "point": 0.950354609929078,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.010489510489510488,
+       "ci_low": -0.021897810218978103,
+       "point": -0.007092198581560287,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3487544483985765,
+       "ci_low": 0.24125874125874125,
+       "point": 0.29432624113475175,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.014184397163120567,
+       "ci_low": -0.010830324909747294,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.018604651162790697,
+       "ci_low": 0.007308970099667774,
+       "point": 0.012624584717607974,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9980066445182725,
+       "point": 0.9993355481727575,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.018604651162790697,
+       "ci_low": 0.006644518272425249,
+       "point": 0.012624584717607974,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.24119601328903653,
+       "plain": 0.2907801418439716,
+       "strict": 0.1276595744680851
+      },
+      "plain/gap": {
+       "ci_high": 0.0763888888888889,
+       "ci_low": 0.025089605734767026,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.06934306569343066,
+       "ci_low": 0.02112676056338028,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.05822355264473546,
+       "ci_low": 0.01444043321299639,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.3848987594376794,
+       "ci_low": 0.2756183745583039,
+       "point": 0.32978723404255317,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.060289051260695004,
+       "ci_low": 0.014492753623188406,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 725.0872314200908,
+       "ci_low": 207.8474302496465,
+       "point": 298.8971165536708,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9953488372093023,
+       "ci_low": 0.9833887043189369,
+       "point": 0.9900332225913622,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9927272727272727,
+       "ci_low": 0.9565177865612648,
+       "point": 0.975177304964539,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.013888888888888888,
+       "point": -0.0035460992907801435,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.49823321554770317,
+       "ci_low": 0.3819412878787879,
+       "point": 0.4397163120567376,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.010830324909747294,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.015946843853820596,
+       "ci_low": 0.003986710963455149,
+       "point": 0.009302325581395349,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9980066445182725,
+       "point": 0.9993355481727575,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.015282392026578074,
+       "ci_low": 0.0033222591362126247,
+       "point": 0.009302325581395349,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.23255813953488372,
+       "plain": 0.25177304964539005,
+       "strict": 0.17375886524822695
+      },
+      "plain/gap": {
+       "ci_high": 0.043482213438735116,
+       "ci_low": 0.007272727272727273,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.03914590747330961,
+       "ci_low": 0.006993006993006993,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.03914590747330961,
+       "ci_low": 0.006993006993006993,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5194380870942997,
+       "ci_low": 0.40418118466898956,
+       "point": 0.46099290780141844,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.03508771929824561,
+       "ci_low": 0.0035587188612099642,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 630.1658037129237,
+       "ci_low": 268.2474833084249,
+       "point": 384.5631052953242,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9953488372093023,
+       "ci_low": 0.9867109634551494,
+       "point": 0.9913621262458472,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.993006993006993,
+       "ci_low": 0.9608540925266904,
+       "point": 0.9787234042553191,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.007246376811594202,
+       "ci_low": -0.010714285714285718,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.528169014084507,
+       "ci_low": 0.4094160993346743,
+       "point": 0.4680851063829787,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.007246376811594202,
+       "ci_low": -0.010714285714285716,
+       "point": -0.0035460992907801435,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.0106312292358804,
+       "ci_low": 0.0026578073089701,
+       "point": 0.006644518272425249,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9953488372093023,
+       "point": 0.9980066445182725,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.0106312292358804,
+       "ci_low": 0.0026578073089701,
+       "point": 0.006644518272425249,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.20132890365448505,
+       "plain": 0.24113475177304963,
+       "strict": 0.1524822695035461
+      },
+      "plain/gap": {
+       "ci_high": 0.03914590747330961,
+       "ci_low": 0.006993006993006993,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.038869257950530034,
+       "ci_low": 0.0035971223021582736,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.03508771929824561,
+       "ci_low": 0.0035587188612099642,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5444839857651246,
+       "ci_low": 0.42805755395683454,
+       "point": 0.4858156028368794,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.03496810207336519,
+       "ci_low": 0.0035087719298245615,
+       "point": 0.014184397163120567,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 484.04039058114296,
+       "ci_low": 207.73502311879648,
+       "point": 340.666538048232,
+       "undefined": 0
+      }
+     }
+    },
+    "0.1": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9627906976744186,
+       "ci_low": 0.935548172757475,
+       "point": 0.9495016611295681,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9640287769784173,
+       "ci_low": 0.9064748201438849,
+       "point": 0.9361702127659575,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.02491103202846974,
+       "ci_low": -0.018050541516245494,
+       "point": 0.003546099290780147,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.254416961130742,
+       "ci_low": 0.15972222222222224,
+       "point": 0.20567375886524825,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.014035087719298244,
+       "ci_low": -0.018115942028985508,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.06445182724252492,
+       "ci_low": 0.037209302325581395,
+       "point": 0.0504983388704319,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.06445182724252492,
+       "ci_low": 0.037209302325581395,
+       "point": 0.0504983388704319,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.26843853820598007,
+       "plain": 0.28368794326241137,
+       "strict": 0.09574468085106383
+      },
+      "plain/gap": {
+       "ci_high": 0.09352517985611511,
+       "ci_low": 0.03597122302158273,
+       "point": 0.06382978723404255,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.1,
+       "ci_low": 0.036101083032490974,
+       "point": 0.0673758865248227,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.04929577464788732,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.28368794326241137,
+       "ci_low": 0.18571428571428572,
+       "point": 0.23404255319148937,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.046103392140531475,
+       "ci_low": 0.007168458781362007,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 121.5598958560093,
+       "ci_low": 87.27032451960667,
+       "point": 104.7335677612485,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9714285714285714,
+       "ci_low": 0.9508305647840531,
+       "point": 0.9614617940199336,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.954225352112676,
+       "ci_low": 0.8928571428571429,
+       "point": 0.925531914893617,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0035842293906810097,
+       "ci_low": -0.03169014084507042,
+       "point": -0.014184397163120567,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.38162544169611307,
+       "ci_low": 0.27208480565371024,
+       "point": 0.3262411347517731,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0035842293906810027,
+       "ci_low": -0.02554744525547445,
+       "point": -0.01063829787234042,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.04916943521594684,
+       "ci_low": 0.02857142857142857,
+       "point": 0.038538205980066444,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.04916943521594684,
+       "ci_low": 0.027906976744186046,
+       "point": 0.038538205980066444,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.21993355481727575,
+       "plain": 0.2765957446808511,
+       "strict": 0.1453900709219858
+      },
+      "plain/gap": {
+       "ci_high": 0.10714285714285714,
+       "ci_low": 0.045774647887323945,
+       "point": 0.07446808510638298,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.09252669039145907,
+       "ci_low": 0.03508771929824561,
+       "point": 0.06028368794326241,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.08960697070819428,
+       "ci_low": 0.03496503496503497,
+       "point": 0.06028368794326241,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.4432624113475177,
+       "ci_low": 0.33093525179856115,
+       "point": 0.38652482269503546,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.07773851590106007,
+       "ci_low": 0.025179856115107913,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 117.02270191371309,
+       "ci_low": 82.56250044909513,
+       "point": 98.29143235239789,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9714285714285714,
+       "ci_low": 0.9495016611295681,
+       "point": 0.960797342192691,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9464285714285714,
+       "ci_low": 0.8807017543859649,
+       "point": 0.9148936170212766,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.03597122302158273,
+       "point": -0.017730496453900707,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3298245614035088,
+       "ci_low": 0.22490659946843194,
+       "point": 0.276595744680851,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.010416666666666664,
+       "ci_low": -0.014598540145985398,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.0504983388704319,
+       "ci_low": 0.02857142857142857,
+       "point": 0.03920265780730897,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.0504983388704319,
+       "ci_low": 0.02857142857142857,
+       "point": 0.03920265780730897,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.24119601328903653,
+       "plain": 0.2907801418439716,
+       "strict": 0.1276595744680851
+      },
+      "plain/gap": {
+       "ci_high": 0.11929824561403508,
+       "ci_low": 0.05357142857142857,
+       "point": 0.0851063829787234,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.10069506894484412,
+       "ci_low": 0.03914590747330961,
+       "point": 0.0673758865248227,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.08041958041958042,
+       "ci_low": 0.028469750889679714,
+       "point": 0.05319148936170213,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.3848987594376794,
+       "ci_low": 0.2756183745583039,
+       "point": 0.32978723404255317,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.07746478873239436,
+       "ci_low": 0.02508736559139787,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 125.92414797928545,
+       "ci_low": 93.22960997320574,
+       "point": 105.74008543950326,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9740863787375416,
+       "ci_low": 0.9534883720930233,
+       "point": 0.9641196013289036,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9632420030055817,
+       "ci_low": 0.90625,
+       "point": 0.9361702127659575,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.014871065604853176,
+       "ci_low": -0.02836879432624114,
+       "point": -0.00709219858156028,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.46236559139784944,
+       "ci_low": 0.34736842105263155,
+       "point": 0.4042553191489362,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.007067137809187281,
+       "ci_low": -0.02816901408450704,
+       "point": -0.010638297872340427,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.046511627906976744,
+       "ci_low": 0.025913621262458473,
+       "point": 0.035880398671096346,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.04584717607973422,
+       "ci_low": 0.025913621262458473,
+       "point": 0.035880398671096346,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.23255813953488372,
+       "plain": 0.25177304964539005,
+       "strict": 0.17375886524822695
+      },
+      "plain/gap": {
+       "ci_high": 0.09375,
+       "ci_low": 0.036757996994418264,
+       "point": 0.06382978723404255,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.08896797153024912,
+       "ci_low": 0.0311391838682735,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.0851063829787234,
+       "ci_low": 0.031914893617021274,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5194380870942997,
+       "ci_low": 0.40418118466898956,
+       "point": 0.46099290780141844,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.07420494699646643,
+       "ci_low": 0.02456140350877193,
+       "point": 0.04609929078014184,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 136.51034091417654,
+       "ci_low": 88.73943436223773,
+       "point": 108.56929058371134,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9820598006644519,
+       "ci_low": 0.9654485049833887,
+       "point": 0.9740863787375416,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9822695035460993,
+       "ci_low": 0.9361702127659575,
+       "point": 0.9609929078014184,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.014184397163120567,
+       "ci_low": -0.014336917562724018,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.5125470672722332,
+       "ci_low": 0.3951048951048951,
+       "point": 0.45390070921985815,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.014135528656993194,
+       "ci_low": -0.014336917562724014,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.0345514950166113,
+       "ci_low": 0.017940199335548173,
+       "point": 0.025913621262458473,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.03388704318936877,
+       "ci_low": 0.017940199335548173,
+       "point": 0.025913621262458473,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.20132890365448505,
+       "plain": 0.24113475177304963,
+       "strict": 0.1524822695035461
+      },
+      "plain/gap": {
+       "ci_high": 0.06382978723404255,
+       "ci_low": 0.01773049645390071,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.06338028169014084,
+       "ci_low": 0.0176678445229682,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.053763440860215055,
+       "ci_low": 0.014035087719298246,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5444839857651246,
+       "ci_low": 0.42805755395683454,
+       "point": 0.4858156028368794,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.05357142857142857,
+       "ci_low": 0.01384083044982699,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 132.00948119071907,
+       "ci_low": 93.45503183894945,
+       "point": 113.38265919198757,
+       "undefined": 0
+      }
+     }
+    }
+   },
+   "undefined_statistics": 0
+  },
+  "bm25": {
+   "f6": {
+    "0.05": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    },
+    "0.1": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    }
+   },
+   "sizes": {
+    "0.05": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9481727574750831,
+       "ci_low": 0.9169435215946843,
+       "point": 0.932890365448505,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9035714285714286,
+       "ci_low": 0.823943661971831,
+       "point": 0.8652482269503545,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.010489510489510495,
+       "ci_low": -0.0736842105263158,
+       "point": -0.04609929078014185,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3286713286713287,
+       "ci_low": 0.22456140350877196,
+       "point": 0.2765957446808511,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.01428571428571429,
+       "ci_low": -0.0683453237410072,
+       "point": -0.04255319148936171,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.05714285714285714,
+       "ci_low": 0.030564784053156147,
+       "point": 0.04318936877076412,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 0.9853820598006644,
+       "ci_low": 0.9654485049833887,
+       "point": 0.9760797342192691,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.05647840531561462,
+       "ci_low": 0.030564784053156147,
+       "point": 0.04318936877076412,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.046511627906976744,
+       "plain": 0.0673758865248227,
+       "strict": 0.0425531914893617
+      },
+      "plain/gap": {
+       "ci_high": 0.14441491348188706,
+       "ci_low": 0.07142857142857142,
+       "point": 0.10638297872340426,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 0.9893617021276596,
+       "ci_low": 0.9508771929824561,
+       "point": 0.9716312056737588,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.1,
+       "ci_low": 0.035211267605633804,
+       "point": 0.06028368794326241,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.11510791366906475,
+       "ci_low": 0.051090245520902494,
+       "point": 0.08156028368794327,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.41403508771929826,
+       "ci_low": 0.302158273381295,
+       "point": 0.35815602836879434,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.06713780918727916,
+       "ci_low": 0.017857142857142856,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 21.80774725129498,
+       "ci_low": 17.12594651500298,
+       "point": 18.96660306523093,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9501661129568106,
+       "ci_low": 0.9229235880398672,
+       "point": 0.9368770764119602,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8916967509025271,
+       "ci_low": 0.8086604193870497,
+       "point": 0.851063829787234,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.0353356890459364,
+       "ci_low": -0.09929078014184398,
+       "point": -0.0673758865248227,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4436363636363636,
+       "ci_low": 0.33096021403517756,
+       "point": 0.3865248226950354,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.02857142857142858,
+       "ci_low": -0.08421052631578947,
+       "point": -0.05673758865248227,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.06312292358803986,
+       "ci_low": 0.03986710963455149,
+       "point": 0.05116279069767442,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 0.9940199335548173,
+       "ci_low": 0.9807308970099667,
+       "point": 0.9880398671096345,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.06247508305647816,
+       "ci_low": 0.03920265780730897,
+       "point": 0.05116279069767442,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.06046511627906977,
+       "plain": 0.06382978723404255,
+       "strict": 0.04609929078014184
+      },
+      "plain/gap": {
+       "ci_high": 0.1643368617683686,
+       "ci_low": 0.08710422663232847,
+       "point": 0.12411347517730496,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 0.992831541218638,
+       "ci_low": 0.9545454545454546,
+       "point": 0.975177304964539,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.08727272727272728,
+       "ci_low": 0.031914893617021274,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.13167259786476868,
+       "ci_low": 0.06293706293706294,
+       "point": 0.09574468085106383,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.541382733723391,
+       "ci_low": 0.4234875444839858,
+       "point": 0.48226950354609927,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.06498783550463026,
+       "ci_low": 0.017921146953405017,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 21.5055328214033,
+       "ci_low": 18.265598234148023,
+       "point": 19.86520766927607,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9481727574750831,
+       "ci_low": 0.9209302325581395,
+       "point": 0.9348837209302325,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9068100358422939,
+       "ci_low": 0.8291814946619217,
+       "point": 0.8687943262411347,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.024911032028469747,
+       "ci_low": -0.09375282039711189,
+       "point": -0.060283687943262415,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.41843971631205673,
+       "ci_low": 0.30685920577617326,
+       "point": 0.36170212765957444,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.024911032028469747,
+       "ci_low": -0.08394832885132535,
+       "point": -0.053191489361702135,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.061129568106312294,
+       "ci_low": 0.036544850498338874,
+       "point": 0.04850498338870432,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 0.9900332225913622,
+       "ci_low": 0.9754152823920266,
+       "point": 0.9833887043189369,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.06046511627906977,
+       "ci_low": 0.036544850498338874,
+       "point": 0.04850498338870432,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.05581395348837209,
+       "plain": 0.05673758865248227,
+       "strict": 0.028368794326241134
+      },
+      "plain/gap": {
+       "ci_high": 0.14736842105263157,
+       "ci_low": 0.07420494699646643,
+       "point": 0.1099290780141844,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 0.993006993006993,
+       "ci_low": 0.9607142857142857,
+       "point": 0.9787234042553191,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.08070175438596491,
+       "ci_low": 0.025454545454545455,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.11498257839721254,
+       "ci_low": 0.05190311418685121,
+       "point": 0.08156028368794327,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5017667844522968,
+       "ci_low": 0.3854535984848485,
+       "point": 0.4432624113475177,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.04964539007092199,
+       "ci_low": 0.01056338028169014,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 22.37256933401665,
+       "ci_low": 17.497532724298473,
+       "point": 20.816846760496947,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9548172757475083,
+       "ci_low": 0.9308970099667774,
+       "point": 0.9428571428571428,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.872791519434629,
+       "ci_low": 0.784452296819788,
+       "point": 0.8297872340425532,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.0456140350877193,
+       "ci_low": -0.11151079136690648,
+       "point": -0.08156028368794327,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4722222222222222,
+       "ci_low": 0.35841626630061774,
+       "point": 0.41489361702127664,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.03459909318697057,
+       "ci_low": -0.0915492957746479,
+       "point": -0.06382978723404256,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.05913621262458472,
+       "ci_low": 0.03787375415282392,
+       "point": 0.04850498338870432,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 0.9960132890365448,
+       "ci_low": 0.986046511627907,
+       "point": 0.9913621262458472,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.05847176079734219,
+       "ci_low": 0.03787375415282392,
+       "point": 0.04850498338870432,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.05116279069767442,
+       "plain": 0.06028368794326241,
+       "strict": 0.04609929078014184
+      },
+      "plain/gap": {
+       "ci_high": 0.18021351650200715,
+       "ci_low": 0.0989752047178572,
+       "point": 0.13829787234042554,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 0.986013986013986,
+       "ci_low": 0.9464285714285714,
+       "point": 0.9680851063829787,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.09219858156028368,
+       "ci_low": 0.03225806451612903,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.14339428534571705,
+       "ci_low": 0.0711743772241993,
+       "point": 0.10638297872340426,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5789521014767133,
+       "ci_low": 0.46315302144249515,
+       "point": 0.5212765957446809,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.07142857142857142,
+       "ci_low": 0.021352313167259787,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 20.74800517017909,
+       "ci_low": 17.7786818393324,
+       "point": 19.131940967079032,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9554817275747508,
+       "ci_low": 0.9315614617940199,
+       "point": 0.9435215946843853,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8846153846153846,
+       "ci_low": 0.8006993006993007,
+       "point": 0.8439716312056738,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.050724637681159424,
+       "ci_low": -0.12057043286867203,
+       "point": -0.08510638297872339,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.5017667844522968,
+       "ci_low": 0.3862752840305798,
+       "point": 0.44326241134751776,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.04561403508771929,
+       "ci_low": -0.10600706713780919,
+       "point": -0.07446808510638298,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.05514950166112957,
+       "ci_low": 0.03322259136212625,
+       "point": 0.043853820598006646,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 0.9926910299003322,
+       "ci_low": 0.9813953488372092,
+       "point": 0.987375415282392,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.05514950166112957,
+       "ci_low": 0.03255813953488372,
+       "point": 0.043853820598006646,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.06245847176079734,
+       "plain": 0.06382978723404255,
+       "strict": 0.04964539007092199
+      },
+      "plain/gap": {
+       "ci_high": 0.16727272727272727,
+       "ci_low": 0.09059233449477352,
+       "point": 0.1276595744680851,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 0.9893617021276596,
+       "ci_low": 0.950530035335689,
+       "point": 0.9716312056737588,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.07042253521126761,
+       "ci_low": 0.02097902097902098,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.14788732394366197,
+       "ci_low": 0.07473044032506508,
+       "point": 0.1099290780141844,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.6107142857142858,
+       "ci_low": 0.49473684210526314,
+       "point": 0.5531914893617021,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.05964912280701754,
+       "ci_low": 0.01712182663986162,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 25.745114951588594,
+       "ci_low": 20.3873310591684,
+       "point": 23.153045576729447,
+       "undefined": 0
+      }
+     }
+    },
+    "0.1": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9362126245847177,
+       "ci_low": 0.8983388704318936,
+       "point": 0.9176079734219269,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8790064917289115,
+       "ci_low": 0.7921146953405018,
+       "point": 0.8368794326241135,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.013937282229965181,
+       "ci_low": -0.08394832885132535,
+       "point": -0.046099290780141855,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.30182481060606053,
+       "ci_low": 0.20209059233449478,
+       "point": 0.2517730496453901,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.017482517482517487,
+       "ci_low": -0.06643356643356643,
+       "point": -0.03900709219858156,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.10166112956810631,
+       "ci_low": 0.06378737541528239,
+       "point": 0.0823920265780731,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.10166112956810631,
+       "ci_low": 0.06378737541528239,
+       "point": 0.0823920265780731,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.046511627906976744,
+       "plain": 0.0673758865248227,
+       "strict": 0.0425531914893617
+      },
+      "plain/gap": {
+       "ci_high": 0.2078853046594982,
+       "ci_low": 0.12099350827108837,
+       "point": 0.16312056737588654,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.15602836879432624,
+       "ci_low": 0.07663599959448505,
+       "point": 0.11702127659574468,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.14385964912280702,
+       "ci_low": 0.0724625187406297,
+       "point": 0.10638297872340426,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.41403508771929826,
+       "ci_low": 0.302158273381295,
+       "point": 0.35815602836879434,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.0979090909090908,
+       "ci_low": 0.038869257950530034,
+       "point": 0.0673758865248227,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 14.940961443934844,
+       "ci_low": 12.945710850084446,
+       "point": 13.78268811882153,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9169435215946844,
+       "ci_low": 0.8850498338870432,
+       "point": 0.9009966777408638,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8666666666666667,
+       "ci_low": 0.776173285198556,
+       "point": 0.8226950354609929,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.03859649122807017,
+       "ci_low": -0.1146953405017921,
+       "point": -0.07446808510638299,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4,
+       "ci_low": 0.28964593596059124,
+       "point": 0.34397163120567376,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.02787214479287653,
+       "ci_low": -0.09929078014184398,
+       "point": -0.060283687943262415,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.11495016611295682,
+       "ci_low": 0.08305647840531562,
+       "point": 0.09900332225913622,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.11495016611295682,
+       "ci_low": 0.08305647840531562,
+       "point": 0.09900332225913622,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.06046511627906977,
+       "plain": 0.06382978723404255,
+       "strict": 0.04609929078014184
+      },
+      "plain/gap": {
+       "ci_high": 0.22382671480144403,
+       "ci_low": 0.13333333333333333,
+       "point": 0.1773049645390071,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.14583333333333334,
+       "ci_low": 0.06382978723404255,
+       "point": 0.10283687943262411,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.1840277777777778,
+       "ci_low": 0.10247349823321555,
+       "point": 0.14184397163120568,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5448028673835126,
+       "ci_low": 0.42704626334519574,
+       "point": 0.4858156028368794,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.11913357400722022,
+       "ci_low": 0.04659498207885305,
+       "point": 0.08156028368794327,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 14.975792412058366,
+       "ci_low": 12.816300424439145,
+       "point": 13.75066080370395,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9229235880398671,
+       "ci_low": 0.8916943521594685,
+       "point": 0.9076411960132891,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8661971830985915,
+       "ci_low": 0.7770034843205575,
+       "point": 0.8226950354609929,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.03545786031125482,
+       "ci_low": -0.1111111111111111,
+       "point": -0.07446808510638299,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3623693379790941,
+       "ci_low": 0.2544169611307421,
+       "point": 0.3085106382978723,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.03214285714285715,
+       "ci_low": -0.09558823529411764,
+       "point": -0.06382978723404255,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.10830564784053157,
+       "ci_low": 0.07707641196013289,
+       "point": 0.09235880398671097,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.10830564784053157,
+       "ci_low": 0.07641196013289037,
+       "point": 0.09235880398671097,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.05581395348837209,
+       "plain": 0.05673758865248227,
+       "strict": 0.028368794326241134
+      },
+      "plain/gap": {
+       "ci_high": 0.2229965156794425,
+       "ci_low": 0.13380281690140844,
+       "point": 0.1773049645390071,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.14893617021276595,
+       "ci_low": 0.06666666666666667,
+       "point": 0.10283687943262411,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.176056338028169,
+       "ci_low": 0.09608540925266904,
+       "point": 0.1347517730496454,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5017667844522968,
+       "ci_low": 0.3854535984848485,
+       "point": 0.4432624113475177,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.10752688172043011,
+       "ci_low": 0.04195804195804196,
+       "point": 0.07092198581560284,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 14.831718073243508,
+       "ci_low": 13.302486571066286,
+       "point": 14.1680765453228,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9209302325581395,
+       "ci_low": 0.8890365448504983,
+       "point": 0.9049833887043189,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8398612099644127,
+       "ci_low": 0.7464285714285714,
+       "point": 0.7943262411347518,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.06271232578397219,
+       "ci_low": -0.14487760536692787,
+       "point": -0.10283687943262411,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4219858156028369,
+       "ci_low": 0.30985915492957744,
+       "point": 0.36524822695035464,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.053003533568904596,
+       "ci_low": -0.12195121951219512,
+       "point": -0.08510638297872342,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.11096345514950166,
+       "ci_low": 0.07906976744186046,
+       "point": 0.09501661129568106,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.11029900332225914,
+       "ci_low": 0.07906976744186046,
+       "point": 0.09501661129568106,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.05116279069767442,
+       "plain": 0.06028368794326241,
+       "strict": 0.04609929078014184
+      },
+      "plain/gap": {
+       "ci_high": 0.25357142857142856,
+       "ci_low": 0.16013879003558723,
+       "point": 0.20567375886524822,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.14188019346854225,
+       "ci_low": 0.0673758865248227,
+       "point": 0.10283687943262411,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.20701754385964913,
+       "ci_low": 0.12056737588652482,
+       "point": 0.16312056737588654,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5863309352517986,
+       "ci_low": 0.4697508896797153,
+       "point": 0.5283687943262412,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.1103448275862069,
+       "ci_low": 0.046263345195729534,
+       "point": 0.07801418439716312,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 14.91731919873772,
+       "ci_low": 13.323355699632705,
+       "point": 14.177646906427894,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.93421926910299,
+       "ci_low": 0.9049833887043189,
+       "point": 0.920265780730897,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.8666666666666667,
+       "ci_low": 0.7773851590106007,
+       "point": 0.8226950354609929,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.06474820143884892,
+       "ci_low": -0.14386028019689512,
+       "point": -0.10283687943262412,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4734982332155477,
+       "ci_low": 0.3571365471983847,
+       "point": 0.4148936170212766,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.060065383466879084,
+       "ci_low": -0.12721008673305492,
+       "point": -0.09219858156028368,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.09501661129568106,
+       "ci_low": 0.06578073089700996,
+       "point": 0.07973421926910298,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.09435215946843854,
+       "ci_low": 0.06511627906976744,
+       "point": 0.07973421926910298,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.06245847176079734,
+       "plain": 0.06382978723404255,
+       "strict": 0.04964539007092199
+      },
+      "plain/gap": {
+       "ci_high": 0.2226148409893993,
+       "ci_low": 0.13333333333333333,
+       "point": 0.1773049645390071,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.10600706713780919,
+       "ci_low": 0.0456140350877193,
+       "point": 0.07446808510638298,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.19202898550724637,
+       "ci_low": 0.10801393728222997,
+       "point": 0.14893617021276595,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.6218181818181818,
+       "ci_low": 0.505338078291815,
+       "point": 0.5638297872340425,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.08540925266903915,
+       "ci_low": 0.03169014084507042,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 16.803967986075367,
+       "ci_low": 14.515972522119526,
+       "point": 15.311849677492503,
+       "undefined": 0
+      }
+     }
+    }
+   },
+   "undefined_statistics": 0
+  },
+  "e5-base": {
+   "f6": {
+    "0.05": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    },
+    "0.1": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    }
+   },
+   "sizes": {
+    "0.05": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9933554817275747,
+       "ci_low": 0.9800664451827242,
+       "point": 0.987375415282392,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9893617021276596,
+       "ci_low": 0.950530035335689,
+       "point": 0.9716312056737588,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.025,
+       "ci_low": -0.02142857142857143,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3006993006993007,
+       "ci_low": 0.19999999999999998,
+       "point": 0.24822695035460993,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.017793594306049824,
+       "ci_low": -0.011074256809983793,
+       "point": 0.0035460992907801435,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.019933554817275746,
+       "ci_low": 0.006644518272425249,
+       "point": 0.012624584717607974,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.019269102990033222,
+       "ci_low": 0.005980066445182724,
+       "point": 0.012624584717607974,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2478405315614618,
+       "plain": 0.24113475177304963,
+       "strict": 0.09574468085106383
+      },
+      "plain/gap": {
+       "ci_high": 0.04946996466431095,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.05944055944055944,
+       "ci_low": 0.007042253521126761,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.028985507246376812,
+       "ci_low": 0.003484320557491289,
+       "point": 0.014184397163120567,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.3154121863799283,
+       "ci_low": 0.2127659574468085,
+       "point": 0.2624113475177305,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.038461538461538464,
+       "ci_low": 0.003484320557491289,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 822.1685194585373,
+       "ci_low": 242.14972382334648,
+       "point": 375.2042942782186,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9920265780730898,
+       "ci_low": 0.9807308970099667,
+       "point": 0.9867109634551495,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9893617021276596,
+       "ci_low": 0.950530035335689,
+       "point": 0.9716312056737588,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.011074256809983793,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.425531914893617,
+       "ci_low": 0.31358885017421606,
+       "point": 0.3687943262411348,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.011074256809983793,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.01727574750830565,
+       "ci_low": 0.005980066445182724,
+       "point": 0.011295681063122924,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9953488372093023,
+       "point": 0.9980066445182725,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.016611295681063124,
+       "ci_low": 0.0053156146179402,
+       "point": 0.011295681063122924,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.24584717607973422,
+       "plain": 0.2624113475177305,
+       "strict": 0.15602836879432624
+      },
+      "plain/gap": {
+       "ci_high": 0.04946996466431095,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.04395604395604396,
+       "ci_low": 0.007220216606498195,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.04946996466431095,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.45422535211267606,
+       "ci_low": 0.34050179211469533,
+       "point": 0.3971631205673759,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.04395604395604396,
+       "ci_low": 0.007220216606498195,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 552.663000979243,
+       "ci_low": 275.239014829744,
+       "point": 357.6246486142922,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9913621262458472,
+       "ci_low": 0.9787375415282392,
+       "point": 0.9853820598006644,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.986013986013986,
+       "ci_low": 0.9464285714285714,
+       "point": 0.9680851063829787,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.0108695652173913,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.34408602150537637,
+       "ci_low": 0.23928183229813665,
+       "point": 0.29078014184397166,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.0108695652173913,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.0212624584717608,
+       "ci_low": 0.008637873754152824,
+       "point": 0.014617940199335547,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.020598006644518274,
+       "ci_low": 0.007973421926910298,
+       "point": 0.014617940199335547,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.25116279069767444,
+       "plain": 0.23404255319148937,
+       "strict": 0.13120567375886524
+      },
+      "plain/gap": {
+       "ci_high": 0.05357142857142857,
+       "ci_low": 0.013986013986013986,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.04946996466431095,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.04929577464788732,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.3741258741258741,
+       "ci_low": 0.2655156739811912,
+       "point": 0.3191489361702128,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.04529616724738676,
+       "ci_low": 0.007220216606498195,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 510.4320442566914,
+       "ci_low": 277.425160175618,
+       "point": 338.2968454272835,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9953488372093023,
+       "ci_low": 0.9867109634551495,
+       "point": 0.9913621262458472,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9859649122807017,
+       "ci_low": 0.9460431654676259,
+       "point": 0.9680851063829787,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.003508771929824562,
+       "ci_low": -0.03237410071942445,
+       "point": -0.017730496453900707,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.5088967971530249,
+       "ci_low": 0.392226148409894,
+       "point": 0.450354609929078,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.003508771929824562,
+       "ci_low": -0.03237410071942445,
+       "point": -0.017730496453900707,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.013289036544850499,
+       "ci_low": 0.004651162790697674,
+       "point": 0.008637873754152824,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.013289036544850499,
+       "ci_low": 0.003986710963455149,
+       "point": 0.008637873754152824,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.26245847176079734,
+       "plain": 0.23404255319148937,
+       "strict": 0.16666666666666666
+      },
+      "plain/gap": {
+       "ci_high": 0.0539568345323741,
+       "ci_low": 0.014035087719298246,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.03214285714285714,
+       "ci_low": 0.0035087719298245615,
+       "point": 0.014184397163120567,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.0539568345323741,
+       "ci_low": 0.014035087719298246,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5412186379928315,
+       "ci_low": 0.4236111111111111,
+       "point": 0.48226950354609927,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.03214285714285714,
+       "ci_low": 0.0035087719298245615,
+       "point": 0.014184397163120567,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 745.8037089450098,
+       "ci_low": 297.5363695062264,
+       "point": 396.4271769168831,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9920265780730897,
+       "ci_low": 0.9794019933554817,
+       "point": 0.986046511627907,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9859649122807017,
+       "ci_low": 0.946236559139785,
+       "point": 0.9680851063829787,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.02473498233215548,
+       "point": -0.010638297872340424,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.555956678700361,
+       "ci_low": 0.4385917238749047,
+       "point": 0.49645390070921985,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.02473498233215548,
+       "point": -0.010638297872340424,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.020598006644518274,
+       "ci_low": 0.007973421926910298,
+       "point": 0.013953488372093023,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.019933554817275746,
+       "ci_low": 0.007973421926910298,
+       "point": 0.013953488372093023,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2398671096345515,
+       "plain": 0.1879432624113475,
+       "strict": 0.13120567375886524
+      },
+      "plain/gap": {
+       "ci_high": 0.0498220640569395,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9891304347826086,
+       "point": 0.9964539007092199,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.035211267605633804,
+       "ci_low": 0.0035587188612099642,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.0498220640569395,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5842363319703164,
+       "ci_low": 0.4673489352095719,
+       "point": 0.524822695035461,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.035211267605633804,
+       "ci_low": 0.0035587188612099642,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 556.2292241614409,
+       "ci_low": 268.1270563374081,
+       "point": 318.04775245713,
+       "undefined": 0
+      }
+     }
+    },
+    "0.1": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9774086378737542,
+       "ci_low": 0.9561461794019933,
+       "point": 0.9674418604651163,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9508771929824561,
+       "ci_low": 0.8897052281766799,
+       "point": 0.9219858156028369,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.014388489208633087,
+       "ci_low": -0.03214285714285714,
+       "point": -0.010638297872340427,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.2775800711743772,
+       "ci_low": 0.18050541516245489,
+       "point": 0.22695035460992907,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.010563380281690139,
+       "ci_low": -0.02473498233215548,
+       "point": -0.007092198581560287,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.043853820598006646,
+       "ci_low": 0.022591362126245847,
+       "point": 0.03255813953488372,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.04318936877076412,
+       "ci_low": 0.021926910299003323,
+       "point": 0.03255813953488372,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2478405315614618,
+       "plain": 0.24113475177304963,
+       "strict": 0.09574468085106383
+      },
+      "plain/gap": {
+       "ci_high": 0.11029477182332006,
+       "ci_low": 0.04912280701754386,
+       "point": 0.07801418439716312,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.10563894314793865,
+       "ci_low": 0.03900709219858156,
+       "point": 0.0673758865248227,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.058394787668999415,
+       "ci_low": 0.017241379310344827,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.3154121863799283,
+       "ci_low": 0.2127659574468085,
+       "point": 0.2624113475177305,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.050359712230215826,
+       "ci_low": 0.010676156583629894,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 151.23774022820905,
+       "ci_low": 98.32778258742434,
+       "point": 112.82210548135313,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9747508305647841,
+       "ci_low": 0.9554817275747508,
+       "point": 0.9654485049833887,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9788732394366197,
+       "ci_low": 0.9328621908127208,
+       "point": 0.9574468085106383,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.00701754385964912,
+       "ci_low": -0.021505376344086023,
+       "point": -0.00709219858156028,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.41608391608391604,
+       "ci_low": 0.303886925795053,
+       "point": 0.35815602836879434,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.007168458781362005,
+       "ci_low": -0.01742312565483296,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.04451827242524917,
+       "ci_low": 0.02524916943521595,
+       "point": 0.0345514950166113,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.043853820598006646,
+       "ci_low": 0.02458471760797342,
+       "point": 0.0345514950166113,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.24584717607973422,
+       "plain": 0.2624113475177305,
+       "strict": 0.15602836879432624
+      },
+      "plain/gap": {
+       "ci_high": 0.06713780918727916,
+       "ci_low": 0.02112676056338028,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.05776173285198556,
+       "ci_low": 0.014545454545454545,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.06338028169014084,
+       "ci_low": 0.017793594306049824,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.45422535211267606,
+       "ci_low": 0.34050179211469533,
+       "point": 0.3971631205673759,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.05776173285198556,
+       "ci_low": 0.014545454545454545,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 177.5188940252393,
+       "ci_low": 118.13995033222214,
+       "point": 154.29579561673148,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9760797342192691,
+       "ci_low": 0.9554817275747508,
+       "point": 0.9661129568106313,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.965034965034965,
+       "ci_low": 0.9110320284697508,
+       "point": 0.9397163120567376,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.01056338028169014,
+       "ci_low": -0.04946996466431096,
+       "point": -0.028368794326241134,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3287424708445466,
+       "ci_low": 0.2261484098939929,
+       "point": 0.2765957446808511,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.0034722222222222238,
+       "ci_low": -0.028673835125448032,
+       "point": -0.014184397163120567,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.04451827242524917,
+       "ci_low": 0.023920265780730896,
+       "point": 0.03388704318936877,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.043853820598006646,
+       "ci_low": 0.023920265780730896,
+       "point": 0.03388704318936877,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.25116279069767444,
+       "plain": 0.23404255319148937,
+       "strict": 0.13120567375886524
+      },
+      "plain/gap": {
+       "ci_high": 0.08896797153024912,
+       "ci_low": 0.03496503496503497,
+       "point": 0.06028368794326241,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.05415162454873646,
+       "ci_low": 0.013986013986013986,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.06761565836298933,
+       "ci_low": 0.02112676056338028,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.3741258741258741,
+       "ci_low": 0.2655156739811912,
+       "point": 0.3191489361702128,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.04964539007092199,
+       "ci_low": 0.010675210115847666,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 199.41403596440762,
+       "ci_low": 136.34802400714327,
+       "point": 149.52825079167405,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9774086378737542,
+       "ci_low": 0.959468438538206,
+       "point": 0.9687707641196013,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9683098591549296,
+       "ci_low": 0.9151927164147966,
+       "point": 0.9432624113475178,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.01056338028169014,
+       "ci_low": -0.03296703296703297,
+       "point": -0.014184397163120567,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.4946246125588337,
+       "ci_low": 0.37857142857142856,
+       "point": 0.4361702127659574,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.014134275618374555,
+       "ci_low": -0.02456140350877193,
+       "point": -0.00709219858156028,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.04053156146179402,
+       "ci_low": 0.022591362126245847,
+       "point": 0.03122923588039867,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.03986710963455149,
+       "ci_low": 0.022591362126245847,
+       "point": 0.03122923588039867,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.26245847176079734,
+       "plain": 0.23404255319148937,
+       "strict": 0.16666666666666666
+      },
+      "plain/gap": {
+       "ci_high": 0.08480728358520333,
+       "ci_low": 0.03169014084507042,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.0726643598615917,
+       "ci_low": 0.02127659574468085,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.07168458781362007,
+       "ci_low": 0.021897810218978103,
+       "point": 0.04609929078014184,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5412186379928315,
+       "ci_low": 0.4236111111111111,
+       "point": 0.48226950354609927,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.06713780918727916,
+       "ci_low": 0.017857142857142856,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 152.6768810958546,
+       "ci_low": 107.58376086247767,
+       "point": 130.53392478034363,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9760797342192691,
+       "ci_low": 0.958139534883721,
+       "point": 0.9674418604651163,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9748224001444006,
+       "ci_low": 0.9233449477351916,
+       "point": 0.950354609929078,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.007067137809187281,
+       "ci_low": -0.04878048780487805,
+       "point": -0.028368794326241138,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.5387323943661972,
+       "ci_low": 0.4219858156028369,
+       "point": 0.4787234042553191,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": -0.006993006993006992,
+       "ci_low": -0.043478260869565216,
+       "point": -0.02482269503546099,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.04186046511627907,
+       "ci_low": 0.023920265780730896,
+       "point": 0.03255813953488372,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.04186046511627907,
+       "ci_low": 0.023255813953488372,
+       "point": 0.03255813953488372,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2398671096345515,
+       "plain": 0.1879432624113475,
+       "strict": 0.13120567375886524
+      },
+      "plain/gap": {
+       "ci_high": 0.07665505226480836,
+       "ci_low": 0.025177599855599413,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.04445790080738158,
+       "ci_low": 0.007017543859649123,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.07194244604316546,
+       "ci_low": 0.02413793103448276,
+       "point": 0.04609929078014184,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.5842363319703164,
+       "ci_low": 0.4673489352095719,
+       "point": 0.524822695035461,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.043010752688172046,
+       "ci_low": 0.007017543859649123,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 183.85441313501727,
+       "ci_low": 105.93381247900331,
+       "point": 136.36066476575368,
+       "undefined": 0
+      }
+     }
+    }
+   },
+   "undefined_statistics": 0
+  },
+  "minilm": {
+   "f6": {
+    "0.05": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    },
+    "0.1": {
+     "holds": false,
+     "matches": {
+      "100x": false,
+      "10x": false,
+      "30x": false,
+      "3x": false,
+      "N0": false
+     }
+    }
+   },
+   "sizes": {
+    "0.05": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9893687707641197,
+       "ci_low": 0.972093023255814,
+       "point": 0.9813953488372094,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9856115107913669,
+       "ci_low": 0.9418172478206724,
+       "point": 0.9645390070921985,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.007117437722419927,
+       "ci_low": -0.03225806451612903,
+       "point": -0.010638297872340427,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.13103876253362676,
+       "ci_low": 0.06315789473684211,
+       "point": 0.09574468085106383,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.014184397163120567,
+       "point": -0.0035460992907801435,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.026578073089700997,
+       "ci_low": 0.009966777408637873,
+       "point": 0.017940199335548173,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9980066445182725,
+       "point": 0.9993355481727575,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.026578073089700997,
+       "ci_low": 0.009950166112956958,
+       "point": 0.017940199335548173,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2478405315614618,
+       "plain": 0.2801418439716312,
+       "strict": 0.05673758865248227
+      },
+      "plain/gap": {
+       "ci_high": 0.05818275217932751,
+       "ci_low": 0.014388489208633094,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.0456140350877193,
+       "ci_low": 0.0036363636363636364,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.03509080800593027,
+       "ci_low": 0.0035460992907801418,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.15087719298245614,
+       "ci_low": 0.07773167272184349,
+       "point": 0.11347517730496454,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.02888086642599278,
+       "ci_low": 0.0034361319022736926,
+       "point": 0.014184397163120567,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 523.0735794747759,
+       "ci_low": 226.86946961422407,
+       "point": 303.01414560876094,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9880398671096345,
+       "ci_low": 0.9720930232558139,
+       "point": 0.9807308970099667,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9855608653871127,
+       "ci_low": 0.9420289855072463,
+       "point": 0.9645390070921985,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.014184397163120567,
+       "ci_low": -0.02120141342756184,
+       "point": 0.00354609929078014,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.2775800711743772,
+       "ci_low": 0.17857142857142858,
+       "point": 0.22695035460992907,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0072463768115942,
+       "ci_low": -0.013793103448275862,
+       "point": 0.0,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.027906976744186046,
+       "ci_low": 0.011960132890365448,
+       "point": 0.019269102990033222,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.02724252491694352,
+       "ci_low": 0.011295681063122924,
+       "point": 0.019269102990033222,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2239202657807309,
+       "plain": 0.24113475177304963,
+       "strict": 0.10283687943262411
+      },
+      "plain/gap": {
+       "ci_high": 0.057971014492753624,
+       "ci_low": 0.01443913461288732,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.059027777777777776,
+       "ci_low": 0.010752688172043012,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.039285714285714285,
+       "ci_low": 0.007017543859649123,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.2996389891696751,
+       "ci_low": 0.1978798586572438,
+       "point": 0.24822695035460993,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.03636363636363636,
+       "ci_low": 0.0036101083032490976,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 327.379005636159,
+       "ci_low": 163.65762200334328,
+       "point": 225.64225340449886,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9893687707641197,
+       "ci_low": 0.9747508305647841,
+       "point": 0.9827242524916944,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9823321554770318,
+       "ci_low": 0.9368421052631579,
+       "point": 0.9609929078014184,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.00699362041467304,
+       "ci_low": -0.021582733812949638,
+       "point": -0.007092198581560287,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.18309859154929578,
+       "ci_low": 0.10211267605633803,
+       "point": 0.14184397163120568,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.02482269503546099,
+       "point": -0.010638297872340424,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.02458471760797342,
+       "ci_low": 0.009966777408637873,
+       "point": 0.016611295681063124,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9980066445182725,
+       "point": 0.9993355481727575,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.023920265780730896,
+       "ci_low": 0.009302325581395349,
+       "point": 0.016611295681063124,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.25182724252491695,
+       "plain": 0.2765957446808511,
+       "strict": 0.09219858156028368
+      },
+      "plain/gap": {
+       "ci_high": 0.06315789473684211,
+       "ci_low": 0.0176678445229682,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.05376827570201896,
+       "ci_low": 0.013937282229965157,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.05357142857142857,
+       "ci_low": 0.013986013986013986,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.21708583875322118,
+       "ci_low": 0.13028169014084506,
+       "point": 0.17375886524822695,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.03942652329749104,
+       "ci_low": 0.006993006993006993,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 369.5249924470628,
+       "ci_low": 193.60283417239216,
+       "point": 251.09741206882566,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9933554817275747,
+       "ci_low": 0.9820598006644519,
+       "point": 0.9880398671096345,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9822064056939501,
+       "ci_low": 0.9372822299651568,
+       "point": 0.9609929078014184,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": -0.003584229390681006,
+       "ci_low": -0.04912280701754386,
+       "point": -0.01773049645390071,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.35231316725978645,
+       "ci_low": 0.24475524475524477,
+       "point": 0.29787234042553196,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.03169014084507042,
+       "point": -0.0070921985815602835,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.017940199335548173,
+       "ci_low": 0.006644518272425249,
+       "point": 0.011960132890365448,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.01727574750830565,
+       "ci_low": 0.006644518272425249,
+       "point": 0.011960132890365448,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.21794019933554817,
+       "plain": 0.1950354609929078,
+       "strict": 0.10638297872340426
+      },
+      "plain/gap": {
+       "ci_high": 0.0627177700348432,
+       "ci_low": 0.017793594306049824,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.03873239436619718,
+       "ci_low": 0.0,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.04363636363636364,
+       "ci_low": 0.007246376811594203,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.37809187279151946,
+       "ci_low": 0.26881055511227636,
+       "point": 0.32269503546099293,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.03237410071942446,
+       "ci_low": 0.0,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 474.99735337112816,
+       "ci_low": 187.57877057372679,
+       "point": 260.6781426375029,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9960132890365448,
+       "ci_low": 0.987375415282392,
+       "point": 0.9920265780730897,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9893617021276596,
+       "ci_low": 0.9505256497005238,
+       "point": 0.9716312056737589,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.029197080291970805,
+       "point": -0.014184397163120569,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3957597173144876,
+       "ci_low": 0.2857142857142857,
+       "point": 0.3404255319148936,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.003521126760563381,
+       "ci_low": -0.017985611510791366,
+       "point": -0.0070921985815602835,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.011295681063122924,
+       "ci_low": 0.0026578073089701,
+       "point": 0.006644518272425249,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9966777408637874,
+       "point": 0.998671096345515,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.0106312292358804,
+       "ci_low": 0.0026578073089701,
+       "point": 0.006644518272425249,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.21129568106312294,
+       "plain": 0.16312056737588654,
+       "strict": 0.09574468085106383
+      },
+      "plain/gap": {
+       "ci_high": 0.04513888888888889,
+       "ci_low": 0.007194244604316547,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 0.9891304347826086,
+       "point": 0.9964539007092199,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.02491103202846975,
+       "ci_low": 0.0,
+       "point": 0.010638297872340425,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.02857142857142857,
+       "ci_low": 0.0034965034965034965,
+       "point": 0.014184397163120567,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.41025641025641024,
+       "ci_low": 0.2985532626530355,
+       "point": 0.3546099290780142,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.01845018450184502,
+       "ci_low": 0.0,
+       "point": 0.0070921985815602835,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 511.7675082749765,
+       "ci_low": 204.39779067880158,
+       "point": 329.3160931226532,
+       "undefined": 0
+      }
+     }
+    },
+    "0.1": {
+     "100x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9674418604651163,
+       "ci_low": 0.9415282392026578,
+       "point": 0.9548172757475083,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9683098591549296,
+       "ci_low": 0.9145907473309609,
+       "point": 0.9432624113475178,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.024911032028469754,
+       "ci_low": -0.01748251748251748,
+       "point": -0.00354609929078014,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.12274526569130408,
+       "ci_low": 0.056737588652482275,
+       "point": 0.08865248226950354,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.010791366906474816,
+       "point": -0.0035460992907801435,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.05847176079734219,
+       "ci_low": 0.03255813953488372,
+       "point": 0.045182724252491695,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.05847176079734219,
+       "ci_low": 0.03255813953488372,
+       "point": 0.045182724252491695,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2478405315614618,
+       "plain": 0.2801418439716312,
+       "strict": 0.05673758865248227
+      },
+      "plain/gap": {
+       "ci_high": 0.08540925266903915,
+       "ci_low": 0.03169014084507042,
+       "point": 0.05673758865248227,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.09252669039145907,
+       "ci_low": 0.028671274961597566,
+       "point": 0.05319148936170213,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.043795620437956206,
+       "ci_low": 0.007168458781362007,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.15087719298245614,
+       "ci_low": 0.07773167272184349,
+       "point": 0.11347517730496454,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.04124066832563095,
+       "ci_low": 0.007017543859649123,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 109.36233777975818,
+       "ci_low": 68.79366287306574,
+       "point": 95.15883655561618,
+       "undefined": 0
+      }
+     },
+     "10x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9714285714285714,
+       "ci_low": 0.9514950166112957,
+       "point": 0.9621262458471761,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9649122807017544,
+       "ci_low": 0.9107142857142857,
+       "point": 0.9397163120567376,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.014135528656993194,
+       "ci_low": -0.031578947368421054,
+       "point": -0.01063829787234042,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.25435693970771106,
+       "ci_low": 0.1590106007067138,
+       "point": 0.20567375886524822,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.007117437722419934,
+       "ci_low": -0.031578947368421054,
+       "point": -0.010638297872340427,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.04850498338870432,
+       "ci_low": 0.02857142857142857,
+       "point": 0.03787375415282392,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.04784053156146179,
+       "ci_low": 0.027906976744186046,
+       "point": 0.03787375415282392,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.2239202657807309,
+       "plain": 0.24113475177304963,
+       "strict": 0.10283687943262411
+      },
+      "plain/gap": {
+       "ci_high": 0.08928571428571429,
+       "ci_low": 0.03508771929824561,
+       "point": 0.06028368794326241,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.08362369337979095,
+       "ci_low": 0.024822695035460994,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.06761565836298933,
+       "ci_low": 0.021052631578947368,
+       "point": 0.0425531914893617,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.2996389891696751,
+       "ci_low": 0.1978798586572438,
+       "point": 0.24822695035460993,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.056944585663446796,
+       "ci_low": 0.01082935095966549,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 143.07175733978914,
+       "ci_low": 85.87298185000277,
+       "point": 122.52226024156568,
+       "undefined": 0
+      }
+     },
+     "30x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9694352159468439,
+       "ci_low": 0.9461794019933555,
+       "point": 0.958139534883721,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9654009068130295,
+       "ci_low": 0.910394265232975,
+       "point": 0.9397163120567376,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.007168458781362005,
+       "ci_low": -0.031802120141342746,
+       "point": -0.01063829787234042,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.17921394141638858,
+       "ci_low": 0.09929012828535669,
+       "point": 0.13829787234042554,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.0,
+       "ci_low": -0.0176678445229682,
+       "point": -0.007092198581560287,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.053820598006644516,
+       "ci_low": 0.030564784053156147,
+       "point": 0.04186046511627907,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.053156146179401995,
+       "ci_low": 0.030564784053156147,
+       "point": 0.04186046511627907,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.25182724252491695,
+       "plain": 0.2765957446808511,
+       "strict": 0.09219858156028368
+      },
+      "plain/gap": {
+       "ci_high": 0.08960573476702509,
+       "ci_low": 0.034599093186970555,
+       "point": 0.06028368794326241,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.07857142857142857,
+       "ci_low": 0.024475524475524476,
+       "point": 0.04964539007092199,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.058828635620914956,
+       "ci_low": 0.01444043321299639,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.21708583875322118,
+       "ci_low": 0.13028169014084506,
+       "point": 0.17375886524822695,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.05054151624548736,
+       "ci_low": 0.010638297872340425,
+       "point": 0.028368794326241134,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 132.36157634719294,
+       "ci_low": 90.2153665462604,
+       "point": 111.59017434388481,
+       "undefined": 0
+      }
+     },
+     "3x": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9794019933554817,
+       "ci_low": 0.9627906976744186,
+       "point": 0.9714285714285714,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9759450171821306,
+       "ci_low": 0.9288256227758007,
+       "point": 0.9539007092198581,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.014035087719298248,
+       "ci_low": -0.024822695035460987,
+       "point": -0.01063829787234042,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.34408602150537637,
+       "ci_low": 0.23776223776223776,
+       "point": 0.29078014184397166,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.007117437722419927,
+       "ci_low": -0.021276595744680854,
+       "point": -0.010638297872340424,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.037209302325581395,
+       "ci_low": 0.020598006644518274,
+       "point": 0.02857142857142857,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.037209302325581395,
+       "ci_low": 0.019933554817275746,
+       "point": 0.02857142857142857,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.21794019933554817,
+       "plain": 0.1950354609929078,
+       "strict": 0.10638297872340426
+      },
+      "plain/gap": {
+       "ci_high": 0.0711743772241993,
+       "ci_low": 0.024054982817869417,
+       "point": 0.04609929078014184,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.07168458781362007,
+       "ci_low": 0.01773049645390071,
+       "point": 0.03546099290780142,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.05338078291814947,
+       "ci_low": 0.014035087719298246,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.37809187279151946,
+       "ci_low": 0.26881055511227636,
+       "point": 0.32269503546099293,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.050359712230215826,
+       "ci_low": 0.007142857142857143,
+       "point": 0.02127659574468085,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 148.89012287109367,
+       "ci_low": 95.5356169532107,
+       "point": 116.77342228331257,
+       "undefined": 0
+      }
+     },
+     "N0": {
+      "difference/frr/meta-gap": {
+       "ci_high": 0.9774086378737542,
+       "ci_low": 0.960797342192691,
+       "point": 0.9694352159468439,
+       "undefined": 0
+      },
+      "difference/plain/meta-gap": {
+       "ci_high": 0.9822695035460993,
+       "ci_low": 0.9363957597173145,
+       "point": 0.9609929078014184,
+       "undefined": 0
+      },
+      "difference/plain/meta_matched-gap": {
+       "ci_high": 0.010791366906474822,
+       "ci_low": -0.021201413427561835,
+       "point": -0.007092198581560287,
+       "undefined": 0
+      },
+      "difference/strict/meta-gap": {
+       "ci_high": 0.3898916967509025,
+       "ci_low": 0.2787456445993031,
+       "point": 0.33333333333333337,
+       "undefined": 0
+      },
+      "difference/strict/meta_matched-gap": {
+       "ci_high": 0.007194244604316547,
+       "ci_low": -0.01773049645390071,
+       "point": -0.0070921985815602835,
+       "undefined": 0
+      },
+      "frr/gap": {
+       "ci_high": 0.03920265780730897,
+       "ci_low": 0.022591362126245847,
+       "point": 0.030564784053156147,
+       "undefined": 0
+      },
+      "frr/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "frr/meta_matched": {
+       "ci_high": 0.03920265780730897,
+       "ci_low": 0.021926910299003323,
+       "point": 0.030564784053156147,
+       "undefined": 0
+      },
+      "paper_delta": {
+       "frr": 0.21129568106312294,
+       "plain": 0.16312056737588654,
+       "strict": 0.09574468085106383
+      },
+      "plain/gap": {
+       "ci_high": 0.0636042402826855,
+       "ci_low": 0.01773049645390071,
+       "point": 0.03900709219858156,
+       "undefined": 0
+      },
+      "plain/meta": {
+       "ci_high": 1.0,
+       "ci_low": 1.0,
+       "point": 1.0,
+       "undefined": 0
+      },
+      "plain/meta_matched": {
+       "ci_high": 0.059445773524720816,
+       "ci_low": 0.014035087719298246,
+       "point": 0.031914893617021274,
+       "undefined": 0
+      },
+      "strict/gap": {
+       "ci_high": 0.043795620437956206,
+       "ci_low": 0.007220216606498195,
+       "point": 0.024822695035460994,
+       "undefined": 0
+      },
+      "strict/meta": {
+       "ci_high": 0.4142857142857143,
+       "ci_low": 0.30141843971631205,
+       "point": 0.35815602836879434,
+       "undefined": 0
+      },
+      "strict/meta_matched": {
+       "ci_high": 0.038869257950530034,
+       "ci_low": 0.0035842293906810036,
+       "point": 0.01773049645390071,
+       "undefined": 0
+      },
+      "threshold/meta_matched": {
+       "ci_high": 130.62058654345554,
+       "ci_low": 94.28916110576986,
+       "point": 118.66301144642337,
+       "undefined": 0
+      }
+     }
+    }
+   },
+   "undefined_statistics": 0
+  }
+ }
+}
