@@ -343,5 +343,15 @@
   "number": "0.300",
   "file": "research/abstention/results/posthoc_tradeoff/SUMMARY.md",
   "text": "a grid of levels from 0.005 to 0.300"
+ },
+ {
+  "number": "0.036",
+  "file": "docs/research/amendment2/statcritic/rules_table.txt",
+  "text": "cond p*=0.090    0.036 (3 scorers 0.00-0.04)"
+ },
+ {
+  "number": "0.094",
+  "file": "docs/research/amendment2/statcritic/rules_table.txt",
+  "text": "cond p*=0.090    0.094 (3 scorers 0.00-0.09)"
  }
 ]

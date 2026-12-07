@@ -6,8 +6,7 @@ Technical report, 2026-12-07. Branch `research/scale-free-abstention`. Not publi
 peer reviewed.
 
 The plan, the pre-registered rules and every amendment are in
-[`PROPOSAL.md`](PROPOSAL.md); §n points to one of its sections. This report can be read
-without it: every term is defined here, and Appendix A maps each name used here to the
+[`PROPOSAL.md`](PROPOSAL.md); §n points to one of its sections. This report can be read without it: the terms it needs are defined here, and Appendix A maps each name used here to the
 proposal's code and section. Proofs are in [`PROOFS.md`](PROOFS.md). Every table and
 figure is generated from committed result files, and a checker compares the numbers in
 the text with those files (Section 11).
@@ -42,19 +41,20 @@ a cut-off that is raised by a formula as the memory grows and is calibrated on s
 memories only. The third kind looks at the gap between the best score and the scores
 just below it, which should depend less on the size; one such rule comes with a proof,
 under an assumption about the scores, that its false-retrieval rate cannot exceed the
-chosen one, and it needs no calibration at all. The rules, the pass marks and the
-analysis were fixed in writing before the final data were read. Outcomes that went
+chosen one, and it needs no calibration at all. The main rules, their pass marks and the main
+analysis were fixed in writing before the final data were read. Three analyses were added
+afterwards and are marked post hoc. Outcomes that went
 against the plan are reported with the rest.
 
 The answer, in brief. A fixed cut-off fails as feared: set for a false-retrieval rate of
 0.05, it reaches 0.639 at a hundred times the size, on the main search model. The rate
 can be held. The corrected cut-off stayed near 0.05 on two of the three neural search
-models, on evidence that is wide rather than tight, and the rule with the proof never
-exceeded its rate. But holding the rate was expensive for every rule tested. With the
-rate near 0.05, the corrected cut-off kept about two thirds of the questions that plain
+models, on evidence that is wide rather than tight, and on all three the rule with the proof
+never exceeded its rate. But holding the rate was expensive for every rule tested. With the
+rate near 0.05, on the main search model, the corrected cut-off kept about two thirds of the questions that plain
 search answers correctly with its top result on a small memory, and about a quarter at a
-hundred times the size. At the larger sizes it did not answer detectably more often than a simple margin
-between the top two scores, and the rule with the proof almost never answered. An analysis added after the
+hundred times the size. At the larger sizes, on the neural search models, it did not answer
+detectably more often than a simple margin between the top two scores, and the rule with the proof almost never answered. An analysis added after the
 results were known (post hoc) suggests that accepting a rate of 0.20 buys back part of
 the loss, not all of it. These results come from one benchmark, for the rules tested,
 with success judged by the single top result.
@@ -71,31 +71,37 @@ replications.
   - The gap test, which reads the gap between the best score and the next 20 and uses no
     labelled data, never exceeded its level on the three dense scorers.
   - A fixed threshold, calibrated once at the native memory size, loses its level as the
-    memory grows. Its FRR goes from 0.052 to 0.639 at 100x on the deciding scorer, close
-    to the 0.641 predicted before the run.
+    memory grows. Its FRR goes from 0.052 to 0.639 at 100x on the deciding scorer. The
+    growth prediction made before the run stayed within its pre-registered band at every
+    size on that scorer (0.641 predicted at 100x), with the observed rate below the
+    prediction at every grown size.
   - A size-corrected threshold kept the FRR inside the pre-registered band around 0.05,
     $[0.025, 0.075]$, on two of the three dense scorers (0.0405 at 10x and 0.0578 at 100x
     on bge-small). The evidence for this is limited. At 100x the 95% interval of the
     whole procedure is $[0.019, 0.091]$ on bge-small and $[0.033, 0.098]$ on MiniLM, and
-    both reach beyond the band. In a simulation made before the run, a method with a true
-    FRR of 0.09 still passed in 0.134 to 0.266 of runs.
-- **What did not hold.** The gap test answers too rarely to be useful. At 10x and 100x
-  the size-corrected threshold does not answer detectably more often than a margin
-  between the top two scores, whether the margin is matched to its FRR or calibrated
-  once. On the third dense scorer, e5-base, its FRR fell below the band at 100x.
+    both reach beyond the band. In a simulation made before the run, a calibration procedure
+    biased to an average FRR of 0.09 still passed in 0.134 to 0.266 of runs, and a
+    threshold whose own FRR is exactly 0.09 in 0.036 to 0.094.
+- **What did not hold.** The gap test answers too rarely to be useful. On the dense
+  scorers, at 10x and 100x, the size-corrected threshold does not answer detectably more
+  often than a margin between the top two scores, whether the margin is matched to its
+  FRR or calibrated once. On the third dense scorer, e5-base, its FRR fell below the band at 100x.
 - **What the size-corrected threshold adds.** It fires about as often as a threshold
-  recalibrated with labels at each size, and it needs a labelled library about as large
+  recalibrated with labels at each size (a little less often in every dense cell), and it
+  needs a labelled library about as large
   as the target memory. Its only advantage is that every memory in that library has the
   native size (Section 2.4).
-- **Main finding, for the rules tested.** Holding the FRR near 0.05 cost these rules a
-  large share of the questions that plain retrieval gets right with its single top item,
-  and a larger share at 100x than at the native size. On the deciding scorer the
+- **Main finding, for the rules tested.** Holding the FRR near 0.05 cost every rule
+  tested a substantial share of the questions that plain retrieval gets right with its
+  single top item. For the thresholds on the top score the share lost is larger at 100x
+  than at the native size; the margin and the gap test keep a small share at every size,
+  and it does not always fall. On the deciding scorer the
   size-corrected threshold keeps 0.66 of that top-1 ceiling at the native size and 0.24
   at 100x, and no rule tested at this level reaches half of the ceiling at 10x on a dense
   scorer. Success is judged by the top item only; retrieval of several items was not
   tested. A **post hoc** analysis with in-sample thresholds finds a cost at every level
-  from 0.01 to 0.20, growing with the size at each. How large it is depends on the
-  level: at 100x on bge-small a top-score threshold keeps 0.21 of the ceiling at an FRR
+  from 0.01 to 0.20; for a threshold on the top score it grows with the size at each
+  level. How large it is depends on the level: at 100x on bge-small a top-score threshold keeps 0.21 of the ceiling at an FRR
   of 0.05 and 0.56 at 0.20 (Section 4.1).
 - **BM25.** The gap test's FRR sits close to its level at every size: an observation,
   with no verdict attached.
@@ -123,8 +129,11 @@ Each question comes with its own haystack of sessions, which serves as a memory.
   it. It is built by pairing a question with another question's haystack (I-a), five per
   question, which gives 1,505 held-out null cases per size. The *false-retrieval rate*
   (FRR) is the share of null cases on which a rule fires, that is, reports "something
-  related is stored". A second construction, which removes the evidence from the
-  question's own haystack (I-b), was scored and stored but not analysed (Section 9).
+  related is stored". A second construction, which removes every session that holds
+  the answer from the question's own haystack (I-b), was compared with the first in the
+  pilot on development data and did not differ materially by the pilot's rule
+  (`research/abstention/results/step2/SUMMARY.md`). On held-out data it was scored and
+  stored but not analysed (Section 9).
 - An *answerable case* (Category III) is a question against its own haystack: 282
   held-out cases. The *strict answer rate* of a rule is the share of answerable cases on
   which the rule fires and the top item is evidence. The *top-1 ceiling* is the share
@@ -188,16 +197,21 @@ null.
 
 **Checks** (§8). The proposal listed in advance the outcomes that would count as
 failures. This report calls each one a check and says that it passed when the failure
-did not occur.
+did not occur. One more, a stop if the gap test over-fired in the pilot, did not occur
+(Table 6).
 
 - *Conservativeness check* (F2): on development null cases at the native size, the gap
-  test's FRR is at least $0.6$ of its level. If not, the test is valid but conservative.
-- *Weakness check* (F3): the gap test answers at least 0.80 times as often as a margin
-  matched to its FRR. If not, the test is too weak to be useful.
-- *Validity check* (F4): on held-out data the gap test's FRR does not rise above its
-  level.
+  test's FRR is not below $0.6$ of its level at both levels. If it is, the test is valid but conservative.
+- *Weakness check* (F3): at the native size and $\alpha=0.05$, on development data, the gap
+  test fires on at least 0.80 times as many answerable cases as a margin matched to its
+  FRR. If not, the test is too weak to be useful.
+- *Validity check* (F4): on held-out null cases the gap test's FRR does not rise above its
+  level. For each scorer the check covers six cells: the native size, 10x and 100x, at
+  both levels. In each cell its p-value is the share of bootstrap resamples with the FRR
+  at or below $\alpha$, and the check fails if that is below $0.05/6$ in any cell.
 - *Growth-prediction check* (F5): the fixed threshold's observed FRR stays within the
-  bootstrap band of the prediction at every size but at most one.
+  bootstrap band of the prediction at every size but at most one. The proposal's row also
+  covers the answer-rate law of Proposition 4, which was not evaluated (Section 9).
 - *Baseline check* (F6): meta-recognition [2] does not match the gap test on FRR and
   answer rate at every size. If it matched, the method would add nothing over [2].
 
@@ -254,7 +268,7 @@ Largest count of resamples with FRR above the level in any cell (post hoc rechec
 On the dense scorers the FRR is below the level in every cell. **The validity check, as
 amended (§8), passed on every dense scorer:** the gap test's FRR did not rise above its
 level. The check's p-value, the share of resamples with the FRR at or below $\alpha$, is
-1.0000 in all 18 cells. **Post hoc** recheck from the committed rows, with independent
+1.0000 in all 18 cells (three scorers by six cells). **Post hoc** recheck from the committed rows, with independent
 code (`research/abstention/results/posthoc_f4/`): in each of the 18 cells no resample has
 an FRR above $\alpha$; the largest resampled FRR is 0.0372 at $\alpha=0.05$ and 0.0757 at
 $\alpha=0.10$; every point FRR and p-value equals the run's.
@@ -271,7 +285,15 @@ Three qualifications.
   have failed; it was changed to "rises above the level" after the pilot had shown the
   rise (Section 8).
 
-### 2.2 A fixed threshold drifts, as predicted
+### 2.2 A fixed threshold drifts
+
+Proposition 3 says that a threshold calibrated to level $\alpha$ at one size has an FRR
+of at least $\alpha$ at any larger size, and gives a formula for it when the added items
+follow the same null distribution as the items of the native memory. Table 3 calls that
+the *formula first proposed*. In this protocol the added items come from other
+haystacks, so the amended plan replaced it with a *growth law* that treats them as draws
+from the pool of other haystacks (§8.2.2). The *growth prediction* is that law
+evaluated at the fixed threshold on development pairs.
 
 ![Figure 1. False-retrieval rate of the fixed threshold against memory size, observed and predicted, per scorer](paper/figures/drift.svg)
 
@@ -320,7 +342,11 @@ every dense scorer:** at every size on bge-small and MiniLM, and at every size b
 e5-base (10x).
 
 The fit is not exact. At every grown size every dense point estimate is below the
-prediction, the direction §8.2.2 gave in advance. At the secondary level, which no
+prediction, the direction §8.2.2 gave in advance. In point estimates the formula first proposed is
+closer to the observed rate than the growth law in 9 of the 12 dense grown cells of
+Table 3; the growth law is closer at 100x on bge-small and at 30x and 100x on MiniLM. No
+check was registered for the first formula on held-out data, and the switch was made on
+the pilot's observation (Section 8). At the secondary level, which no
 verdict uses, the check failed for bge-small and e5-base (the prediction failed at 3x and
 10x, with the observed rate below it both times). What was tested is this protocol's
 growth law, not the formula of Proposition 3 as first stated (Section 8).
@@ -386,9 +412,10 @@ size needs labelled null cases built at that size: here 995 development memories
 size, up to 100x. The size-corrected threshold reaches about the same operating point
 from native-size memories only.
 
-- *It fires about as often.* On bge-small its held-out FRR is 0.0405 at 10x and 0.0578 at
-  100x, and the recalibrated threshold's is 0.0498 and 0.0631. On the dense scorers it
-  fires no more often than the recalibrated threshold at any grown size (Table B6).
+- *It fires about as often, and a little less.* On bge-small its held-out FRR is 0.0405
+  at 10x and 0.0578 at 100x, and the recalibrated threshold's is 0.0498 and 0.0631. On
+  the dense scorers its FRR is below the recalibrated threshold's in all 12 grown cells
+  (Table B6); the largest gap is 0.0505 against 0.0664, at 10x on MiniLM.
 - *It answers no more often.* Its strict answer rate is equal to or below the
   recalibrated threshold's in every dense cell: on bge-small 0.131 against 0.152 at 10x
   and 0.057 against 0.057 at 100x.
@@ -556,13 +583,17 @@ its FRR because it does not hold the level.
 
 1. **The ceiling falls as the memory grows.** With no abstention, bge-small puts evidence
    first on 0.486 of the answerable cases at the native size and 0.234 at 100x.
-2. **Holding the FRR near 0.05 took a further share, larger at 100x than at the native
-   size.** On bge-small the size-corrected threshold keeps 0.66 of the ceiling at the
+2. **Holding the FRR near 0.05 took a further share; for the thresholds on the top score
+   it is larger at 100x than at the native size.** On bge-small the size-corrected threshold keeps 0.66 of the ceiling at the
    native size, 0.34 at 10x and 0.24 at 100x; on e5-base 0.66, 0.31 and 0.19; on MiniLM
    0.47, 0.30 and 0.25. The fall is not monotone (0.20 at 30x on bge-small). On e5-base
    at 100x part of the loss is over-conservatism: the size-corrected threshold's FRR
    there is 0.0186, and the in-sample oracle keeps a strict rate of 0.074 against its
-   0.050.
+   0.050. The share kept by the in-sample oracle also falls from the native size to 100x
+   on all four scorers. This is not true of every rule. On MiniLM the fixed margin keeps
+   0.103 of a ceiling of 0.358 at the native size and 0.039 of 0.113 at 100x, a larger
+   share at 100x. The gap test keeps a small share at every size: 0.007 to 0.035 against
+   ceilings of 0.113 to 0.525 on the dense scorers.
 3. **A better-fitted threshold did not remove the cost.** The in-sample oracle, fitted on
    the held-out null cases themselves, is at or a little above the size-corrected
    threshold in most cells and still under half of the ceiling at 10x on every dense
@@ -591,8 +622,11 @@ of the held-out null cases fire, and the strict answer rate was read at that thr
 Every one of these thresholds is set in-sample, with labels, on the null cases it is
 scored on. At 0.05 the top-score threshold is the in-sample oracle of Table 9, and the
 script checks that its readings equal the run's. The curves show what a perfectly
-calibrated threshold on each statistic gives on these rows. They are optimistic for any
-rule that could be deployed, and they are not the pre-registered rules.
+calibrated threshold on each statistic gives on these rows. They assume a calibration that no deployed rule has: a
+threshold set on other data does not land exactly on its target rate. They are not the
+pre-registered rules. A deployed rule can show a higher answer rate where its FRR lands
+above the target, as the size-corrected threshold does at 100x on bge-small (0.057 at an
+FRR of 0.0578, against the oracle's 0.050 at 0.0498).
 
 ![Figure 3 (post hoc). Strict answer rate against false-retrieval rate for in-sample thresholds on the top score, the margin and the gap statistic](paper/figures/tradeoff.svg)
 
@@ -657,22 +691,29 @@ What the curves say about the finding (**post hoc**, in-sample):
   0.56 at 0.20. The sentence "no rule reaches half of the ceiling at 10x" belongs to the
   0.05 level. At 0.10 the top-score threshold is at about half at 10x on bge-small and
   e5-base (0.50 and 0.51), and at 0.20 it keeps 0.59 to 0.65 at 10x on the dense scorers.
-- **The growth of the cost with the size does not depend on the level.** For the
-  top-score threshold the share kept at 100x is below the share kept at the native size
+- **For a threshold on the top score, the growth of the cost with the size does not
+  depend on the level.** The share kept at 100x is below the share kept at the native size
   at each of the four levels on every scorer, in point estimates: on bge-small 0.30
   against 0.12 at 0.01 and 0.89 against 0.56 at 0.20.
+- **This does not carry over to the other two statistics.** On MiniLM a threshold on the
+  margin keeps the same share or more at 100x at all four levels (0.16, 0.28, 0.34 and
+  0.50 at the native size; 0.16, 0.34, 0.44 and 0.56 at 100x). A threshold on the gap
+  statistic does so on MiniLM, e5-base and BM25. Both keep less than the top-score
+  threshold at the native size, so they have less to lose.
 - **A fourfold higher FRR does not buy the ceiling back.** At an FRR of 0.20, one null
   query in five answered, the top-score threshold keeps 0.56, 0.50 and 0.47 of the
   ceiling at 100x on the three dense scorers.
 - **The top score and the margin.** At the native size the top-score threshold keeps more
-  than the margin at every level on every scorer. At 100x neither is consistently ahead
-  and the intervals overlap widely. This agrees with Section 3.2 and tests nothing.
+  than the margin at every level on every scorer. At 100x neither is
+  ahead on every scorer: the margin is ahead at all four levels on MiniLM and the top
+  score on e5-base, and the intervals overlap widely. This agrees with Section 3.2 and tests nothing.
 - The intervals are wide where the ceiling is small: on MiniLM at 100x and an FRR of
   0.01 the share is 0.03 with an interval of $[0.00, 0.21]$.
 
-So the existence of the cost and its growth with the memory do not depend on the choice
-of 0.05, on these rows and for these three statistics. The particular shares in Section
-4, and the statement about half of the ceiling, do.
+So, on these rows, the existence of a cost does not depend on the choice of 0.05 for any
+of the three statistics, and its growth with the memory does not depend on it for a
+threshold on the top score. The particular shares in Section 4, and the statement about
+half of the ceiling, do depend on it.
 
 ## 5. BM25: an observation, descriptive only
 
@@ -705,8 +746,8 @@ the other choices, and the rule for "matches", were made after the outputs exist
 
 Table 11 (**post hoc**). Meta-recognition and the gap test on the held-out rows,
 $\alpha=0.05$. The answer rate here is the plain one, the share of answerable cases on
-which the rule fires, as the check is worded; the rest of this report uses the strict
-rate.
+which the rule fires, as the check is worded. Elsewhere this report uses the strict rate, except in the
+weakness check (Section 3.1) and the rows marked plain in Table B1.
 
 <!-- table:f6 -->
 | scorer | size | FRR, meta at delta 0.95 | FRR, meta at delta 1 - 1e-8 | FRR, gap test | answer rate, meta matched to the gap test's FRR | answer rate, gap test | difference [95%] |
@@ -748,7 +789,8 @@ tails.
 **The outcome against the check, in plain words.** §8 words the failure as
 "Meta-recognition matches the gap test on FRR and answer rate at every size", with the
 consequence "The method adds nothing over Scheirer et al. The contribution reduces to the
-propositions and the two laws".
+propositions and the two laws". The two laws are the drift formula of Proposition 3 and the
+answer-rate law of Proposition 4.
 
 - *As published, meta-recognition does not match the gap test.* It has no fixed FRR. At
   the $\delta$ of [2] it fires on 0.201 to 0.268 of the dense null cases, where the gap
@@ -805,7 +847,7 @@ Proposition 1 required every $|z|$ to be at most 3 over 48 comparisons. Three ex
 it, all at one memory size and sharing one set of draws: $z=-3.74$, $-3.15$, $-3.35$. A
 replication with fresh seeds gave a largest $|z|$ of 1.43 and the verdict "chance". Its
 rule was written after the failure, so it is a diagnostic; the checkpoint stays failed.
-The capacity check also failed in one cell ($z=+3.09$; replication $+1.28$), with the
+The capacity check, the synthetic study's check of Proposition 4, also failed in one cell ($z=+3.09$; replication $+1.28$), with the
 same status.
 
 **The pilot's drift observation is exploratory** (§8.2.13). In the pilot a top-score
@@ -816,8 +858,8 @@ Proposition 3.
 
 **Two checks were relaxed after data had been seen** (§8). The validity check changed
 from "rises with the size" to "rises above the level". The growth-prediction check for
-Proposition 3 changed its prediction from the own-haystack formula to the protocol's
-growth law, after that formula under-predicted the pilot's 10x FRR.
+Proposition 3 changed its prediction from the formula first proposed (Section 2.2) to the
+protocol's growth law, after that formula under-predicted the pilot's 10x FRR.
 
 **Development data examined before the amended plan** are listed in §8.2.11. They
 informed the choice of estimator and the prediction that the advantage claim would not be
@@ -1015,7 +1057,7 @@ Each name used in this report, the code the proposal uses for it, and the sectio
 |---|---|---|---|
 | null case | Category I | §3 | a query against a memory that holds nothing related to it |
 | null case built from another question's memory | I-a | §3 | a question scored against another question's haystack; every FRR in this report |
-| null case built by removing the evidence | I-b | §3 | a question scored against its own haystack with the evidence removed; stored, not analysed |
+| null case built by removing the evidence | I-b | §3 | a question scored against its own haystack with every answer session removed; compared with the first construction in the pilot; stored, not analysed, on held-out data |
 | related-unanswerable case | Category II | §3 | related content is stored, the answer is not |
 | related-unanswerable case of the dataset | II-a | §3 | the dataset's own abstention questions |
 | answerable case | Category III | §3 | a question against its own haystack |
@@ -1023,6 +1065,7 @@ Each name used in this report, the code the proposal uses for it, and the sectio
 | strict answer rate | AR strict | §8.2.6 | share of answerable cases on which a rule fires and the top item is evidence |
 | top-1 ceiling | top-1 ceiling | §8.2.6 | share of answerable cases whose top item is evidence, with no rule |
 | native size | N0 | §7.3 | the number of items of one haystack, before growth |
+| gap statistic | gap ratio $R_k$ | §5.1 | the top gap over the mean of the next gaps, each weighted by its rank |
 | gap test | gap test, deployed | §5.1, §8.2.4 | fires when the p-value of the gap statistic is at most the level; no labels |
 | fixed threshold | U | §8.2.4 | top-score threshold calibrated once at the native size |
 | size-corrected threshold | C | §8.2.3 | top-score threshold raised for the size by the growth law, from native-size calibration pairs |
@@ -1031,12 +1074,14 @@ Each name used in this report, the code the proposal uses for it, and the sectio
 | fixed margin | margin, deployed | §8.2.4 | margin threshold calibrated once at the native size |
 | matched margin | margin, matched | §8.2.4 | margin threshold set in-sample to fire no more often than the size-corrected threshold |
 | matched gap statistic | gap, matched | §8.2.4 | the same for a threshold on the gap statistic |
-| rate claim | Claim A | §8.2.1, §8.2.6 | the size-corrected threshold holds the FRR in its band at 10x and 100x |
+| rate claim | Claim A | §8.2.1, §8.2.6 | the size-corrected threshold holds the FRR in its band at 10x and 100x, and the growth-prediction check passes for the fixed threshold |
 | advantage claim | Claim B | §8.2.1, §8.2.6 | it answers more often than the matched margin and the matched gap statistic |
 | conservativeness check | F2 | §8 | failure: the gap test's FRR is far below its level |
 | weakness check | F3 | §8 | failure: the gap test answers much less often than a matched margin |
 | validity check | F4 | §8 | failure: the gap test's FRR rises above its level |
-| growth-prediction check | F5 | §8 | failure: the observed FRR of the fixed threshold leaves the band of the prediction at more than one size |
+| growth-prediction check | F5 | §8 | failure: the observed FRR of the fixed threshold leaves the band of the prediction at more than one size; the row's half on Proposition 4 was not evaluated |
+| growth law, growth prediction | growth law of the protocol | §8.2.2 | the FRR at a larger size when added items are draws from the pool of other haystacks; evaluated at the fixed threshold |
+| formula first proposed | Proposition 3 as stated | §5.3, §8.2.2 | the FRR at a larger size when added items follow the native memory's own null distribution |
 | baseline check | F6 | §8 | failure: meta-recognition matches the gap test |
 | synthetic study | Step 1 | §9 | numerical checks of the propositions on simulated scores |
 | pilot | Step 2 | §9, §8.1 | the gap test on development data, the go/no-go point |
@@ -1049,7 +1094,9 @@ Each name used in this report, the code the proposal uses for it, and the sectio
 ## Appendix B: Further tables
 
 Table B1. The answer-rate predictions of §8.2.5 (bge-small, development data) beside the
-held-out readings.
+held-out readings. The predictions were made before the size-corrected threshold could
+be fitted; its stand-in was an in-sample top-score threshold on the development null
+cases. The held-out column reads the size-corrected threshold itself.
 
 <!-- table:predictions -->
 | rule | rate | size | predicted (development) | held-out |
