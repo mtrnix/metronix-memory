@@ -1,0 +1,89 @@
+{
+  "code_digest": "6a2e6dee35cf2673d027033885aafd1c4e54e2ce05984d9112aaf574c473ab3f",
+  "config_sha256": "f5e95f51b8cee794660c1da9e879c1feec052d7c60d31aee700388ca7684bec3",
+  "dataset_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+  "environment": {
+    "cache": "/Users/petrdracev/.cache/metronix-research",
+    "device": "mps",
+    "libraries": {
+      "sentence_transformers": "6.2.0",
+      "torch": "2.13.0",
+      "transformers": "5.14.1"
+    }
+  },
+  "files": {
+    "heldout_pairs_bge-small.csv.gz": "bf2366f4690092923e80df97db3a8af0c9f66d13dc53f8cae2dfd6f4851a40c4",
+    "heldout_pairs_bm25.csv.gz": "053f9e380f633a49a0454a49fe5f7698885b9a6767820e01dc15915783b52765",
+    "heldout_pairs_e5-base.csv.gz": "37ffd770df1da2f6adef46be1449a107d6bb685ae7cb7d159dd495b65819a748",
+    "heldout_pairs_minilm.csv.gz": "db697901b3bfe5301066f5272c0b3d143a7ad216dfcd2c407ffce6ed2ae15148",
+    "memories.csv.gz": "86e030c98b82c1bfc5d5e7b577a536a28f07074b3844ba6d72a8ad74fbbc3ff8",
+    "rows_bge-small.csv.gz": "c3a01529e459ececf27d3f27670b3d21ed021227d35d72d5dceb29a8df2ac6c3",
+    "rows_bm25.csv.gz": "b458a633884b9b9f82dd6cdeb60e247d89489c95cc8187eda5510a4049a6a818",
+    "rows_e5-base.csv.gz": "9771aa4c947b11dc7a4035c434d652b4d8aee7c39d040ed206c0a9f3b957a32f",
+    "rows_minilm.csv.gz": "13a973b0c4386f1f5d85c74dddc61c230295a3a4519b54126d70ab73cb934b20"
+  },
+  "scoring": {
+    "bge-small": {
+      "cache_keys_after": 190017,
+      "cache_keys_before": 169750,
+      "environment": {
+        "cache": "/Users/petrdracev/.cache/metronix-research",
+        "device": "mps",
+        "libraries": {
+          "sentence_transformers": "6.2.0",
+          "torch": "2.13.0",
+          "transformers": "5.14.1"
+        }
+      },
+      "items": 125538,
+      "queries": 301,
+      "seconds": 45.9
+    },
+    "bm25": {
+      "avgdl": 118.32713600662747,
+      "environment": {
+        "cache": "/Users/petrdracev/.cache/metronix-research",
+        "device": "mps",
+        "libraries": {
+          "sentence_transformers": "6.2.0",
+          "torch": "2.13.0",
+          "transformers": "5.14.1"
+        }
+      },
+      "n": 125538,
+      "stop_list_sha": "2f66c0e3dde5d31c7e919e2ed4d9d91390696480be361bfa143ca9ae0cb7ca13"
+    },
+    "e5-base": {
+      "cache_keys_after": 190017,
+      "cache_keys_before": 87830,
+      "environment": {
+        "cache": "/Users/petrdracev/.cache/metronix-research",
+        "device": "mps",
+        "libraries": {
+          "sentence_transformers": "6.2.0",
+          "torch": "2.13.0",
+          "transformers": "5.14.1"
+        }
+      },
+      "items": 125538,
+      "queries": 301,
+      "seconds": 4667.8
+    },
+    "minilm": {
+      "cache_keys_after": 190017,
+      "cache_keys_before": 87830,
+      "environment": {
+        "cache": "/Users/petrdracev/.cache/metronix-research",
+        "device": "mps",
+        "libraries": {
+          "sentence_transformers": "6.2.0",
+          "torch": "2.13.0",
+          "transformers": "5.14.1"
+        }
+      },
+      "items": 125538,
+      "queries": 301,
+      "seconds": 310.6
+    }
+  }
+}
