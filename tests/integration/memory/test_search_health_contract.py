@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from typing import Any
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import uuid4
 
 import pytest
@@ -29,6 +29,7 @@ from metronix.mcp.tools import _agent_access
 from metronix.memory.assembler import AgentContextAssembler
 from metronix.memory.search import MemorySearchService, MemorySearchWeights
 from metronix.memory.service import MemoryService
+from metronix.workspaces import WorkspaceManager
 
 pytestmark = pytest.mark.integration
 
@@ -81,6 +82,12 @@ class Harness:
 @pytest.fixture
 def harness(monkeypatch: pytest.MonkeyPatch) -> Harness:
     workspace = f"health-{uuid4().hex[:12]}"
+    # REST targets must be registered. Keep the registry real, isolating only
+    # PostgreSQL synchronization so this contract suite stays backend-free.
+    with patch.object(WorkspaceManager, "_sync_workspace_to_postgres"):
+        manager = WorkspaceManager(use_persistence=False)
+        manager.create_workspace(name="Search health", workspace_id=workspace)
+    monkeypatch.setattr("metronix.workspaces.get_workspace_manager", lambda: manager)
     qdrant = MagicMock(search=AsyncMock(return_value=[]))
     redis = MagicMock(list=AsyncMock(return_value=[]))
     graph = MagicMock(return_value=[])
