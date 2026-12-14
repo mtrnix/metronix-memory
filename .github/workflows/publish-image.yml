@@ -23,6 +23,11 @@ on:
 permissions:
   contents: read
 
+# Stop obsolete PR builds while allowing release builds to finish.
+concurrency:
+  group: publish-image-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-check:
     if: github.event_name == 'pull_request'
@@ -39,7 +44,9 @@ jobs:
           context: .
           push: false
           platforms: linux/amd64
-          cache-from: type=gha
+          cache-from: type=gha,scope=core-api
+          # Fork PRs can import cache but should not attempt cache writes.
+          cache-to: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'type=gha,mode=max,scope=core-api' || '' }}
 
   image:
     if: github.event_name == 'push'
@@ -76,5 +83,5 @@ jobs:
           platforms: linux/amd64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=core-api
+          cache-to: type=gha,mode=max,scope=core-api

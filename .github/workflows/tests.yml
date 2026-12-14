@@ -101,7 +101,7 @@ jobs:
             --ignore=tests/unit/test_benchmarker_crud.py \
             --ignore=tests/unit/test_benchmarker_api.py \
             --ignore=tests/unit/test_raw_documents.py \
-            --tb=line | tee /tmp/pytest-unit.txt
+            --tb=line --durations=20 | tee /tmp/pytest-unit.txt
 
       - name: Annotate unit test failures
         if: failure() && steps.unit.conclusion == 'failure'
@@ -120,7 +120,7 @@ jobs:
             tests/integration/api/test_memory_jwt_authorization.py \
             tests/integration/auth/test_agent_access_expiry.py \
             tests/integration/memory/test_search_health_contract.py \
-            -q --tb=line | tee /tmp/pytest-conformance.txt
+            -q --tb=line --durations=20 | tee /tmp/pytest-conformance.txt
 
       - name: Annotate conformance test failures
         if: failure() && steps.conformance.conclusion == 'failure'

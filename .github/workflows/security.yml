@@ -38,8 +38,8 @@ jobs:
           tags: metronix-core:scan
           provenance: false
           sbom: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=core-api
+          cache-to: type=gha,mode=max,scope=core-api
 
       # Print findings as a table in the Actions log. The repository has no
       # GitHub Advanced Security, so the Security-tab (SARIF code-scanning)
