@@ -1,8 +1,8 @@
 """Memory REST API — /api/v1/memory.
 
 Exposes persistent + session agent-memory operations with workspace scoping
-and RBAC. Workspace is always derived from the authenticated user — never
-accepted from the request body or query string.
+and RBAC. Workspace defaults to the authenticated user's workspace; an explicit
+query target must be registered and granted to the caller.
 """
 
 from __future__ import annotations

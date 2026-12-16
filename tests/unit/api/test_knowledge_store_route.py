@@ -9,12 +9,15 @@ from __future__ import annotations
 
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from metronix.api.routes.knowledge import router as knowledge_router
 from metronix.auth.dependencies import get_current_user
 from metronix.core.models import Role, User
+
+pytestmark = pytest.mark.usefixtures("workspace_registry")
 
 
 def _make_user(role: Role = Role.EDITOR) -> User:
