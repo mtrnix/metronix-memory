@@ -808,6 +808,7 @@ class TestLifetimeFilter:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.usefixtures("workspace_registry")
 class TestWorkspaceQueryScoping:
     def _client(
         self,

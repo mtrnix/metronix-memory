@@ -1236,6 +1236,7 @@ class TestReviewResolve:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.usefixtures("workspace_registry")
 class TestWorkspaceQueryScoping:
     def _client(
         self, *, workspace_ids: list[str], service: AsyncMock, settings: Settings
@@ -1286,3 +1287,40 @@ class TestWorkspaceQueryScoping:
 
         assert resp.status_code == 200
         assert service.list_records.await_args.args[0] == "ws-a"
+
+
+@pytest.mark.usefixtures("workspace_registry")
+@pytest.mark.parametrize("workspace_ids", [["*"], ["missing"]])
+@pytest.mark.parametrize("workspace_id", ["missing", "default"])
+def test_create_record_rejects_unregistered_workspace(
+    service: AsyncMock, settings: Settings, workspace_ids: list[str], workspace_id: str
+) -> None:
+    service.save.return_value = _sample_record(workspace_id=workspace_id)
+    # A member granted only "missing" cannot target "default" (403 takes precedence).
+    client = TestWorkspaceQueryScoping()._client(
+        workspace_ids=workspace_ids, service=service, settings=settings
+    )
+    response = client.post(
+        f"/api/v1/memory/records?workspace_id={workspace_id}",
+        json={"content": "must not be stored", "agent_id": "agent-1"},
+    )
+    expected = 403 if workspace_ids == ["missing"] and workspace_id == "default" else 404
+    assert response.status_code == expected
+    service.save.assert_not_awaited()
+
+
+@pytest.mark.usefixtures("workspace_registry")
+def test_create_record_accepts_registered_workspace(
+    service: AsyncMock, settings: Settings
+) -> None:
+    service.save.return_value = _sample_record(workspace_id="ws-x")
+    client = TestWorkspaceQueryScoping()._client(
+        workspace_ids=["*"], service=service, settings=settings
+    )
+    response = client.post(
+        "/api/v1/memory/records?workspace_id=ws-x",
+        json={"content": "registered target", "agent_id": "agent-1"},
+    )
+    assert response.status_code == 201
+    assert response.json()["workspace_id"] == "ws-x"
+    assert service.save.await_args.args[0] == "ws-x"
