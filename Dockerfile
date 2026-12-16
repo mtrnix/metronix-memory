@@ -13,10 +13,20 @@ ENV PIP_DEFAULT_TIMEOUT=120 \
     PIP_RETRIES=10
 
 COPY pyproject.toml README.md ./
-COPY src/ src/
+# Resolve third-party dependencies from metadata before copying application code.
+# Source-only changes can then reuse this expensive installation layer.
+RUN python -c 'import tomllib; from pathlib import Path; \
+    project = tomllib.loads(Path("pyproject.toml").read_text())["project"]; \
+    extras = project["optional-dependencies"]; \
+    requirements = project["dependencies"] + [requirement for group in \
+    ("connectors", "channels", "benchmarker") for requirement in extras[group]]; \
+    Path("/tmp/requirements.txt").write_text("\n".join(requirements) + "\n")' \
+    && pip install --no-cache-dir --prefix=/install \
+        --extra-index-url https://download.pytorch.org/whl/cpu \
+        -r /tmp/requirements.txt
 
-RUN pip install --no-cache-dir --prefix=/install \
-    --extra-index-url https://download.pytorch.org/whl/cpu \
+COPY src/ src/
+RUN pip install --no-cache-dir --no-deps --prefix=/install \
     ".[connectors,channels,benchmarker]"
 
 # Stage 2: Runtime

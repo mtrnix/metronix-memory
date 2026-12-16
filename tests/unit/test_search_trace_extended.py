@@ -17,6 +17,15 @@ _SEARCH_MODULE = "metronix.retrieval.search"
 def _patch_search_internals():
     """Return a dict of patches for all internal functions of hybrid_search_and_answer."""
     patches = {
+        # Query rewriting and trace persistence are external boundaries, not
+        # part of these pipeline-output tests. Avoid live LLM and DB calls.
+        "resolve_query": patch(f"{_SEARCH_MODULE}.resolve_query", side_effect=lambda q: q),
+        "store_query_trace_sync": patch(
+            "metronix.storage.pg_connection.store_query_trace_sync", return_value="test-trace"
+        ),
+        "upsert_document_fetch_stats_sync": patch(
+            "metronix.storage.pg_connection.upsert_document_fetch_stats_sync"
+        ),
         "merge_channels": patch(
             f"{_SEARCH_MODULE}.merge_channels",
             return_value=[],
