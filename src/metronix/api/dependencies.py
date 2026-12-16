@@ -101,7 +101,8 @@ def resolve_workspace_id(request: Request) -> str:
       ``..`` / ``/`` / very long ids out of downstream filesystem and Qdrant
       paths (a traversal would otherwise be possible via the snapshot service).
     - Param present, caller token holds ``"*"`` or the param is in the caller's
-      ``workspace_ids`` -> the requested workspace is returned.
+      ``workspace_ids`` -> return the requested workspace only if registered;
+      otherwise raise ``HTTPException(404)``.
     - Param present, caller's ``workspace_ids`` does not grant access (incl. the
       empty-list case) -> ``HTTPException(403)``. ``OptionalAuthMiddleware``
       normalises admin tokens with empty ``workspace_ids`` into ``["*"]`` so
@@ -112,9 +113,10 @@ def resolve_workspace_id(request: Request) -> str:
     in-handler) cannot disagree if a downstream middleware mutates the query
     string (TOCTOU).
 
-    Reads only ``request.query_params`` and ``request.state.user`` — no
-    WorkspaceManager lookup. A nonexistent (but well-formed and granted)
-    workspace yields an empty result set downstream rather than a 404.
+    Explicit targets must match a registered workspace ID exactly. Legacy
+    WorkspaceManager aliases (such as ``"default"``) cannot authorize storage
+    under an unregistered ID. Access is checked before existence to avoid
+    disclosing workspace registration to callers without access.
     """
     cached: str | None = getattr(request.state, "_workspace_id_cached", None)
     if cached is not None:
@@ -151,6 +153,11 @@ def resolve_workspace_id(request: Request) -> str:
     allowed: list[str] = allowed_raw if isinstance(allowed_raw, list) else []
 
     if "*" in allowed or requested in allowed:
+        from metronix.workspaces import get_workspace_manager
+
+        workspace = get_workspace_manager().get_workspace(requested)
+        if workspace is None or workspace.workspace_id != requested:
+            raise HTTPException(status_code=404, detail=f"Workspace '{requested}' not found")
         request.state._workspace_id_cached = requested
         return requested
 
@@ -161,7 +168,7 @@ def workspace_scope(
     request: Request,
     workspace_id: str | None = Query(  # noqa: ARG001 — declared for OpenAPI; value read via request
         None,
-        description="Target workspace (auth-checked; overrides the JWT-derived default)",
+        description="Existing workspace ID (auth-checked; overrides the JWT-derived default)",
     ),
 ) -> str:
     """Router-level dependency for REST family B (agents / memory / knowledge /
@@ -173,9 +180,9 @@ def workspace_scope(
        is attached to the router, FastAPI surfaces the param in the OpenAPI schema
        for *every* route under that router, so typed frontend clients can pass it.
     2. **Enforces** the JWT access check via :func:`resolve_workspace_id` — raises
-       403 for a workspace the caller may not target. This runs even when a
-       handler's service dependency is overridden in tests, so enforcement is
-       uniform.
+       403 for a workspace the caller may not target, or 404 for an unknown
+       explicit target. This runs even when a handler's service dependency is
+       overridden in tests, so enforcement is uniform.
 
     The ``workspace_id`` parameter is intentionally unused in the body — the value
     is read from ``request.query_params`` by :func:`resolve_workspace_id`. Returns

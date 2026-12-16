@@ -19,6 +19,8 @@ from fastapi import HTTPException
 from metronix.api.dependencies import resolve_workspace_id
 from metronix.core.config import Settings
 
+pytestmark = pytest.mark.usefixtures("workspace_registry")
+
 
 def _request(*, workspace_ids: list[str], query: dict[str, str] | None = None) -> Any:
     """Minimal stand-in for a FastAPI Request consumed by resolve_workspace_id."""
@@ -168,3 +170,38 @@ def test_result_is_memoised_on_request_state() -> None:
     assert resolve_workspace_id(req) == "ws-x"
     req.query_params = {"workspace_id": "ws-y"}  # type: ignore[assignment]
     assert resolve_workspace_id(req) == "ws-x"
+
+
+@pytest.mark.parametrize("workspace_ids", [["*"], ["missing"]])
+def test_granted_unknown_workspace_is_not_found(workspace_ids: list[str]) -> None:
+    req = _request(workspace_ids=workspace_ids, query={"workspace_id": "missing"})
+    with pytest.raises(HTTPException) as exc:
+        resolve_workspace_id(req)
+    assert exc.value.status_code == 404
+    assert not hasattr(req.state, "_workspace_id_cached")
+
+
+def test_default_alias_does_not_allow_unregistered_storage_target() -> None:
+    req = _request(workspace_ids=["*"], query={"workspace_id": "default"})
+    with pytest.raises(HTTPException) as exc:
+        resolve_workspace_id(req)
+    assert exc.value.status_code == 404
+
+
+def test_unknown_workspace_without_access_still_returns_forbidden() -> None:
+    req = _request(workspace_ids=["ws-a"], query={"workspace_id": "missing"})
+    with pytest.raises(HTTPException) as exc:
+        resolve_workspace_id(req)
+    assert exc.value.status_code == 403
+
+
+def test_registered_default_workspace_id_is_accepted() -> None:
+    req = _request(workspace_ids=["*"])
+    default_id = req.app.state.settings.default_workspace_id
+    req.query_params = {"workspace_id": default_id}
+    assert resolve_workspace_id(req) == default_id
+
+
+def test_registered_workspace_target_is_trimmed() -> None:
+    req = _request(workspace_ids=["ws-b"], query={"workspace_id": "  ws-b  "})
+    assert resolve_workspace_id(req) == "ws-b"

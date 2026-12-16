@@ -48,7 +48,14 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/v1/auth/me
 | Query / body | `/api/v1/connections/*`, `/api/v1/dashboard/*`, legacy `/api/v1/chat` | `?workspace_id=` or request body field |
 | OpenAI-compat | `/v1/chat/completions` | Encoded in model name: `metronix-rag-{workspace_id}` |
 
-Admin tokens with `workspace_ids: ["*"]` may target any workspace via `?workspace_id=`.
+Admin tokens with `workspace_ids: ["*"]` may target any registered workspace via
+`?workspace_id=`. For endpoints using the shared auth-derived resolver, an explicit,
+well-formed target returns **403** if the token does not grant access, or **404**
+if access is granted but the workspace ID is not registered. This applies to reads
+and writes, including memory creation. Use the exact ID returned by
+`GET /api/v1/workspaces/`; `default` is not an alias for an explicit target.
+Create a workspace with `POST /api/v1/workspaces/` before targeting it. Omitting
+the parameter (or passing whitespace) keeps the existing auth-derived fallback.
 
 ---
 
