@@ -15,6 +15,8 @@ from metronix.auth.dependencies import get_current_user
 from metronix.core.config import Settings
 from metronix.core.models import Role, User
 
+pytestmark = pytest.mark.usefixtures("workspace_registry")
+
 
 def _settings() -> Settings:
     return Settings(
