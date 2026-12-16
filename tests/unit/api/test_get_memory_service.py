@@ -9,6 +9,8 @@ from __future__ import annotations
 from typing import Any
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from metronix.api.dependencies import get_memory_service
 from metronix.core.config import Settings
 
@@ -156,6 +158,7 @@ class TestGetMemoryServiceWiring:
             # FreshnessStore constructor called exactly once
             assert _freshness.call_count == 1
 
+    @pytest.mark.usefixtures("workspace_registry")
     def test_star_token_query_param_scopes_qdrant_store(self) -> None:
         """A '*' token with ?workspace_id constructs the Qdrant store for that ws."""
         request = _make_request(workspace_id="default-ws")
