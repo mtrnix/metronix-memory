@@ -698,7 +698,6 @@ resolve_agent_connection() {
   # Prefer the personal per-agent key minted by scripts/provision_agent.sh: the
   # shared METRONIX_MCP_API_KEY opens /mcp but memory tools reject it (#540).
   H_KEY="$(get_env METRONIX_AGENT_KEY)"
-  [[ -n "$H_KEY" ]] || H_KEY="$(get_env METRONIX_MCP_API_KEY)"
   H_WS="$(get_env DEFAULT_WORKSPACE_ID)"; H_WS="${H_WS:-MTRNIX}"
   H_URL="${METRONIX_URL:-http://localhost:8000/mcp}"
   H_AGENT="$(resolve_agent_id "$config" "$claude_config" "$codex_config")"
@@ -706,6 +705,20 @@ resolve_agent_connection() {
   # Code/Codex config is later reset — keeping the agent's memories under one
   # stable id.
   [[ -f "$ENV_FILE" ]] && set_env METRONIX_AGENT_ID "$H_AGENT"
+  if [[ -z "$H_KEY" ]]; then
+    if [[ "$(get_env AUTH_ENABLED)" == true ]]; then
+      if [[ -x "$REPO_ROOT/scripts/provision_agent.sh" ]] && \
+         METRONIX_MASK_SECRETS=1 METRONIX_API_URL="http://localhost:$API_PORT" \
+         "$REPO_ROOT/scripts/provision_agent.sh" --agent-id "$H_AGENT" >&2; then
+        H_KEY="$(get_env METRONIX_AGENT_KEY)"
+      else
+        warn "Personal agent key unavailable. Run scripts/provision_agent.sh after the API is ready."
+      fi
+    else
+      # Legacy standalone development configuration only.
+      H_KEY="$(get_env METRONIX_MCP_API_KEY)"
+    fi
+  fi
   AGENT_CONN_RESOLVED=1
 }
 
@@ -721,7 +734,7 @@ connect_hermes() {
   local prompt_dir="./metronix-hermes-setup"
 
   if [[ -z "$H_KEY" ]]; then
-    warn "No METRONIX_MCP_API_KEY in .env — cannot wire an agent without it."
+    warn "No usable MCP credential in .env — cannot wire an agent without it."
     write_hermes_prompt_dir "$prompt_dir"; return 0
   fi
   if [[ ! -f "$config" && ! -d "$hermes_dir" ]]; then
@@ -879,7 +892,7 @@ connect_claude_code() {
   local prompt_dir="./metronix-claude-code-setup"
 
   if [[ -z "$H_KEY" ]]; then
-    warn "No METRONIX_MCP_API_KEY in .env — cannot wire an agent without it."
+    warn "No usable MCP credential in .env — cannot wire an agent without it."
     write_claude_prompt_dir "$prompt_dir"; return 0
   fi
   if ! claude_code_present; then
@@ -970,7 +983,7 @@ connect_codex() {
   local prompt_dir="./metronix-codex-setup"
 
   if [[ -z "$H_KEY" ]]; then
-    warn "No METRONIX_MCP_API_KEY in .env — cannot wire an agent without it."
+    warn "No usable MCP credential in .env — cannot wire an agent without it."
     write_codex_prompt_dir "$prompt_dir"; return 0
   fi
   if ! codex_present; then
@@ -1107,7 +1120,7 @@ connect_openclaw() {
   local prompt_dir="./metronix-openclaw-setup"
 
   if [[ -z "$H_KEY" ]]; then
-    warn "No METRONIX_MCP_API_KEY in .env — cannot wire an agent without it."
+    warn "No usable MCP credential in .env — cannot wire an agent without it."
     write_generic_prompt_dir "$prompt_dir"; return 0
   fi
   if ! openclaw_found; then
@@ -1181,7 +1194,7 @@ connect_agent() {
   info ""
   info "Connect an agent. Every MCP client needs the same four values:"
   info "  MCP URL      : $H_URL"
-  info "  API key      : ${H_KEY:-<missing - set METRONIX_MCP_API_KEY in .env>}"
+  info "  API key      : ${H_KEY:-<missing - run scripts/provision_agent.sh>}"
   info "  Agent id     : $H_AGENT"
   info "  Workspace id : $H_WS"
   info ""
@@ -1234,6 +1247,9 @@ example_val() {
 # when its password is NOT recoverable) so the two predicates can't drift apart.
 is_recoverable_secret() {
   local key="$1" prev="$2"
+  if [[ "$key" == METRONIX_SECRET_KEY ]]; then
+    [[ "$prev" != "change-me-in-production" && "$prev" != "develop-secret-key-change-in-prod" ]] || return 1
+  fi
   [[ -n "$prev" && "$prev" != "$(example_val "$key")" ]]
 }
 
@@ -1264,9 +1280,13 @@ backfill_env_secrets() {
   local k prev val
   # AUTH_PASSWORD only seeds the admin into an EMPTY users table, so filling a blank
   # one is safe: older installs never seeded an admin, and they get one now.
-  for k in POSTGRES_PASSWORD NEO4J_PASSWORD METRONIX_MCP_API_KEY FERNET_KEY AUTH_PASSWORD; do
+  for k in POSTGRES_PASSWORD NEO4J_PASSWORD METRONIX_MCP_API_KEY FERNET_KEY AUTH_PASSWORD METRONIX_SECRET_KEY; do
     prev="$(get_env "$k")"
-    [[ -n "$prev" ]] && continue
+    if [[ "$k" == METRONIX_SECRET_KEY ]]; then
+      is_recoverable_secret "$k" "$prev" && continue
+    elif [[ -n "$prev" ]]; then
+      continue
+    fi
     if [[ "$k" == FERNET_KEY ]]; then val="$(gen_fernet)"; else val="$(gen_secret)"; fi
     if [[ -z "$val" ]]; then
       err "Could not generate a value for $k (need openssl or a readable /dev/urandom). Aborting before launch."
@@ -1275,11 +1295,13 @@ backfill_env_secrets() {
     set_env "$k" "$val"
     ok "Generated missing $k"
   done
+  set_env AUTH_ENABLED true
 }
 
 configure() {
   if [[ -f "$ENV_FILE" && "$RECONFIGURE" == false ]]; then
     ok ".env already exists — reusing it (use --reconfigure to redo)"
+    backfill_env_secrets
     return 0
   fi
 
@@ -1469,6 +1491,7 @@ configure() {
   set_env FERNET_KEY "$val_fernet"
   set_env METRONIX_SECRET_KEY "$val_secret"
   set_env AUTH_PASSWORD "$val_auth"
+  set_env AUTH_ENABLED true
 
   # Remove NEO4J_AUTH if it is empty — an empty string overrides docker-compose's
   # default of "neo4j/<password>", causing Neo4j to reject the initial credentials.

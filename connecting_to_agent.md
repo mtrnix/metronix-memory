@@ -1,11 +1,10 @@
 # Connecting an Agent
 
-> **Which key:** in the local setup (`AUTH_ENABLED=false`), use a personal per-agent `mtk_`
+> **Which key:** in the default authenticated setup, use a personal per-agent `mtk_`
 > key, `METRONIX_AGENT_KEY` in `.env`.
 > `scripts/quickstart.sh` issues it and prints ready-to-paste configs for Claude Desktop,
 > Cursor and VS Code; `scripts/provision_agent.sh` issues one for an existing install.
-> The shared `METRONIX_MCP_API_KEY` opens `/mcp` but every `metronix_memory_*` tool returns
-> `AUTH_REQUIRED` with it. For a hosted deployment with `AUTH_ENABLED=true`, put a user JWT
+> The legacy shared `METRONIX_MCP_API_KEY` is not accepted. A user JWT can also be used
 > in the same Bearer header.
 
 Metronix exposes an MCP server at `/mcp`. Connecting an agent does two things: it registers

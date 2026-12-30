@@ -93,11 +93,7 @@ class _FakeUserStore:
 
 class TestLogin:
     @patch("metronix.api.routes.auth.verify_password", return_value=True)
-    @patch("metronix.api.routes.auth.get_settings")
-    def test_login_success(
-        self, mock_settings, mock_verify, client: TestClient, settings: Settings
-    ) -> None:
-        mock_settings.return_value = settings
+    def test_login_success(self, mock_verify, client: TestClient) -> None:
         client.app.state.user_store = _FakeUserStore()
         r = client.post(
             "/api/v1/auth/login",
@@ -110,11 +106,7 @@ class TestLogin:
         assert body["role"] == "admin"
 
     @patch("metronix.api.routes.auth.verify_password", return_value=False)
-    @patch("metronix.api.routes.auth.get_settings")
-    def test_login_wrong_password(
-        self, mock_settings, mock_verify, client: TestClient, settings: Settings
-    ) -> None:
-        mock_settings.return_value = settings
+    def test_login_wrong_password(self, mock_verify, client: TestClient) -> None:
         client.app.state.user_store = _FakeUserStore()
         r = client.post(
             "/api/v1/auth/login",
@@ -123,11 +115,7 @@ class TestLogin:
         assert r.status_code == 401
         assert "Invalid email or password" in r.json()["detail"]
 
-    @patch("metronix.api.routes.auth.get_settings")
-    def test_login_unknown_email(
-        self, mock_settings, client: TestClient, settings: Settings
-    ) -> None:
-        mock_settings.return_value = settings
+    def test_login_unknown_email(self, client: TestClient) -> None:
         client.app.state.user_store = _FakeUserStore()
         r = client.post(
             "/api/v1/auth/login",
@@ -198,15 +186,11 @@ class TestMiddlewareEnabled:
         assert r.status_code == 200
 
     @patch("metronix.api.routes.auth.verify_password", return_value=True)
-    @patch("metronix.api.routes.auth.get_settings")
     def test_login_open_when_auth_enabled(
         self,
-        mock_settings,
         mock_verify,
         client_auth: TestClient,
-        settings_auth_on: Settings,
     ) -> None:
-        mock_settings.return_value = settings_auth_on
         client_auth.app.state.user_store = _FakeUserStore()
         r = client_auth.post(
             "/api/v1/auth/login",
@@ -271,3 +255,46 @@ class TestMcpAuth:
     def test_mcp_accepts_valid_jwt_when_auth_enabled(self, client_auth: TestClient) -> None:
         response = client_auth.post("/mcp", headers={"Authorization": f"Bearer {_make_token()}"})
         assert response.status_code != 401
+
+
+def test_default_install_rejects_anonymous_admin_requests(monkeypatch) -> None:
+    monkeypatch.delenv("AUTH_ENABLED", raising=False)
+    settings = Settings(_env_file=None, METRONIX_SECRET_KEY="test-secret")
+    assert settings.auth_enabled is True
+    client = TestClient(create_app(settings))
+    assert client.get("/health").status_code == 200
+    assert client.get("/api/v1/auth/me").status_code == 401
+    assert client.get("/api/v1/users").status_code == 401
+    assert client.get("/api/v1/connections/").status_code == 401
+    assert client.get("/api/v1/connections/conn_001/reveal-secrets/").status_code == 401
+    assert (
+        client.get(
+            "/api/v1/auth/me", headers={"Authorization": f"Bearer {_make_token()}"}
+        ).status_code
+        == 200
+    )
+
+
+@pytest.mark.parametrize(
+    "secret", ["", "change-me-in-production", "develop-secret-key-change-in-prod"]
+)
+def test_public_signing_keys_rejected(secret: str) -> None:
+    import jwt
+
+    settings = Settings(AUTH_ENABLED=True, METRONIX_SECRET_KEY=secret)
+    client = TestClient(create_app(settings))
+    token = jwt.encode(
+        {"sub": "fake-admin", "role": "admin", "workspace_ids": ["*"]},
+        secret or "change-me-in-production",
+        algorithm="HS256",
+    )
+    assert (
+        client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"}).status_code
+        == 401
+    )
+    assert (
+        client.post(
+            "/api/v1/auth/login", json={"email": "admin@metronix.local", "password": "test"}
+        ).status_code
+        == 503
+    )

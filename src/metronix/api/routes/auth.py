@@ -6,9 +6,9 @@ import structlog
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
 
-from metronix.auth.jwt import create_token
+from metronix.auth.jwt import create_token, require_signing_key
 from metronix.auth.passwords import verify_password
-from metronix.core.config import get_settings
+from metronix.core.exceptions import AuthenticationError
 
 logger = structlog.get_logger()
 
@@ -31,7 +31,11 @@ class LoginResponse(BaseModel):
 @router.post("/auth/login", response_model=LoginResponse)
 async def login(req: LoginRequest, request: Request) -> LoginResponse:
     """Authenticate with email + password against the user store."""
-    settings = get_settings()
+    settings = request.app.state.settings
+    try:
+        require_signing_key(settings.secret_key)
+    except AuthenticationError as exc:
+        raise HTTPException(status_code=503, detail="JWT signing key not configured") from exc
 
     user_store = getattr(request.app.state, "user_store", None)
     if not user_store:

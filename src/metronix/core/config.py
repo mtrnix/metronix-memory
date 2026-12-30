@@ -26,11 +26,11 @@ class Settings(BaseSettings):
     host: str = Field("0.0.0.0", alias="METRONIX_HOST")
     port: int = Field(8000, alias="METRONIX_PORT")
     log_level: str = Field("INFO", alias="METRONIX_LOG_LEVEL")
-    secret_key: str = Field("change-me-in-production", alias="METRONIX_SECRET_KEY")
+    secret_key: str = Field("", alias="METRONIX_SECRET_KEY")
     cors_origins: str = Field("*", alias="CORS_ORIGINS")
 
     # --- Auth ---
-    auth_enabled: bool = Field(default=False, alias="AUTH_ENABLED")
+    auth_enabled: bool = Field(default=True, alias="AUTH_ENABLED")
     auth_password: str = Field(default="", alias="AUTH_PASSWORD")
 
     # --- OpenAI-compatible API (for Open WebUI integration) ---

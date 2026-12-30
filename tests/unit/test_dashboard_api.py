@@ -10,6 +10,7 @@ from fastapi.testclient import TestClient
 
 from metronix.api.app import create_app
 from metronix.api.routes.dashboard.overview import get_valid_workspace
+from metronix.core.config import Settings
 from metronix.workspaces.models import Workspace
 
 
@@ -22,7 +23,7 @@ def mock_workspace():
 @pytest.fixture
 def client(mock_workspace):
     """Create test client with mocked workspace dependency."""
-    app = create_app()
+    app = create_app(Settings(AUTH_ENABLED=False))
 
     # Override workspace dependency for all tests
     app.dependency_overrides[get_valid_workspace] = lambda: mock_workspace
@@ -36,7 +37,7 @@ def client(mock_workspace):
 @pytest.fixture
 def client_no_override():
     """Create test client without workspace override for testing 404/422 cases."""
-    app = create_app()
+    app = create_app(Settings(AUTH_ENABLED=False))
     return TestClient(app)
 
 

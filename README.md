@@ -300,7 +300,7 @@ No. Metronix is a server-side backend. Run it on a machine with enough RAM, and 
 Use the [native provider](https://github.com/mtrnix/hermes-memory-metronix) for automatic prefetch/write-through; use MCP for explicit knowledge-base tools. They complement each other — see [Hermes MCP guide](docs/integrations/hermes-agent.md).
 
 **How does MCP authentication work?**  
-Local/self-hosted installs use `AUTH_ENABLED=false` and a personal per-agent `mtk_` key (`METRONIX_AGENT_KEY`, issued by `scripts/quickstart.sh`); the shared `METRONIX_MCP_API_KEY` opens `/mcp` but not the memory tools. Hosted deployments with `AUTH_ENABLED=true` require a user JWT instead — see [install.md](install.md) and [connecting_to_agent.md](connecting_to_agent.md).
+Default self-hosted installs require authentication and use a personal per-agent `mtk_` key (`METRONIX_AGENT_KEY`, issued by `scripts/quickstart.sh`); a user JWT is also accepted. The legacy shared `METRONIX_MCP_API_KEY` is not accepted in authenticated mode — see [install.md](install.md) and [connecting_to_agent.md](connecting_to_agent.md).
 
 **How do I verify memory actually works?**  
 Store a distinctive record, then search via REST or `metronix_memory_search`. Do not rely only on asking an LLM “do you remember X?” — see [install.md](install.md) verify steps and [connecting_to_agent.md](connecting_to_agent.md).

@@ -153,6 +153,8 @@ services:
     env_file: .env
     environment:
       PYTHONUNBUFFERED: "1"
+      # Do not inherit AUTH_ENABLED=false from older installer-generated .env files.
+      AUTH_ENABLED: "true"
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metronix_dev}
       NEO4J_USER: neo4j
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:-metronix_dev}
