@@ -1461,10 +1461,8 @@ configure() {
   # empty string, and set_env would happily write "KEY=" and return 0. So we
   # compute the values, then explicitly refuse to proceed if any came out blank
   # (e.g. neither openssl nor /dev/urandom produced output).
-  # METRONIX_SECRET_KEY signs JWTs (used when AUTH_ENABLED=true). It ships with a
-  # publicly-known placeholder ("develop-secret-key-change-in-prod"), so rotate it
-  # to a random value on a fresh install. resolve_secret keeps a real user value
-  # (anything other than blank or the shipped placeholder) untouched.
+  # METRONIX_SECRET_KEY signs JWTs. Generate a unique value on fresh installs
+  # and rotate any previously shipped public placeholder; preserve real keys.
   local val_pg val_neo val_mcp val_fernet val_secret val_auth
   val_pg="$(resolve_secret POSTGRES_PASSWORD "$prev_pg" "$(gen_secret)")"
   val_neo="$(resolve_secret NEO4J_PASSWORD "$prev_neo" "$(gen_secret)")"
@@ -1669,10 +1667,16 @@ diagnose_state() {
     fi
     # Check for missing required secrets (blank POSTGRES_PASSWORD etc.)
     local k v
-    for k in POSTGRES_PASSWORD NEO4J_PASSWORD METRONIX_MCP_API_KEY FERNET_KEY; do
+    for k in POSTGRES_PASSWORD NEO4J_PASSWORD METRONIX_MCP_API_KEY FERNET_KEY AUTH_PASSWORD; do
       v="$(grep -E "^${k}=" "$ENV_FILE" 2>/dev/null | head -1 | cut -d= -f2- || true)"
       if [[ -z "$v" ]]; then env_issues+="${k} is blank; "; fi
     done
+    if [[ "$(get_env AUTH_ENABLED)" != true ]]; then
+      env_issues+="AUTH_ENABLED must be true; "
+    fi
+    if ! is_recoverable_secret METRONIX_SECRET_KEY "$(get_env METRONIX_SECRET_KEY)"; then
+      env_issues+="METRONIX_SECRET_KEY is missing or a shipped placeholder; "
+    fi
     if [[ -z "$env_issues" ]]; then
       ok ".env exists  ($ENV_FILE)"
     else
@@ -1744,8 +1748,8 @@ resume_menu() {
 
   # In -y / non-interactive mode, pick the most reasonable action automatically.
   if [[ "$ASSUME_YES" == true ]]; then
-    if [[ "$DIAG_API_OK" == yes ]]; then RESUME_ACTION="exit"; return; fi
     if [[ "$DIAG_ENV" == yes && -n "$DIAG_ENV_ISSUES" ]]; then RESUME_ACTION="fixenv"; return; fi
+    if [[ "$DIAG_API_OK" == yes ]]; then RESUME_ACTION="exit"; return; fi
     if [[ "$DIAG_ANY_EXIST" == yes ]]; then RESUME_ACTION="rebuild"; return; fi
     if [[ "$DIAG_ENV" == yes ]]; then RESUME_ACTION="start"; return; fi
     RESUME_ACTION="reconfigure"; return
