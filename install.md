@@ -1,7 +1,8 @@
 # Installing Metronix Memory
 
-> **Authentication:** The default Docker deployment requires authentication for REST and MCP.
-> Use a personal `mtk_` API key or user JWT; the legacy shared MCP key is ignored.
+> **Authentication:** The default Docker deployment requires authentication for REST and MCP
+> (`AUTH_ENABLED=true`). Use a personal `mtk_` API key or user JWT; the legacy shared MCP key
+> is ignored. `AUTH_ENABLED=false` is reserved for explicitly isolated, non-Docker development.
 
 This is the complete, by-hand installation guide for the Metronix Core backend. It takes
 you from an empty machine to a running stack you can verify with a health check.
