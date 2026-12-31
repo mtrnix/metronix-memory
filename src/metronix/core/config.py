@@ -108,6 +108,11 @@ class Settings(BaseSettings):
     memory_search_graph_weight: float = Field(0.3, alias="METRONIX_MEMORY_SEARCH_GRAPH_WEIGHT")
     memory_search_session_weight: float = Field(0.1, alias="METRONIX_MEMORY_SEARCH_SESSION_WEIGHT")
     memory_search_top_k_multiplier: int = Field(3, alias="METRONIX_MEMORY_SEARCH_TOP_K_MULTIPLIER")
+    # #453: blend the cosine similarity itself instead of its per-query min-max rescale.
+    # Off by default: changes ranking, needs benchmark validation first.
+    memory_search_absolute_dense_score: bool = Field(
+        False, alias="METRONIX_MEMORY_SEARCH_ABSOLUTE_DENSE_SCORE"
+    )
     # --- Memory health (MTRNIX-277) ---
     memory_stale_after_days: int = Field(30, alias="METRONIX_MEMORY_STALE_AFTER_DAYS")
     memory_duplicate_hamming_threshold: int = Field(
