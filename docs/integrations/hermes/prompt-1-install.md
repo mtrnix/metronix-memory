@@ -1,25 +1,22 @@
 # Metronix MCP — install as an MCP server
-Authentication mode: this generated prompt targets local `AUTH_ENABLED=false` and uses
-`METRONIX_MCP_API_KEY`. For hosted `AUTH_ENABLED=true`, use a user JWT in the Bearer header;
-the shared key is ignored.
+Credential: the default deployment requires authentication (`AUTH_ENABLED=true`), so the
+Bearer value below must be a personal API key (`mtk_…`) or a user JWT. The personal key is
+`METRONIX_AGENT_KEY` in the server `.env`; `scripts/provision_agent.sh` issues one. The
+parameter keeps its old name, `METRONIX_MCP_API_KEY`, but the legacy shared key stored under
+that name in `.env` is rejected with HTTP 401 (it works only with isolated
+`AUTH_ENABLED=false` development).
 
-> **`metronix_memory_*` needs a different credential than the header below.**
-> `METRONIX_MCP_API_KEY` authenticates the MCP transport only — it resolves no principal,
-> so memory tools reject it with `AUTH_REQUIRED`. Prompt 2 checks this before writing
-> anything and tells you how to recover if it fails; you do not need to fix it now. For
-> reference: a personal API key (`mtk_…`) or a user JWT is what memory needs. Locally
-> (`AUTH_ENABLED=false`), `POST /api/v1/users` with `{"email":"...", "password":"...",
-> "role":"admin"}` returns one (`api_key` in the response) with no login required. Hosted
-> (`AUTH_ENABLED=true`), log in as the seeded administrator via `/api/v1/auth/login` for a
-> JWT, or have an admin issue a personal key via `POST /api/v1/users/{user_id}/api-keys`
-> (`raw_key` in the response — that endpoint does NOT use the `api_key` field name from
-> the local path above).
+> **`metronix_memory_*` uses the same credential.** A personal API key or a user JWT covers
+> both the MCP transport and memory; the legacy shared key never authorizes memory tools
+> (`AUTH_REQUIRED`). Prompt 2 checks this before writing anything. Without shell access to
+> the server, have an admin issue a personal key via `POST /api/v1/users/{user_id}/api-keys`
+> (`raw_key` in the response), or log in via `/api/v1/auth/login` for a JWT.
 > The administrator account and its password (`AUTH_PASSWORD`) are seeded per the main
 > README — never delete existing data to reset it.
 
 You are a Hermes Agent instance. Run this ONCE per deployment.
-If `mcp_servers.metronix` already exists in your config with the correct URL,
-just verify it and report — do not create a duplicate.
+If `mcp_servers.metronix` already exists in your config, do not create a duplicate:
+check its URL and `Authorization` header against step 1 and repair only what differs.
 
 ## Parameters
 - METRONIX_URL = {{METRONIX_URL}}
@@ -34,9 +31,10 @@ user for it before doing anything else — never guess. Show these hints:
 - METRONIX_URL — Metronix MCP endpoint URL: server URL + /mcp. If Hermes runs in
   WSL2/Docker and Metronix is on the Windows host, use host.docker.internal
   instead of localhost. Example: http://host.docker.internal:8000/mcp
-- METRONIX_MCP_API_KEY — Bearer token for /mcp (server env var METRONIX_MCP_API_KEY; /mcp
-  returns HTTP 401 without it; ask the Metronix admin if you don't have it).
-  Example: the token from the Metronix deployment's .env
+- METRONIX_MCP_API_KEY — personal Bearer key for /mcp (server env var METRONIX_AGENT_KEY,
+  starts with mtk_; run scripts/provision_agent.sh or ask the Metronix admin if you don't
+  have it). Do NOT take the legacy METRONIX_MCP_API_KEY value from .env: /mcp returns
+  HTTP 401 for it.
 - AGENT_UUID — any stable unique id for this agent, provided by the user; the user
   can simply make one up, or create it via POST /api/v1/agents / the UI. You do NOT
   create it. Example: a3c98413c3684a0992ac0e007b93f410
@@ -50,8 +48,10 @@ wait; never self-register.
 Wait for the user's answers and fill them in before continuing.
 
 ## 1. Register Metronix as an MCP server
-Read `~/.hermes/config.yaml`. If section `mcp_servers.metronix` is missing or has
-the wrong URL, edit the file and ensure it contains:
+Read `~/.hermes/config.yaml`. If section `mcp_servers.metronix` is missing, has
+the wrong URL, or its `Authorization` value differs from the one below (after an upgrade
+it can still hold the rejected shared key), back up the file, edit it and ensure it
+contains the following. In an existing section keep its `X-Agent-Id` and any other settings:
 
     mcp_servers:
       metronix:
@@ -62,8 +62,8 @@ the wrong URL, edit the file and ensure it contains:
         timeout: 180
         connect_timeout: 60
 
-The `Authorization: Bearer` header is REQUIRED — the /mcp endpoint validates
-METRONIX_MCP_API_KEY; without it every request is rejected with HTTP 401.
+The `Authorization: Bearer` header is REQUIRED — the /mcp endpoint rejects every
+request without a valid personal key or user JWT with HTTP 401.
 The `X-Agent-Id` header is REQUIRED too — without it, server-side observability
 events for search and other no-agent_id-arg tools are dropped silently.
 

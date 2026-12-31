@@ -73,4 +73,27 @@ for connect in connect_hermes connect_claude_code connect_codex; do
     exit 1
   fi
 done
-echo "PASS: legacy agent credential warnings, current credentials and config preservation"
+
+# The warning points to Prompt 1, so that prompt has to replace a stale key in an
+# existing entry instead of stopping at "the URL is correct", and must not send
+# the agent to the shared key that the authenticated deployment rejects.
+REPO="$(dirname "$INSTALL")"
+for template in docs/integrations/hermes/prompt-1-install.md \
+                docs/integrations/claude-code/prompt-1-install.md \
+                docs/integrations/codex/prompt-1-install.md prompts.md; do
+  fill_template "$REPO/$template" "$sandbox/prompt.md"
+  # Compare on one line: the Markdown source is hard-wrapped.
+  prompt="$(tr -s '[:space:]' ' ' < "$sandbox/prompt.md")"
+  for expected in 'Bearer mtk_current' 'can still hold the rejected shared key' \
+                  'METRONIX_AGENT_KEY' 'Do NOT take the legacy METRONIX_MCP_API_KEY value from .env'; do
+    if ! grep -qF "$expected" <<< "$prompt"; then
+      echo "FAIL: $template lacks: $expected" >&2
+      exit 1
+    fi
+  done
+  if grep -qF 'with the correct URL, just verify it' <<< "$prompt"; then
+    echo "FAIL: $template keeps an existing entry without checking its key" >&2
+    exit 1
+  fi
+done
+echo "PASS: legacy agent credential warnings, current credentials, config preservation and Prompt 1 repair"

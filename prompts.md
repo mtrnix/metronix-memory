@@ -1,8 +1,10 @@
 # Agent Setup Prompts
 
-> **Authentication mode:** Installer-filled prompts target local `AUTH_ENABLED=false` and
-> use `METRONIX_MCP_API_KEY`. For hosted `AUTH_ENABLED=true`, replace that credential with
-> a user JWT in the Bearer header; the shared key is ignored.
+> **Credential:** The default deployment requires authentication (`AUTH_ENABLED=true`), so the
+> Bearer value must be a personal API key (`METRONIX_AGENT_KEY` in `.env`, issued by
+> `scripts/provision_agent.sh`) or a user JWT. The prompts keep the old parameter name
+> `METRONIX_MCP_API_KEY`, but the legacy shared key stored under that name in `.env` is
+> rejected with HTTP 401.
 
 This page collects every prompt used to connect an agent to Metronix over MCP. Paste them
 into your agent or LLM client, in order. Each prompt is self-contained — it asks you for any
@@ -19,7 +21,7 @@ or let the agent ask you for them.
 | Value | Example | Where to get it |
 |---|---|---|
 | `METRONIX_URL` | `http://localhost:8000/mcp` | MCP endpoint (default on host). **`metronix-full-api`** container / `metronix-core:8000` + `/mcp`. Use your public HTTPS URL in production. |
-| `METRONIX_MCP_API_KEY` | token from `.env` | `METRONIX_MCP_API_KEY` in the server `.env`. Sent as `Authorization: Bearer ...`; `/mcp` returns 401 without it. |
+| `METRONIX_MCP_API_KEY` | `mtk_...` from `.env` | Personal key: `METRONIX_AGENT_KEY` in the server `.env`, issued by `scripts/provision_agent.sh`. Sent as `Authorization: Bearer ...`; `/mcp` returns 401 without it, and for the legacy shared key. |
 | `AGENT_UUID` | `my-agent-001` | Stable id for this agent: `X-Agent-Id` on MCP + `agent_id` in memory tools. Must match the agent UUID in **Metronix Console** (corporate version) when linking a runtime. From `POST /api/v1/agents`, the UI, or any stable id of 1–64 chars from `A–Z a–z 0–9 . _ -` (UUID or slug). |
 | `DEFAULT_WORKSPACE_ID` | `MTRNIX` | The Workspaces UI, or `GET /api/v1/workspaces`. Defaults to `MTRNIX`. |
 
@@ -56,8 +58,11 @@ Gives the agent Metronix's knowledge search (RAG) and memory tools. After this, 
 
 ```text
 You are configuring this agent to use Metronix Core over MCP. Run this once.
-If a working Metronix MCP server is already configured, verify it and report the
-result instead of creating a duplicate entry.
+If a Metronix MCP server is already configured, do not create a duplicate entry: compare
+its URL and Authorization header with the values below. If they match, verify it and report
+the result. If the Authorization value differs (after an upgrade it can still hold the
+rejected shared key), back up the config and replace only that value, keeping the existing
+X-Agent-Id and any other settings.
 
 Parameters:
 - METRONIX_URL          = {{METRONIX_URL}}
@@ -71,8 +76,9 @@ for it before doing anything else — never guess. Show these hints:
 - METRONIX_URL: Metronix MCP endpoint, default value http://localhost:8000/mcp (default on
   the host; same **`metronix-full-api`** container / `metronix-core:8000` + `/mcp`). Use your
   public HTTPS URL in production.
-- METRONIX_MCP_API_KEY: token from the Metronix .env (METRONIX_MCP_API_KEY);
-  the /mcp endpoint returns HTTP 401 without it.
+- METRONIX_MCP_API_KEY: personal key from the Metronix .env (METRONIX_AGENT_KEY, starts
+  with mtk_; run scripts/provision_agent.sh if it is missing). Do NOT take the legacy
+  METRONIX_MCP_API_KEY value from .env: the /mcp endpoint returns HTTP 401 for it.
 - AGENT_UUID: stable unique id for this agent — used as X-Agent-Id on MCP and agent_id in
   memory tools so Metronix attributes requests to the right agent; must match the agent UUID
   in Metronix Console (corporate version) when linking a runtime there. The user can provide
@@ -96,7 +102,7 @@ the user's job, done out of band.
    - Timeout: 180 seconds
    - Connect timeout: 60 seconds
    The Authorization header is required (the /mcp endpoint rejects requests without
-   the configured METRONIX_MCP_API_KEY). The X-Agent-Id header is required for
+   a valid personal key or user JWT). The X-Agent-Id header is required for
    agent-scoped memory and observability; use the same AGENT_UUID in memory tool
    arguments.
 
