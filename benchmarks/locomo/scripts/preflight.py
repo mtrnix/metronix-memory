@@ -47,7 +47,7 @@ def main() -> int:
     except ValueError as exc:
         print(f"ERROR: dataset validation failed: {exc}")
         return 1
-    rest = MetronixRestClient(api_url=config.metronix_api_url)
+    rest = MetronixRestClient(api_url=config.metronix_api_url, api_key=config.metronix_mcp_api_key)
     try:
         print(f"  Metronix: {rest.health().get('status', 'healthy')}")
         if args.ensure_workspace:

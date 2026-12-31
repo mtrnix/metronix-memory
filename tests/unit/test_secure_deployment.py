@@ -16,11 +16,13 @@ class TestSecureDeployment(unittest.TestCase):
     def test_docker_image_requires_auth_independently_of_compose(self):
         dockerfile = (ROOT / "Dockerfile").read_text()
         self.assertIn("METRONIX_REQUIRE_AUTH=true", dockerfile)
-        with patch.dict(
-            os.environ, {"AUTH_ENABLED": "false", "METRONIX_REQUIRE_AUTH": "true"}, clear=True
+        with (
+            patch.dict(
+                os.environ, {"AUTH_ENABLED": "false", "METRONIX_REQUIRE_AUTH": "true"}, clear=True
+            ),
+            self.assertRaisesRegex(RuntimeError, "AUTH_ENABLED=false"),
         ):
-            with self.assertRaisesRegex(RuntimeError, "AUTH_ENABLED=false"):
-                Settings(_env_file=None).validate_auth_deployment()
+            Settings(_env_file=None).validate_auth_deployment()
 
     def test_authenticated_docker_and_explicit_local_development_can_start(self):
         for env in (

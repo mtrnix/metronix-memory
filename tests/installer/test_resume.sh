@@ -42,7 +42,7 @@ chk "env issues include NEO4J_AUTH" "$(printf '%s' "$LAST_OUT" | grep -c 'NEO4J_
 chk "DIAG_ENV=yes" "$(printf '%s' "$LAST_OUT" | grep -oE 'ENV=[^|]*')" "ENV=yes"
 
 echo "Case R3: .env healthy — all secrets set, no empty NEO4J_AUTH"
-run_diag $'NEO4J_PASSWORD=secret123\nMETRONIX_MCP_API_KEY=k\nPOSTGRES_PASSWORD=p\nFERNET_KEY=f\nAUTH_ENABLED=true\nAUTH_PASSWORD=private-password\nMETRONIX_SECRET_KEY=private-signing-key\n' 'return 1'
+run_diag $'NEO4J_PASSWORD=secret123\nMETRONIX_MCP_API_KEY=k\nPOSTGRES_PASSWORD=p\nFERNET_KEY=f\nAUTH_ENABLED=true\nAUTH_PASSWORD=private-password\nMETRONIX_SECRET_KEY=private-signing-key\nMETRONIX_OPENAI_COMPAT_KEY=private-openai-key\n' 'return 1'
 chk "no env issues" "$(printf '%s' "$LAST_OUT" | grep -oE 'ISSUES=[^|]*')" "ISSUES="
 
 echo "Case R4: .env with blank POSTGRES_PASSWORD detects issue"
@@ -482,7 +482,7 @@ COMPOSE_FILE=docker-compose.yml
 ENV_FILE="DIR_PLACEHOLDER/.env"
 docker() { if [[ "$1 $2" == "volume ls" ]]; then printf '%s\n' metronix-memory_full_neo4j_data metronix-memory_full_pg_data; return 0; fi; return 1; }
 example_val() { return 0; }
-printf 'NEO4J_PASSWORD=realneo\nPOSTGRES_PASSWORD=realpg\nMETRONIX_MCP_API_KEY=\nFERNET_KEY=f\nAUTH_ENABLED=false\nAUTH_PASSWORD=existing-admin-password\nMETRONIX_SECRET_KEY=change-me-in-production\n' > "$ENV_FILE"
+printf 'NEO4J_PASSWORD=realneo\nPOSTGRES_PASSWORD=realpg\nMETRONIX_MCP_API_KEY=\nFERNET_KEY=f\nAUTH_ENABLED=false\nAUTH_PASSWORD=existing-admin-password\nMETRONIX_SECRET_KEY=change-me-in-production\nMETRONIX_OPENAI_COMPAT_KEY=metronix-test-key\n' > "$ENV_FILE"
 export C_OK="" C_WARN="" C_ERR="" C_RST=""
 backfill_env_secrets
 echo "BACKFILLED"
@@ -497,6 +497,8 @@ chk "legacy auth enabled" "$(grep '^AUTH_ENABLED=' "$dir25/.env" | cut -d= -f2-)
 chk "existing admin password preserved" "$(grep '^AUTH_PASSWORD=' "$dir25/.env" | cut -d= -f2-)" "existing-admin-password"
 rotated="$(grep '^METRONIX_SECRET_KEY=' "$dir25/.env" | cut -d= -f2-)"
 chk "public JWT key rotated" "$([[ -n "$rotated" && "$rotated" != change-me-in-production ]] && echo yes || echo no)" "yes"
+rotated_openai="$(grep '^METRONIX_OPENAI_COMPAT_KEY=' "$dir25/.env" | cut -d= -f2-)"
+chk "public OpenAI key rotated" "$([[ -n "$rotated_openai" && "$rotated_openai" != metronix-test-key ]] && echo yes || echo no)" "yes"
 rm -rf "$dir25"
 
 echo "Case R26: resolve_volume_name ignores volumes from a DIFFERENT Compose project"

@@ -26,18 +26,11 @@ Prerequisites:
         "llama-index-tools-mcp>=0.5,<0.6" \\
         "llama-index-llms-openai-like>=0.7,<0.8"
 
-    Get a PERSONAL API key (mtk_...), not the shared METRONIX_MCP_API_KEY -- the
-    shared key authenticates the MCP transport but never binds a principal, and
-    the metronix_memory_* tools reject it with AUTH_REQUIRED (metronix_search_fast
-    works with either). Locally (AUTH_ENABLED=false) any caller is trusted as
-    admin, so no login step is needed:
-        curl -X POST http://localhost:8000/api/v1/users \\
-          -H "Content-Type: application/json" \\
-          -d '{"email":"llamaindex-demo@example.com",
-               "password":"<a-strong-password>","role":"admin"}'
-        # -> {"...", "api_key": "mtk_..."}
+    Get a personal API key (mtk_...) using scripts/provision_agent.sh or through
+    the authenticated Admin Console. The legacy shared key is not accepted by
+    the default Docker deployment and never authorizes agent memory.
     export METRONIX_MCP_TOKEN=mtk_...
-    export METRONIX_OPENAI_COMPAT_KEY=metronix-test-key   # matches .env
+    export METRONIX_OPENAI_COMPAT_KEY='<your-generated-key>'   # matches .env
 
     Seed a couple of KB documents so the retriever has something to return
     (see the "Verify" section of the guide for the exact commands).
@@ -64,7 +57,7 @@ from llama_index.tools.mcp import BasicMCPClient
 
 METRONIX_URL = os.environ.get("METRONIX_URL", "http://localhost:8000")
 METRONIX_MCP_TOKEN = os.environ.get("METRONIX_MCP_TOKEN", "")  # personal mtk_ key
-METRONIX_OPENAI_COMPAT_KEY = os.environ.get("METRONIX_OPENAI_COMPAT_KEY", "metronix-test-key")
+METRONIX_OPENAI_COMPAT_KEY = os.environ.get("METRONIX_OPENAI_COMPAT_KEY", "")
 AGENT_ID = "llamaindex-demo-agent"  # stable id, reused across retrieve and store
 WORKSPACE_ID = "MTRNIX"
 
@@ -264,6 +257,9 @@ def _verification_failures(node_count: int, memory_retrieved: bool) -> list[str]
 
 
 async def main() -> None:
+    if not METRONIX_OPENAI_COMPAT_KEY:
+        print("Set METRONIX_OPENAI_COMPAT_KEY to your generated key or personal API key.")
+        sys.exit(1)
     if not METRONIX_MCP_TOKEN:
         print("Set METRONIX_MCP_TOKEN to a PERSONAL api key (mtk_...) -- see the module")
         print("docstring. The shared METRONIX_MCP_API_KEY will not work for the memory")

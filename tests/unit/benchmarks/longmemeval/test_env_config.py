@@ -4,12 +4,14 @@ import os
 import sys
 from pathlib import Path
 
+import httpx
 import pytest
 
 BENCH_SCRIPTS = Path(__file__).resolve().parents[4] / "benchmarks" / "longmemeval" / "scripts"
 sys.path.insert(0, str(BENCH_SCRIPTS))
 
 from env_config import BenchConfig, _parse_env_file  # noqa: E402
+from metronix_client import MetronixRestClient  # noqa: E402
 
 
 def test_parse_env_file_ignores_comments_and_quotes(tmp_path: Path) -> None:
@@ -106,3 +108,35 @@ def test_load_dotenv_does_not_override_existing(
             os.environ[key] = value
 
     assert os.environ["LME_CHAT_API_KEY"] == "existing"
+
+
+def test_personal_benchmark_key_overrides_legacy_shared_key(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("METRONIX_MCP_API_KEY", "legacy")
+    monkeypatch.setenv("METRONIX_AGENT_KEY", "mtk_installer")
+    monkeypatch.delenv("METRONIX_MCP_TOKEN", raising=False)
+    assert BenchConfig.from_env(load_files=False).metronix_mcp_api_key == "mtk_installer"
+    monkeypatch.setenv("METRONIX_MCP_TOKEN", "mtk_benchmark")
+    assert BenchConfig.from_env(load_files=False).metronix_mcp_api_key == "mtk_benchmark"
+
+
+def test_workspace_preflight_sends_personal_key(monkeypatch: pytest.MonkeyPatch) -> None:
+    requests = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        if request.method == "GET":
+            return httpx.Response(200, json={"workspaces": []})
+        return httpx.Response(201, json={"workspace_id": "MABENCH"})
+
+    client_type = httpx.Client
+
+    def mock_client(**kwargs):
+        return client_type(transport=httpx.MockTransport(handler), **kwargs)
+
+    monkeypatch.setattr(httpx, "Client", mock_client)
+    rest = MetronixRestClient(api_url="http://localhost:8000", api_key="mtk_benchmark")
+    assert rest.ensure_workspace("MABENCH")
+    assert [request.method for request in requests] == ["GET", "POST"]
+    assert all(request.headers["Authorization"] == "Bearer mtk_benchmark" for request in requests)

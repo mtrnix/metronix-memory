@@ -155,12 +155,13 @@ bundled Ollama container automatically (see [§3e](#3e-bundled-ollama-embeddings
 | Scenario                         | What to set in `.env`                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------------------- |
 | **Agent memory (MCP)** — default | `AUTH_PASSWORD` + `METRONIX_SECRET_KEY` + `FERNET_KEY`                                                 |
-| **Open WebUI** ([§4](#4-launch)) | Authentication secrets + Fernet key **+** chat LLM ([§3c](#3c-optional-chat-llm-open-webui-or-answer-generation)) |
+| **Open WebUI** ([§4](#4-launch)) | Authentication secrets + Fernet key + unique `METRONIX_OPENAI_COMPAT_KEY` **+** chat LLM ([§3c](#3c-optional-chat-llm-open-webui-or-answer-generation)) |
 | **Metronix generates answers**   | Same as Open WebUI — custom chat endpoint                                             |
 
 
 > `./install.sh` copies `.env.example` and auto-generates `POSTGRES_PASSWORD`,
-> `NEO4J_PASSWORD`, `METRONIX_MCP_API_KEY`, `FERNET_KEY`, `AUTH_PASSWORD`, and `METRONIX_SECRET_KEY`. On a
+> `NEO4J_PASSWORD`, `METRONIX_MCP_API_KEY`, `FERNET_KEY`, `AUTH_PASSWORD`,
+> `METRONIX_SECRET_KEY`, and `METRONIX_OPENAI_COMPAT_KEY`. On a
 > manual install the DB passwords ship blank in `.env.example`; Docker Compose falls back to
 > `metronix_dev` for both Postgres and Neo4j unless you set them. Remove any empty
 > `NEO4J_AUTH=` line from `.env` — it breaks Neo4j startup (see
@@ -195,6 +196,13 @@ and recreate the containers with `docker compose up -d --build --force-recreate`
 (6380) must publish only on `127.0.0.1`, or not be published at all. Check
 `docker compose ps` to verify the bindings. The updated API image refuses to start
 with authentication disabled even when a legacy Compose file is retained.
+
+The installer rotates previously shipped OpenAI-compatible keys; existing clients must
+use the current `METRONIX_OPENAI_COMPAT_KEY` in .env (or a personal API key).
+Existing MCP clients must replace the shared `METRONIX_MCP_API_KEY` with a personal
+`METRONIX_AGENT_KEY` from .env. Run `scripts/provision_agent.sh` if needed, update the
+existing server's Authorization header without changing its X-Agent-Id, and restart
+the client.
 
 If the admin account already exists, use its actual password; changing
 `AUTH_PASSWORD` only seeds an empty user database.

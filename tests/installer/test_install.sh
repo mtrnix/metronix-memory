@@ -39,6 +39,7 @@ chk "LLM_PROVIDER=ollama" "$(envval LLM_PROVIDER)" "ollama"
 chk "OLLAMA_LLM_MODEL default kept" "$(envval OLLAMA_LLM_MODEL)" "qwen2.5:3b"
 chk "AUTH_ENABLED=true" "$(envval AUTH_ENABLED)" "true"
 chk "AUTH_PASSWORD generated" "$([[ -n "$(envval AUTH_PASSWORD)" ]] && echo yes || echo no)" "yes"
+chk "OpenAI key generated" "$([[ "$(envval METRONIX_OPENAI_COMPAT_KEY)" =~ ^[0-9a-f]{64}$ ]] && echo yes || echo no)" "yes"
 chk "REST auth token not created by installer" "$(envval METRONIX_AUTH_TOKEN)" ""
 chk "no leftover staging" "$(ls "$LAST_DIR"/.env.?????? 2>/dev/null | wc -l | tr -d ' ')" "0"
 
@@ -127,10 +128,17 @@ chk "SECRET_KEY non-empty" "$([[ -n "$(envval METRONIX_SECRET_KEY)" ]] && echo y
 chk "SECRET_KEY not the shipped placeholder" "$([[ "$(envval METRONIX_SECRET_KEY)" != "develop-secret-key-change-in-prod" ]] && echo yes || echo no)" "yes"
 
 echo "Case 12: a real (non-placeholder) METRONIX_SECRET_KEY survives --reconfigure"
-printf 'LLM_PROVIDER=ollama\nNEO4J_PASSWORD=p\nMETRONIX_MCP_API_KEY=K\nMETRONIX_SECRET_KEY=my-real-prod-secret\n' > "$LAST_DIR/.env"
+printf 'LLM_PROVIDER=ollama\nNEO4J_PASSWORD=p\nMETRONIX_MCP_API_KEY=K\nMETRONIX_SECRET_KEY=my-real-prod-secret\nMETRONIX_OPENAI_COMPAT_KEY=private-openai-key\n' > "$LAST_DIR/.env"
 ( cd "$LAST_DIR" && bash run.sh -y --reconfigure >/tmp/installer_test_out.txt 2>&1 ); LAST_RC=$?
 chk "exit zero" "$LAST_RC" "0"
 chk "SECRET_KEY preserved" "$(envval METRONIX_SECRET_KEY)" "my-real-prod-secret"
+chk "OpenAI key preserved" "$(envval METRONIX_OPENAI_COMPAT_KEY)" "private-openai-key"
+
+echo "Case 12b: reconfigure rotates the public OpenAI key"
+printf 'LLM_PROVIDER=ollama\nMETRONIX_OPENAI_COMPAT_KEY=metronix-test-key\n' > "$LAST_DIR/.env"
+( cd "$LAST_DIR" && bash run.sh -y --reconfigure >/tmp/installer_test_out.txt 2>&1 ); LAST_RC=$?
+chk "exit zero" "$LAST_RC" "0"
+chk "OpenAI public key rotated" "$([[ -n "$(envval METRONIX_OPENAI_COMPAT_KEY)" && "$(envval METRONIX_OPENAI_COMPAT_KEY)" != metronix-test-key ]] && echo yes || echo no)" "yes"
 
 echo "Case 13: full reset (--fresh-docker-reset) regenerates DB passwords, preserves other secrets"
 # The volume is gone after the reset, so reusing the old .env password would only

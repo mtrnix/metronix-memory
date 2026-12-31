@@ -238,7 +238,7 @@ services:
     environment:
       WEBUI_AUTH: "false"
       OPENAI_API_BASE_URL: "http://metronix-core:8000/v1"
-      OPENAI_API_KEY: "${METRONIX_OPENAI_COMPAT_KEY:-metronix}"
+      OPENAI_API_KEY: "${METRONIX_OPENAI_COMPAT_KEY:-}"
     depends_on:
       metronix-core:
         condition: service_healthy

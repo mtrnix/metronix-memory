@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+
+- Docker deployments now require authentication even when upgraded with retained configuration.
+  Existing installations must update Compose and recreate the containers; Qdrant and Redis
+  host ports are restricted to loopback by default.
+- Known public JWT and OpenAI-compatible key defaults are rejected; the installer generates
+  unique secrets and rotates old placeholders.
+
+### Changed
+
+- **Breaking:** MCP clients must use a personal API key or user JWT instead of the legacy
+  shared MCP key in the authenticated deployment. Update the existing Authorization header,
+  preserve the agent id, and restart the client. The installer warns when existing client
+  credentials differ or cannot be verified.
+- Benchmark workspace preflight uses the configured authenticated client credential.
+
 ## [v2026.11.08] - 2026-11-08
 
 ### Added

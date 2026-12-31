@@ -7,7 +7,7 @@ For integration patterns and routing guidance see [integrations/hermes-agent.md]
 
 **Endpoint:** `http://<host>:8000/mcp`  
 **Transport:** Streamable HTTP (MCP protocol)  
-**Hosted auth:** JWT bearer token (`Authorization: Bearer <jwt>`)
+**Authenticated mode (Docker default):** Personal API key (`Authorization: Bearer <mtk_...>`) or JWT bearer token (`Authorization: Bearer <jwt>`)
 
 ### Finding the MCP URL
 
@@ -98,9 +98,10 @@ async def main():
 
 ## Authentication
 
-When `AUTH_ENABLED=true`, `/mcp` requires `Authorization: Bearer <jwt>`. The server verifies
-the JWT and derives the user, role, and workspace grants from its claims. Absent, invalid, or
-expired credentials return **401** with `WWW-Authenticate: Bearer`.
+When `AUTH_ENABLED=true`, `/mcp` requires `Authorization: Bearer <jwt>` or a
+personal API key (`Authorization: Bearer <mtk_...>`). The server verifies the credential and
+derives the user, role, and workspace grants from the authenticated principal. Absent, invalid,
+or expired credentials return **401** with `WWW-Authenticate: Bearer`.
 
 `METRONIX_MCP_API_KEY` is development/bootstrap-only and is not accepted as a hosted-user
 credential. It is not a substitute for a user JWT when `AUTH_ENABLED=true`. Auth-disabled local
@@ -111,7 +112,7 @@ development and stdio retain their local configuration behavior.
 ## Workspace Isolation
 
 **Every tool accepts `workspace_id`.** In hosted mode, the requested workspace must be listed in
-the JWT's workspace grants. An ungranted workspace returns 403 before data access. If omitted,
+the authenticated principal's workspace grants. An ungranted workspace returns 403 before data access. If omitted,
 the server selects a granted workspace; a local auth-disabled or stdio client instead uses its
 configured default workspace. Always pass the intended workspace explicitly.
 

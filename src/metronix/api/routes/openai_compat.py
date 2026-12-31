@@ -48,6 +48,10 @@ async def verify_openai_compat_key(request: Request) -> None:
         raise HTTPException(status_code=401, detail="Missing API key")
 
     raw_key = auth[7:]
+    # Previously published defaults must never authenticate, even if retained
+    # in an old .env or Compose override. This also covers the proxy routes.
+    if not raw_key or raw_key in {"metronix-test-key", "metronix"}:
+        raise HTTPException(status_code=401, detail="Invalid API key")
     api_key_store = getattr(request.app.state, "api_key_store", None)
 
     if api_key_store is not None:

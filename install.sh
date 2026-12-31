@@ -424,8 +424,8 @@ write_generic_prompt_dir() {
     return 0
   fi
   if [[ -z "$H_KEY" ]]; then
-    warn "No METRONIX_MCP_API_KEY in .env — the prompts will have an empty Bearer token."
-    warn "Set it in .env (e.g. 'openssl rand -hex 32'), then re-run or fill it into the prompts by hand."
+    warn "No usable personal MCP credential in .env — the prompts will have an empty Bearer token."
+    warn "Run scripts/provision_agent.sh after the API is ready, then re-run or update the prompts."
   fi
   mkdir -p "$dir"
   out="$dir/prompts.md"
@@ -696,7 +696,7 @@ resolve_agent_connection() {
   local config="$HOME/.hermes/config.yaml" claude_config="$HOME/.claude.json" \
         codex_config="$HOME/.codex/config.toml"
   # Prefer the personal per-agent key minted by scripts/provision_agent.sh: the
-  # shared METRONIX_MCP_API_KEY opens /mcp but memory tools reject it (#540).
+  # shared METRONIX_MCP_API_KEY is rejected in the authenticated deployment.
   H_KEY="$(get_env METRONIX_AGENT_KEY)"
   H_WS="$(get_env DEFAULT_WORKSPACE_ID)"; H_WS="${H_WS:-MTRNIX}"
   H_URL="${METRONIX_URL:-http://localhost:8000/mcp}"
@@ -720,6 +720,19 @@ resolve_agent_connection() {
     fi
   fi
   AGENT_CONN_RESOLVED=1
+}
+
+# Existing entries may be custom (or use a different valid personal key).
+# Do not overwrite them or disclose their tokens; give an exact repair instead.
+warn_agent_credential() {
+  local client="$1" actual="$2"
+  [[ "$actual" != "Bearer $H_KEY" ]] || return 0
+  warn "$client: existing Metronix MCP credential differs or could not be verified."
+  warn "The legacy METRONIX_MCP_API_KEY no longer works with the authenticated deployment."
+  warn "In the existing metronix server entry, set Authorization: Bearer <METRONIX_AGENT_KEY>"
+  warn "using the personal key in .env, preserve X-Agent-Id, or apply Prompt 1 from the generated guide."
+  warn "If the key is missing or revoked, run scripts/provision_agent.sh first, then restart the client."
+  return 1
 }
 
 connect_hermes() {
@@ -798,7 +811,11 @@ connect_hermes() {
     fi
   else
     cfg_changed=false
-    info "Metronix is already present in config.yaml — leaving it unchanged."
+    if ! warn_agent_credential "Hermes" "$(yq_read "$config" '.mcp_servers.metronix.headers.Authorization' 2>/dev/null || true)"; then
+      rm -f "$tmp_cfg" "$tmp_soul"
+      write_hermes_prompt_dir "$prompt_dir"; return 0
+    fi
+    info "Metronix is already present in config.yaml with the current key — leaving it unchanged."
   fi
   merge_soul_block "$tmp_soul"
 
@@ -904,7 +921,15 @@ connect_claude_code() {
   [[ -z "$printed" ]] && info "Metronix MCP URL: $H_URL   (use host.docker.internal if Claude Code runs in WSL2/Docker)"
 
   if claude_mcp_exists; then
-    info "Metronix is already registered in Claude Code — leaving it unchanged."
+    local actual=""
+    if ! claude_cli_available && jq_available; then
+      actual="$(jq_read "$HOME/.claude.json" '.mcpServers.metronix.headers.Authorization // ""' 2>/dev/null || true)"
+    fi
+    # CLI registration can live at project/local scope and may redact headers.
+    # Do not assume the user config is the active entry in that case.
+    if warn_agent_credential "Claude Code" "$actual"; then
+      info "Metronix is already registered in Claude Code with the current key — leaving it unchanged."
+    fi
     write_claude_prompt_dir "$prompt_dir" || true
     return 0
   fi
@@ -947,7 +972,8 @@ connect_claude_code() {
 
   if claude_cli_available; then
     info "Verifying with 'claude mcp list':"
-    if claude mcp list 2>/dev/null | grep -qi metronix; then
+    local list_output
+    if list_output="$(claude mcp list 2>/dev/null)" && grep -qi metronix <<< "$list_output"; then
       ok "metronix appears in 'claude mcp list'."
     else
       warn "metronix did not show up in 'claude mcp list' — restart Claude Code and check again."
@@ -1044,10 +1070,16 @@ connect_codex() {
     warn "the connection won't reach your agent's memories. Not editing an existing"
     warn "table automatically; remove the [mcp_servers.metronix] block and re-run,"
     warn "or add the header manually:"
-    warn "  http_headers = { \"Authorization\" = \"Bearer <key>\", \"X-Agent-Id\" = \"$H_AGENT\" }"
+    warn "  http_headers = { \"Authorization\" = \"Bearer <METRONIX_AGENT_KEY>\", \"X-Agent-Id\" = \"$H_AGENT\" }"
+    warn_agent_credential "Codex" "$(toml_read "$target" '.mcp_servers.metronix.http_headers.Authorization' 2>/dev/null || true)" || true
   else
     cfg_changed=false
-    info "Metronix is already present in config.toml — leaving it unchanged."
+    if warn_agent_credential "Codex" "$(toml_read "$target" '.mcp_servers.metronix.http_headers.Authorization' 2>/dev/null || true)"; then
+      info "Metronix is already present in config.toml with the current key — leaving it unchanged."
+    else
+      rm -f "$tmp_cfg"
+      write_codex_prompt_dir "$prompt_dir"; return 0
+    fi
   fi
 
   if [[ "$cfg_changed" == true ]]; then
@@ -1062,7 +1094,8 @@ connect_codex() {
 
   if codex_cli_available; then
     info "Verifying with 'codex mcp list':"
-    if codex mcp list 2>/dev/null | grep -qi metronix; then
+    local list_output
+    if list_output="$(codex mcp list 2>/dev/null)" && grep -qi metronix <<< "$list_output"; then
       ok "metronix appears in 'codex mcp list'."
     else
       warn "metronix did not show up in 'codex mcp list' — restart Codex and check again."
@@ -1098,9 +1131,9 @@ connect_codex() {
 openclaw_mcp_state() {
   local out
   out="$(openclaw mcp show metronix 2>/dev/null)" || { echo none; return 0; }
-  if printf '%s' "$out" | grep -qF "\"$H_URL\"" \
-     && printf '%s' "$out" | grep -qF "$H_KEY" \
-     && printf '%s' "$out" | grep -qF "$H_AGENT"; then
+  if grep -qF "\"$H_URL\"" <<< "$out" \
+     && grep -qF "$H_KEY" <<< "$out" \
+     && grep -qF "$H_AGENT" <<< "$out"; then
     echo has_current
   else
     echo has_different
@@ -1167,7 +1200,8 @@ connect_openclaw() {
       warn "writing a ready-to-paste guide instead so your file isn't touched."
       write_generic_prompt_dir "$prompt_dir"; return 0
     fi
-    if ! openclaw mcp show metronix 2>/dev/null | grep -qF "$H_URL"; then
+    local registered_output
+    if ! registered_output="$(openclaw mcp show metronix 2>/dev/null)" || ! grep -qF "$H_URL" <<< "$registered_output"; then
       warn "'openclaw mcp set' reported success but the URL could not be verified afterward — check ~/.openclaw/openclaw.json."
     fi
     ok "Registered Metronix as an MCP server in OpenClaw."
@@ -1250,6 +1284,16 @@ is_recoverable_secret() {
   if [[ "$key" == METRONIX_SECRET_KEY ]]; then
     [[ "$prev" != "change-me-in-production" && "$prev" != "develop-secret-key-change-in-prod" ]] || return 1
   fi
+  if [[ "$key" == METRONIX_OPENAI_COMPAT_KEY ]]; then
+    # Old .env files can contain quoted defaults or inline comments.
+    local normalized
+    normalized="$(printf '%s' "${prev%% #*}" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')"
+    case "$normalized" in
+      \"*\") normalized="${normalized:1:${#normalized}-2}" ;;
+      \'*\') normalized="${normalized:1:${#normalized}-2}" ;;
+    esac
+    [[ -n "$normalized" && "$normalized" != metronix-test-key && "$normalized" != metronix ]] || return 1
+  fi
   [[ -n "$prev" && "$prev" != "$(example_val "$key")" ]]
 }
 
@@ -1280,9 +1324,9 @@ backfill_env_secrets() {
   local k prev val
   # AUTH_PASSWORD only seeds the admin into an EMPTY users table, so filling a blank
   # one is safe: older installs never seeded an admin, and they get one now.
-  for k in POSTGRES_PASSWORD NEO4J_PASSWORD METRONIX_MCP_API_KEY FERNET_KEY AUTH_PASSWORD METRONIX_SECRET_KEY; do
+  for k in POSTGRES_PASSWORD NEO4J_PASSWORD METRONIX_MCP_API_KEY FERNET_KEY AUTH_PASSWORD METRONIX_SECRET_KEY METRONIX_OPENAI_COMPAT_KEY; do
     prev="$(get_env "$k")"
-    if [[ "$k" == METRONIX_SECRET_KEY ]]; then
+    if [[ "$k" == METRONIX_SECRET_KEY || "$k" == METRONIX_OPENAI_COMPAT_KEY ]]; then
       is_recoverable_secret "$k" "$prev" && continue
     elif [[ -n "$prev" ]]; then
       continue
@@ -1311,13 +1355,14 @@ configure() {
   fi
 
   # Preserve secrets across --reconfigure (don't rotate live DB passwords).
-  local prev_pg prev_neo prev_mcp prev_fernet prev_secret prev_auth
+  local prev_pg prev_neo prev_mcp prev_fernet prev_secret prev_auth prev_openai
   prev_pg="$(get_env POSTGRES_PASSWORD)"
   prev_neo="$(get_env NEO4J_PASSWORD)"
   prev_mcp="$(get_env METRONIX_MCP_API_KEY)"
   prev_fernet="$(get_env FERNET_KEY)"
   prev_secret="$(get_env METRONIX_SECRET_KEY)"
   prev_auth="$(get_env AUTH_PASSWORD)"
+  prev_openai="$(get_env METRONIX_OPENAI_COMPAT_KEY)"
 
   # A DB password is only meaningful while its data volume still exists — Neo4j and
   # Postgres fix it on FIRST start and never rotate it, and the volume holds the only
@@ -1463,7 +1508,7 @@ configure() {
   # (e.g. neither openssl nor /dev/urandom produced output).
   # METRONIX_SECRET_KEY signs JWTs. Generate a unique value on fresh installs
   # and rotate any previously shipped public placeholder; preserve real keys.
-  local val_pg val_neo val_mcp val_fernet val_secret val_auth
+  local val_pg val_neo val_mcp val_fernet val_secret val_auth val_openai
   val_pg="$(resolve_secret POSTGRES_PASSWORD "$prev_pg" "$(gen_secret)")"
   val_neo="$(resolve_secret NEO4J_PASSWORD "$prev_neo" "$(gen_secret)")"
   val_mcp="$(resolve_secret METRONIX_MCP_API_KEY "$prev_mcp" "$(gen_secret)")"
@@ -1472,11 +1517,13 @@ configure() {
   # Seeds admin@metronix.local on first start; scripts/provision_agent.sh logs in
   # with it to issue per-agent mtk_ keys.
   val_auth="$(resolve_secret AUTH_PASSWORD "$prev_auth" "$(gen_secret)")"
+  val_openai="$(resolve_secret METRONIX_OPENAI_COMPAT_KEY "$prev_openai" "$(gen_secret)")"
 
   local _pair
   for _pair in "POSTGRES_PASSWORD:$val_pg" "NEO4J_PASSWORD:$val_neo" \
                "METRONIX_MCP_API_KEY:$val_mcp" "FERNET_KEY:$val_fernet" \
-               "METRONIX_SECRET_KEY:$val_secret" "AUTH_PASSWORD:$val_auth"; do
+               "METRONIX_SECRET_KEY:$val_secret" "AUTH_PASSWORD:$val_auth" \
+               "METRONIX_OPENAI_COMPAT_KEY:$val_openai"; do
     if [[ -z "${_pair#*:}" ]]; then
       err "Could not generate a value for ${_pair%%:*} (need openssl or a readable /dev/urandom). Aborting before launch."
       exit 1
@@ -1489,6 +1536,7 @@ configure() {
   set_env FERNET_KEY "$val_fernet"
   set_env METRONIX_SECRET_KEY "$val_secret"
   set_env AUTH_PASSWORD "$val_auth"
+  set_env METRONIX_OPENAI_COMPAT_KEY "$val_openai"
   set_env AUTH_ENABLED true
 
   # Remove NEO4J_AUTH if it is empty — an empty string overrides docker-compose's
@@ -1676,6 +1724,9 @@ diagnose_state() {
     fi
     if ! is_recoverable_secret METRONIX_SECRET_KEY "$(get_env METRONIX_SECRET_KEY)"; then
       env_issues+="METRONIX_SECRET_KEY is missing or a shipped placeholder; "
+    fi
+    if ! is_recoverable_secret METRONIX_OPENAI_COMPAT_KEY "$(get_env METRONIX_OPENAI_COMPAT_KEY)"; then
+      env_issues+="METRONIX_OPENAI_COMPAT_KEY is missing or a shipped placeholder; "
     fi
     if [[ -z "$env_issues" ]]; then
       ok ".env exists  ($ENV_FILE)"
@@ -1929,7 +1980,7 @@ launch() {
 warn_if_db_auth_failed() {
   local logs
   logs="$(docker logs --tail 80 metronix-full-postgres 2>&1 || true)"
-  if printf '%s' "$logs" | grep -qi 'password authentication failed'; then
+  if grep -qi 'password authentication failed' <<< "$logs"; then
     warn ""
     warn "Postgres is rejecting the configured password (\"password authentication failed\")."
     warn "  POSTGRES_PASSWORD in .env no longer matches the password its data volume was"
@@ -1958,8 +2009,7 @@ wait_health() {
     warn "API did not report healthy within ~5 min. It may still be building."
     warn "  Check logs: ${COMPOSE[*]} -f $COMPOSE_FILE logs -f metronix-core"
     # If Neo4j is unhealthy, give a targeted hint (common: password/volume mismatch).
-    if docker inspect --format='{{.State.Health.Status}}' metronix-full-neo4j 2>/dev/null \
-       | grep -q unhealthy; then
+    if [[ "$(docker inspect --format='{{.State.Health.Status}}' metronix-full-neo4j 2>/dev/null || true)" == unhealthy ]]; then
       warn ""
       warn "Neo4j container is UNHEALTHY. Common causes:"
       warn "  1. NEO4J_AUTH set to empty in .env (remove the line to use the default)"
@@ -1989,6 +2039,9 @@ print_links() {
   info ""
   info "Next steps:"
   info "  Connect an agent:        connecting_to_agent.md"
+  info "  Existing MCP clients: replace the legacy shared key with METRONIX_AGENT_KEY from .env."
+  info "  If missing, run scripts/provision_agent.sh; keep your existing X-Agent-Id and restart the client."
+  info "  Existing OpenAI-compatible clients: use the current METRONIX_OPENAI_COMPAT_KEY from .env."
   [[ "$ENABLE_ADMIN" == true ]]    && info "  Metronix Admin Console:  frontend/README.md (login: admin@metronix.local / AUTH_PASSWORD in .env)"
   [[ "$ENABLE_WEBUI" == true ]] && info "  Open WebUI:              docs/integrations/openwebui.md"
   info "  Ports & troubleshooting: install.md"

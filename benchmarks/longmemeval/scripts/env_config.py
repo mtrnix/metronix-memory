@@ -155,7 +155,11 @@ class BenchConfig:
             os.getenv("OPENAI_API_KEY"),
         )
         return cls(
-            metronix_mcp_api_key=os.getenv("METRONIX_MCP_API_KEY", ""),
+            metronix_mcp_api_key=(
+                os.getenv("METRONIX_MCP_TOKEN")
+                or os.getenv("METRONIX_AGENT_KEY")
+                or os.getenv("METRONIX_MCP_API_KEY", "")
+            ),
             metronix_mcp_url=os.getenv("METRONIX_MCP_URL", "http://localhost:8000/mcp"),
             metronix_api_url=os.getenv("METRONIX_API_URL", "http://localhost:8000"),
             workspace_id=os.getenv("LME_WORKSPACE_ID", "MABENCH"),
@@ -171,7 +175,7 @@ class BenchConfig:
 
     def env_status(self) -> dict[str, bool]:
         return {
-            "METRONIX_MCP_API_KEY": bool(self.metronix_mcp_api_key),
+            "METRONIX_MCP_TOKEN": bool(self.metronix_mcp_api_key),
             "LME_CHAT_API_KEY": bool(self.chat_api_key),
             "LME_JUDGE_API_KEY": bool(self.judge_api_key),
         }
