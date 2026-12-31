@@ -245,12 +245,14 @@ class MemorySearchService:
 
         for hit in qdrant_hits:
             record = record_from_qdrant_payload(hit, workspace_id)
-            raw_dense[record.id] = float(hit.get("score", 0.0) or 0.0)
+            similarity = float(hit.get("score", 0.0) or 0.0)
+            raw_dense[record.id] = similarity
             merged[record.id] = MemorySearchResult(
                 record=record,
                 dense_score=0.0,
                 sparse_score=0.0,
                 graph_score=0.0,
+                dense_similarity=similarity,
             )
 
         for node in graph_hits:

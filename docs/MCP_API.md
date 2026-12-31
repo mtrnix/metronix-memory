@@ -334,7 +334,8 @@ never see ARCHIVED/SUPERSEDED/REVIEW_NEEDED noise unless they opt in.
       "dense_score": 1.0,
       "graph_score": 0.3,
       "session_boost": 0.0,
-      "rank": 1
+      "rank": 1,
+      "dense_similarity": 0.82
     }
   ],
   "count": 1,
@@ -447,6 +448,16 @@ not restore missing content or change ranking.
 
 **Score composition:** `score = 0.6 * dense_score + 0.3 * graph_score + 0.1 * session_boost`
 (weights configurable via `METRONIX_MEMORY_SEARCH_*` env vars).
+
+`dense_score` is min-max normalized within the candidates of one search: the best
+candidate gets `1.0` even when it is a weak match. Use `score` and `dense_score` to
+order the results of one search, not to compare searches or to decide whether a match
+is strong. `graph_score` is the record's `importance_score`; it does not depend on the
+query.
+
+`dense_similarity` is the cosine similarity between the query and the record before
+normalization, so it can tell a strong match from a weak one. It is `null` when the
+vector store did not return the record. Typical values depend on the embedding model.
 
 ---
 

@@ -137,6 +137,7 @@ class MemorySearchResultResponse(BaseModel):
     sparse_score: float
     graph_score: float
     rank: int
+    dense_similarity: float | None = None
 
 
 class MemorySearchResponse(BaseModel):
@@ -361,6 +362,7 @@ async def search_records(
                 sparse_score=r.sparse_score,
                 graph_score=r.graph_score,
                 rank=r.rank,
+                dense_similarity=r.dense_similarity,
             )
             for r in outcome.results
         ],

@@ -420,7 +420,14 @@ class MemorySnapshot:
 
 @dataclass
 class MemorySearchResult:
-    """Ranked memory search hit — hybrid dense+sparse+graph scoring."""
+    """Ranked memory search hit — hybrid dense+sparse+graph scoring.
+
+    ``score`` and ``dense_score`` are relative to one search: ``dense_score`` is
+    min-max normalized within the candidate pool, so the best candidate gets 1.0
+    even when it is a weak match. ``dense_similarity`` is the cosine similarity
+    between the query and the record as Qdrant reported it, so it shows how
+    strong the match is. It is ``None`` when Qdrant did not return the record.
+    """
 
     record: MemoryRecord
     score: float = 0.0
@@ -428,6 +435,7 @@ class MemorySearchResult:
     sparse_score: float = 0.0
     graph_score: float = 0.0
     rank: int = 0
+    dense_similarity: float | None = None
 
 
 class SearchLegStatus(StrEnum):
