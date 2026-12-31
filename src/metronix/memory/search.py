@@ -252,7 +252,11 @@ class MemorySearchService:
                 record=record,
                 dense_score=0.0,
                 sparse_score=0.0,
-                graph_score=0.0,
+                # The graph leg returns only the agent's most important records.
+                # With absolute scores, a hit outside that set would lose to a
+                # weaker match just for counting as importance 0, so start from
+                # the payload. The graph value replaces it below when there is one.
+                graph_score=record.importance_score if weights.absolute_dense else 0.0,
             )
 
         for node in graph_hits:

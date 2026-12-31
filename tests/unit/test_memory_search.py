@@ -24,6 +24,7 @@ def _qdrant_hit(
     agent_id: str = "agent1",
     scope: str = "per_agent",
     tags: list[str] | None = None,
+    importance: float = 0.5,
 ) -> dict[str, Any]:
     payload = {
         "record_id": record_id,
@@ -33,7 +34,7 @@ def _qdrant_hit(
         "scope": scope,
         "tags": tags or [],
         "source_type": "chat",
-        "importance_score": 0.5,
+        "importance_score": importance,
     }
     return {
         "record_id": record_id,
@@ -42,7 +43,7 @@ def _qdrant_hit(
         "agent_id": agent_id,
         "scope": scope,
         "tags": tags or [],
-        "importance_score": 0.5,
+        "importance_score": importance,
         "payload": payload,
     }
 
@@ -266,6 +267,60 @@ class TestAbsoluteDenseScore:
 
         assert [r.record.id for r in default] == ["close", "important", "other"]
         assert [r.record.id for r in absolute] == ["important", "close", "other"]
+
+    @pytest.mark.parametrize(
+        ("absolute", "expected"),
+        [
+            (True, [("a", 0.63), ("b", 0.51), ("c", 0.42)]),
+            (False, [("a", 0.6), ("b", 0.407143), ("c", 0.15)]),
+        ],
+    )
+    async def test_hit_outside_the_graph_set(
+        self, absolute: bool, expected: list[tuple[str, float]]
+    ) -> None:
+        """The best match keeps its importance when the graph leg missed it."""
+        service, _, _ = _make_service(
+            qdrant_hits=[
+                _qdrant_hit("a", score=0.80),
+                _qdrant_hit("b", score=0.60),
+                _qdrant_hit("c", score=0.45),
+            ],
+            weights=MemorySearchWeights(absolute_dense=absolute),
+        )
+        nodes = [_graph_node("b", importance=0.5), _graph_node("c", importance=0.5)]
+        with patch("metronix.memory.search.get_agent_memories", return_value=nodes):
+            results = await service.hybrid_search("ws1", "q", agent_id="agent1")
+
+        assert [r.record.id for r in results] == [rid for rid, _ in expected]
+        assert [r.score for r in results] == pytest.approx([s for _, s in expected], abs=1e-6)
+
+    async def test_graph_importance_wins_over_the_payload(self) -> None:
+        """Also when it is 0.0: that is a real value, not a missing record."""
+        service, _, _ = _make_service(
+            qdrant_hits=[_qdrant_hit("a", score=0.8, importance=0.9)],
+            weights=MemorySearchWeights(absolute_dense=True),
+        )
+        nodes = [_graph_node("a", importance=0.0)]
+        with patch("metronix.memory.search.get_agent_memories", return_value=nodes):
+            results = await service.hybrid_search("ws1", "q", agent_id="agent1")
+
+        assert results[0].graph_score == 0.0
+
+    async def test_payload_importance_is_used_when_the_graph_leg_fails(self) -> None:
+        service, _, _ = _make_service(
+            qdrant_hits=[
+                _qdrant_hit("a", score=0.8, importance=0.4),
+                _qdrant_hit("b", score=0.7, importance=0.0),
+            ],
+            weights=MemorySearchWeights(absolute_dense=True),
+        )
+        with patch(
+            "metronix.memory.search.get_agent_memories", side_effect=RuntimeError("graph down")
+        ):
+            outcome = await service.hybrid_search_detailed("ws1", "q", agent_id="agent1")
+
+        assert outcome.partial is True
+        assert [r.graph_score for r in outcome.results] == [0.4, 0.0]
 
 
 # ---------------------------------------------------------------------------
