@@ -257,6 +257,13 @@ class TestMcpAuth:
         assert response.status_code != 401
 
 
+def test_legacy_docker_configuration_refuses_to_create_app(monkeypatch) -> None:
+    monkeypatch.setenv("METRONIX_REQUIRE_AUTH", "true")
+    monkeypatch.setenv("AUTH_ENABLED", "false")
+    with pytest.raises(RuntimeError, match="AUTH_ENABLED=false"):
+        create_app(Settings(_env_file=None))
+
+
 def test_default_install_rejects_anonymous_admin_requests(monkeypatch) -> None:
     monkeypatch.delenv("AUTH_ENABLED", raising=False)
     settings = Settings(_env_file=None, METRONIX_SECRET_KEY="test-secret")

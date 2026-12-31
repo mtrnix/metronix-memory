@@ -185,6 +185,17 @@ Agents send the personal key as `Authorization: Bearer <token>`.
 
 Existing deployments should upgrade using the installer and rotate any previously
 exposed connector credentials. Never reset database volumes to enable authentication.
+
+**Important for existing Docker deployments:** updating only the API image or `.env`
+does not update published database ports. Replace or merge the updated
+`docker-compose.yml` into your deployment, remove any conflicting Compose overrides,
+set `AUTH_ENABLED=true`, and configure the authentication secrets above. Rebuild
+and recreate the containers with `docker compose up -d --build --force-recreate`
+(including your usual profiles). Qdrant's HTTP and gRPC ports (6335/6336) and Redis
+(6380) must publish only on `127.0.0.1`, or not be published at all. Check
+`docker compose ps` to verify the bindings. The updated API image refuses to start
+with authentication disabled even when a legacy Compose file is retained.
+
 If the admin account already exists, use its actual password; changing
 `AUTH_PASSWORD` only seeds an empty user database.
 

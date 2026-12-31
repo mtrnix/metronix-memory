@@ -28,7 +28,8 @@ WORKDIR /app
 # logs sit in a ~4KB stdout buffer and never reach `docker logs` until the
 # buffer fills or the process exits.
 ENV PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    METRONIX_REQUIRE_AUTH=true
 
 RUN groupadd --gid 1000 metronix && \
     useradd --uid 1000 --gid metronix --shell /bin/bash --create-home metronix

@@ -64,6 +64,17 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         json_output=settings.env != "development",
     )
     logger.info("app.startup", env=settings.env, port=settings.port)
+    if not settings.auth_enabled:
+        # The process cannot reliably infer network exposure through port forwarding
+        # or reverse proxies, so warn even for an apparent loopback bind.
+        logger.warning(
+            "security.authentication_disabled",
+            message=(
+                "AUTH_ENABLED=false: REST and MCP may be accessible without authentication. "
+                "Use only in isolated local development; set AUTH_ENABLED=true before "
+                "exposing this service to any network."
+            ),
+        )
     logger.info(
         "app.feature_flags",
         splade_enabled=settings.splade_enabled,
@@ -452,6 +463,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     """
     if settings is None:
         settings = Settings()
+
+    # The Docker image sets METRONIX_REQUIRE_AUTH even with a legacy Compose file.
+    settings.validate_auth_deployment()
 
     app = FastAPI(
         title="Metronix Core",

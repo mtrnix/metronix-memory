@@ -31,6 +31,7 @@ class Settings(BaseSettings):
 
     # --- Auth ---
     auth_enabled: bool = Field(default=True, alias="AUTH_ENABLED")
+    require_auth: bool = Field(default=False, alias="METRONIX_REQUIRE_AUTH")
     auth_password: str = Field(default="", alias="AUTH_PASSWORD")
 
     # --- OpenAI-compatible API (for Open WebUI integration) ---
@@ -630,6 +631,15 @@ class Settings(BaseSettings):
         description="Append the '— trace: <id>' footer to the user-visible answer. "
         "Independent of capture so the tail can be hidden while still tracing.",
     )
+
+    def validate_auth_deployment(self) -> None:
+        """Reject an unauthenticated deployment when the runtime requires auth."""
+        if self.require_auth and not self.auth_enabled:
+            raise RuntimeError(
+                "AUTH_ENABLED=false is unsafe in the Metronix Docker deployment. "
+                "Set AUTH_ENABLED=true in .env and any Compose overrides, configure "
+                "authentication secrets, and recreate the containers."
+            )
 
     @property
     def cors_origins_list(self) -> list[str]:
