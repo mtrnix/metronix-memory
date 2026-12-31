@@ -1,11 +1,14 @@
 # Metronix MCP — install as an MCP server
-Authentication mode: this generated prompt targets local `AUTH_ENABLED=false` and uses
-`METRONIX_MCP_API_KEY`. For hosted `AUTH_ENABLED=true`, use a user JWT in the Bearer header;
-the shared key is ignored.
+Credential: the default deployment requires authentication (`AUTH_ENABLED=true`), so the
+Bearer value below must be a personal API key (`mtk_…`) or a user JWT. The personal key is
+`METRONIX_AGENT_KEY` in the server `.env`; `scripts/provision_agent.sh` issues one. The
+parameter keeps its old name, `METRONIX_MCP_API_KEY`, but the legacy shared key stored under
+that name in `.env` is rejected with HTTP 401 (it works only with isolated
+`AUTH_ENABLED=false` development).
 
 You are a Claude Code instance with shell access. Run this ONCE per deployment.
-If `metronix` already exists in `claude mcp list` with the correct URL, just
-verify it and report — do not create a duplicate.
+If `metronix` already exists in `claude mcp list`, do not create a duplicate:
+follow "Existing entry" in step 1.
 
 ## Parameters
 - METRONIX_URL = {{METRONIX_URL}}
@@ -20,9 +23,10 @@ user for it before doing anything else — never guess. Show these hints:
 - METRONIX_URL — Metronix MCP endpoint URL: server URL + /mcp. If Claude Code runs in
   WSL2/Docker and Metronix is on the Windows host, use host.docker.internal
   instead of localhost. Example: http://host.docker.internal:8000/mcp
-- METRONIX_MCP_API_KEY — Bearer token for /mcp (server env var METRONIX_MCP_API_KEY; /mcp
-  returns HTTP 401 without it; ask the Metronix admin if you don't have it).
-  Example: the token from the Metronix deployment's .env
+- METRONIX_MCP_API_KEY — personal Bearer key for /mcp (server env var METRONIX_AGENT_KEY,
+  starts with mtk_; run scripts/provision_agent.sh or ask the Metronix admin if you don't
+  have it). Do NOT take the legacy METRONIX_MCP_API_KEY value from .env: /mcp returns
+  HTTP 401 for it.
 - AGENT_UUID — any stable unique id for this agent, provided by the user; the user
   can simply make one up, or create it via POST /api/v1/agents / the UI. You do NOT
   create it. Example: a3c98413c3684a0992ac0e007b93f410
@@ -48,6 +52,12 @@ writes `./.mcp.json`, which is typically committed to git — warn the user that
 this puts the Bearer token in version control before doing it) or
 `--scope local` (private, this project only).
 
+**Existing entry.** After an upgrade it can still hold the rejected shared key, and
+`claude mcp get metronix` may hide the header value. If its URL is correct and its
+status is connected, report that and change nothing. Otherwise note the scope and
+`X-Agent-Id` it shows, remove it with `claude mcp remove metronix -s <scope>`, then
+run the `claude mcp add` command above with that same scope and `X-Agent-Id`.
+
 If the `claude` CLI is unavailable or the command fails, fall back to editing
 `~/.claude.json` directly: back it up first (copy to `~/.claude.json.bak-<timestamp>`),
 then ensure it contains:
@@ -69,8 +79,8 @@ Merge this into the existing `mcpServers` object — do NOT overwrite unrelated
 keys elsewhere in the file (session history, project state, etc.). Validate the
 result is valid JSON before saving.
 
-The `Authorization: Bearer` header is REQUIRED — the /mcp endpoint validates
-METRONIX_MCP_API_KEY; without it every request is rejected with HTTP 401.
+The `Authorization: Bearer` header is REQUIRED — the /mcp endpoint rejects every
+request without a valid personal key or user JWT with HTTP 401.
 The `X-Agent-Id` header is REQUIRED too — without it, server-side observability
 events for search and other no-agent_id-arg tools are dropped silently.
 

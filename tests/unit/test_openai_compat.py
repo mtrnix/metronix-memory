@@ -93,6 +93,30 @@ class TestModelsEndpoint:
         assert r.status_code == 401
 
 
+@pytest.mark.parametrize("public_key", ["metronix-test-key", "metronix"])
+@pytest.mark.parametrize("with_store", [False, True])
+def test_legacy_public_key_is_rejected_on_all_compat_routes(public_key, with_store):
+    settings = Settings(
+        METRONIX_OPENAI_COMPAT_KEY=public_key,
+        METRONIX_PROXY_ENABLED=True,
+    )
+    app = create_app(settings)
+    if with_store:
+        app.state.api_key_store = AsyncMock()
+        app.state.api_key_store.resolve_key.return_value = {
+            "user_id": "openai-default",
+            "source": "static",
+        }
+    client = TestClient(app, raise_server_exceptions=False)
+    headers = {"Authorization": f"Bearer {public_key}"}
+    body = {"model": "metronix-rag-TEST_WS", "messages": [{"role": "user", "content": "hi"}]}
+    assert client.get("/v1/models", headers=headers).status_code == 401
+    assert client.post("/v1/chat/completions", headers=headers, json=body).status_code == 401
+    assert client.post("/v1/proxy/chat/completions", headers=headers, json=body).status_code == 401
+    if with_store:
+        app.state.api_key_store.resolve_key.assert_not_awaited()
+
+
 # ---------------------------------------------------------------------------
 # POST /v1/chat/completions (non-streaming)
 # ---------------------------------------------------------------------------

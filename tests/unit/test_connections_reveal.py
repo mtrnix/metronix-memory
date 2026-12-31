@@ -143,6 +143,18 @@ class TestRevealSecrets:
         assert r.status_code == 404
 
     @patch("metronix.api.routes.connections._get_store")
+    def test_editor_cannot_select_another_workspace(self, mock_store, client: TestClient) -> None:
+        mock_store.return_value.get_connection_decrypted = AsyncMock(return_value=_DECRYPTED_CONN)
+        response = client.get(
+            "/api/v1/connections/conn_001/reveal-secrets/?workspace_id=ws_test",
+            headers={
+                "Authorization": f"Bearer {_make_token(role='editor', workspace_ids=['other'])}"
+            },
+        )
+        assert response.status_code == 403
+        mock_store.return_value.get_connection_decrypted.assert_not_awaited()
+
+    @patch("metronix.api.routes.connections._get_store")
     def test_wrong_workspace_returns_404(self, mock_store, client: TestClient) -> None:
         conn = {**_DECRYPTED_CONN, "workspace_id": "other_ws"}
         store = mock_store.return_value
@@ -158,13 +170,14 @@ class TestRevealSecrets:
 
 
 class TestRevealSecretsAuthDisabled:
-    """reveal-secrets when AUTH_ENABLED=false (no role in request.state.user)."""
+    """Explicit dev mode must still authenticate credential disclosure."""
 
     @pytest.fixture
     def client_no_auth(self) -> TestClient:
         settings = Settings(
             METRONIX_ENV="development",
             AUTH_ENABLED=False,
+            METRONIX_SECRET_KEY="test-secret",
             FERNET_KEY=_FERNET_KEY,
             DEFAULT_WORKSPACE_ID="ws_test",
         )
@@ -172,7 +185,7 @@ class TestRevealSecretsAuthDisabled:
         return TestClient(app, raise_server_exceptions=False)
 
     @patch("metronix.api.routes.connections._get_store")
-    def test_reveal_works_without_auth(self, mock_store, client_no_auth: TestClient) -> None:
+    def test_reveal_rejects_anonymous(self, mock_store, client_no_auth: TestClient) -> None:
         store = mock_store.return_value
         store.get_connection_decrypted = AsyncMock(return_value=_DECRYPTED_CONN)
 
@@ -180,5 +193,15 @@ class TestRevealSecretsAuthDisabled:
             "/api/v1/connections/conn_001/reveal-secrets/?workspace_id=ws_test",
         )
 
-        assert r.status_code == 200
-        assert r.json()["config"]["api_token"] == "super-secret-token-123"
+        assert r.status_code == 401
+        store.get_connection_decrypted.assert_not_awaited()
+
+    @patch("metronix.api.routes.connections._get_store")
+    def test_authenticated_editor_can_reveal(self, mock_store, client_no_auth: TestClient) -> None:
+        mock_store.return_value.get_connection_decrypted = AsyncMock(return_value=_DECRYPTED_CONN)
+        response = client_no_auth.get(
+            "/api/v1/connections/conn_001/reveal-secrets/?workspace_id=ws_test",
+            headers={"Authorization": f"Bearer {_make_token(role='editor')}"},
+        )
+        assert response.status_code == 200
+        assert response.json()["config"]["api_token"] == "super-secret-token-123"

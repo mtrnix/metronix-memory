@@ -8,20 +8,20 @@ Before exposing Metronix Memory to a network, you **must** replace all default s
 
 ### Critical Variables to Change
 
-- **`METRONIX_MCP_API_KEY`** — Bearer token for the MCP endpoint (used by Hermes, Cursor, Claude Desktop)
-  - Generate: `openssl rand -hex 32`
-  - Replace the placeholder value with your generated token
-
-- **`METRONIX_SECRET_KEY`** — JWT signing key (required if you enable `AUTH_ENABLED=true`)
-  - Default: `develop-secret-key-change-in-prod`
-  - For production: use `openssl rand -hex 32`
+- **`AUTH_ENABLED=true`** — required by the default Docker deployment.
+- **`METRONIX_AGENT_KEY`** — personal MCP credential issued by `scripts/provision_agent.sh`.
+  The legacy shared `METRONIX_MCP_API_KEY` is rejected in authenticated mode.
+- **`AUTH_PASSWORD`** — unique initial admin password (used only to seed an empty user database).
+- **`METRONIX_SECRET_KEY`** — JWT signing key, required for authentication.
+  Generate a unique value with `openssl rand -hex 32`; previously shipped public placeholders are rejected.
 
 - **`FERNET_KEY`** — Encryption key for stored connector credentials
   - Default: placeholder value in `.env.example`
   - Generate if not present: `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`
 
 - **`METRONIX_OPENAI_COMPAT_KEY`** — Optional static API key for OpenAI-compatible clients (Open WebUI, third-party tools)
-  - Leave empty to use per-user keys, or set to a strong value: `openssl rand -hex 32`
+  - The installer generates a unique key and rotates known public defaults. Manual installations can leave it empty to use per-user keys, or configure a strong value using `openssl rand -hex 32`.
+  - Update any existing OpenAI-compatible client with the new key after upgrading.
 
 - **`DEEPSEEK_API_KEY`** / **`OPENROUTER_API_KEY`** / **`CUSTOM_LLM_API_KEY`** — If using external LLM providers
   - Obtain from the respective provider and keep secret
@@ -35,7 +35,7 @@ echo ".env" >> .gitignore
 
 ## 2. Restrict Exposed Ports
 
-By default, all services bind to `0.0.0.0` (all network interfaces) for development convenience. For production, restrict access to only necessary ports.
+Qdrant and Redis now publish only to loopback by default. Other services may still publish on all network interfaces; restrict access to only necessary ports. When upgrading an existing installation, update its Compose file and recreate the containers (see [install.md](../install.md)).
 
 ### Internet-Facing Ports
 

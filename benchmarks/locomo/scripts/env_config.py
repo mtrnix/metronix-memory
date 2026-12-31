@@ -83,7 +83,11 @@ class BenchConfig:
     def from_env(cls) -> BenchConfig:
         load_dotenv()
         return cls(
-            metronix_mcp_api_key=os.getenv("METRONIX_MCP_API_KEY", ""),
+            metronix_mcp_api_key=(
+                os.getenv("METRONIX_MCP_TOKEN")
+                or os.getenv("METRONIX_AGENT_KEY")
+                or os.getenv("METRONIX_MCP_API_KEY", "")
+            ),
             metronix_mcp_url=os.getenv("METRONIX_MCP_URL", "http://localhost:8000/mcp"),
             metronix_api_url=os.getenv("METRONIX_API_URL", "http://localhost:8000"),
             workspace_id=os.getenv("LOCOMO_WORKSPACE_ID", "LOCOMO"),
@@ -96,7 +100,7 @@ class BenchConfig:
     def missing(self) -> list[str]:
         missing: list[str] = []
         if not self.metronix_mcp_api_key:
-            missing.append("METRONIX_MCP_API_KEY")
+            missing.append("METRONIX_MCP_TOKEN")
         if not self.chat_api_key:
             missing.append("LOCOMO_CHAT_API_KEY")
         return missing

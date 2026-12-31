@@ -20,7 +20,7 @@ cp .env.benchmark.example .env.benchmark
 # Edit .env.benchmark
 ```
 
-Repo-root `.env` is only used as a fallback for `METRONIX_MCP_API_KEY` (from `install.sh`).
+Repo-root `.env` supplies `METRONIX_AGENT_KEY` as the default personal credential; set `METRONIX_MCP_TOKEN` in the benchmark env to override it.
 
 **MCP URL:** default `METRONIX_MCP_URL=http://localhost:8000/mcp` — the **`metronix-full-api`** container (`metronix-core` in Compose), port **8000**, path **`/mcp`**. From Docker network: `http://metronix-core:8000/mcp`.
 
@@ -44,7 +44,7 @@ Repo-root `.env` is only used as a fallback for `METRONIX_MCP_API_KEY` (from `in
 cd benchmarks/longmemeval
 cp .env.benchmark.example .env.benchmark
 # Edit .env.benchmark — at minimum:
-#   METRONIX_MCP_API_KEY  (or leave blank if set in repo-root .env)
+#   METRONIX_MCP_TOKEN  (or leave blank if set in repo-root .env)
 #   LME_CHAT_API_KEY
 #   LME_JUDGE_API_KEY     (can match chat key)
 

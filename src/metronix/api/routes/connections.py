@@ -402,16 +402,19 @@ async def reveal_connection_secrets(
     Requires editor role or higher.  Returns the same shape as
     ``get_connection`` but with real secret values instead of ``***``.
     """
-    settings: Settings = request.app.state.settings
-    if settings.auth_enabled:
-        user = getattr(request.state, "user", {})
-        if user.get("role") not in ("editor", "admin"):
-            raise HTTPException(status_code=403, detail="Editor access required")
+    user = getattr(request.state, "user", {})
+    if not user.get("user_id") or user.get("user_id") == "anon":
+        raise HTTPException(status_code=401, detail="Authentication required")
+    if user.get("role") not in ("editor", "admin"):
+        raise HTTPException(status_code=403, detail="Editor access required")
+
+    ws_id = _get_workspace_id(request, workspace_id)
+    allowed_workspaces = user.get("workspace_ids", [])
+    if "*" not in allowed_workspaces and ws_id not in allowed_workspaces:
+        raise HTTPException(status_code=403, detail="Workspace access required")
 
     fernet_key = _get_fernet_key(request)
     store = _get_store(request)
-    ws_id = _get_workspace_id(request, workspace_id)
-
     conn = await store.get_connection_decrypted(connection_id, fernet_key)
     if conn is None or conn["workspace_id"] != ws_id:
         raise HTTPException(status_code=404, detail="Connection not found")

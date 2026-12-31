@@ -20,7 +20,7 @@ treats the caller as an admin with access to every workspace, but this does not
 remove the per-route token check. Log in once (`POST /api/v1/auth/login`) or
 create a personal API key to obtain a token.
 
-MCP accepts a user JWT when `AUTH_ENABLED=true`. With `AUTH_ENABLED=false`, MCP
+MCP accepts a personal API key or user JWT when `AUTH_ENABLED=true` (the Docker default). With `AUTH_ENABLED=false`, MCP
 uses `METRONIX_MCP_API_KEY` when configured (or remains open when unset); that
 shared key does not authorize the `metronix_memory_*` tools or REST.
 
@@ -32,9 +32,9 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8000/api/v1/auth/me
 | Mechanism | Header | Notes |
 |---|---|---|
 | JWT (login) | `Authorization: Bearer <jwt>` | From `POST /api/v1/auth/login` |
-| Personal API key | `Authorization: Bearer mtk_<one-time-value>` | Created via `/api/v1/users/{id}/api-keys`; REST only |
+| Personal API key | `Authorization: Bearer mtk_<one-time-value>` | Created via `/api/v1/users/{id}/api-keys`; REST and MCP |
 | OpenAI-compat key | `Authorization: Bearer mtk_...` or static `METRONIX_OPENAI_COMPAT_KEY` | `/v1/*` endpoints only |
-| MCP | JWT when `AUTH_ENABLED=true`; `METRONIX_MCP_API_KEY` when `AUTH_ENABLED=false` | `/mcp`; the shared key is ignored in JWT mode and neither MCP credential authenticates `/api/v1/*` (see MCP doc) |
+| MCP | Personal API key or JWT when `AUTH_ENABLED=true`; `METRONIX_MCP_API_KEY` when `AUTH_ENABLED=false` | `/mcp`; the shared key is ignored in authenticated mode and does not authenticate REST |
 
 **RBAC hierarchy:** `viewer` < `editor` < `admin`. Endpoints below note the minimum role when auth is enabled.
 
@@ -997,8 +997,9 @@ Creates user + default API key (`mtk_...`). May auto-sync to Open WebUI when con
 
 Personal API keys authorize `/api/v1/*` as their owner. They inherit that
 user's active role and workspace grants, and become invalid immediately when
-the key is revoked or the owner is deactivated. `METRONIX_MCP_API_KEY` only
-authorizes `/mcp`; it is neither generated nor accepted as a REST token.
+the key is revoked or the owner is deactivated. The shared
+`METRONIX_MCP_API_KEY` is never accepted as a REST token, and `/mcp` accepts it only with
+`AUTH_ENABLED=false`.
 
 ```bash
 # Login as an admin; save the short-lived JWT only in the current shell.

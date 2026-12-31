@@ -19,6 +19,15 @@ ALGORITHM = "HS256"
 DEFAULT_EXPIRY_HOURS = 24
 
 
+def require_signing_key(secret_key: str) -> None:
+    """Reject missing and previously shipped public signing keys."""
+    if not secret_key.strip() or secret_key.strip() in {
+        "change-me-in-production",
+        "develop-secret-key-change-in-prod",
+    }:
+        raise AuthenticationError("JWT signing key must be configured")
+
+
 def create_token(
     user_id: str,
     role: str,
@@ -39,6 +48,7 @@ def create_token(
     Returns:
         Encoded JWT string.
     """
+    require_signing_key(secret_key)
     now = datetime.now(UTC)
     payload = {
         "sub": user_id,
@@ -67,6 +77,7 @@ def verify_token(token: str, secret_key: str) -> dict[str, object]:
     Raises:
         AuthenticationError: If token is invalid or expired.
     """
+    require_signing_key(secret_key)
     try:
         payload = jwt.decode(token, secret_key, algorithms=[ALGORITHM])
         logger.info("auth.jwt.verified", user_id=payload.get("sub"))

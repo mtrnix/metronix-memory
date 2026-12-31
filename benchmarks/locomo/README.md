@@ -14,7 +14,7 @@ attribution, and indicate modifications.
 ```bash
 cd benchmarks/locomo
 cp .env.benchmark.example .env.benchmark
-# Add METRONIX_MCP_API_KEY and LOCOMO_CHAT_API_KEY.
+# Add METRONIX_MCP_TOKEN and LOCOMO_CHAT_API_KEY.
 ./setup.sh
 ./run.sh --smoke --retrieval-mode flag-off
 ```

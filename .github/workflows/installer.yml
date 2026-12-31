@@ -4,8 +4,7 @@ on:
     paths:
       - "install.sh"
       - "scripts/install-bootstrap.sh"
-      - "tests/installer/test_bootstrap.sh"
-      - "tests/installer/test_install_quickstart.sh"
+      - "tests/installer/**"
       - "scripts/quickstart.sh"
       - ".github/workflows/installer.yml"
 
@@ -22,3 +21,6 @@ jobs:
         run: |
           bash tests/installer/test_bootstrap.sh
           bash tests/installer/test_install_quickstart.sh
+          bash tests/installer/test_install.sh
+          bash tests/installer/test_resume.sh
+          bash tests/installer/test_agent_credential_upgrade.sh

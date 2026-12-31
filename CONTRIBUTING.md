@@ -155,7 +155,7 @@ One-line description of what this integration does.
 
 - Metronix Memory running and accessible (`curl http://localhost:8000/health` returns OK)
 - [Client-specific prerequisite, e.g., "Claude Desktop installed"]
-- `METRONIX_MCP_API_KEY` set in `.env`
+- Personal `METRONIX_AGENT_KEY` set in `.env` (issued by `scripts/provision_agent.sh`)
 
 ## Setup
 
@@ -175,7 +175,7 @@ After setup, confirm the connection works:
 
 **Tools not appearing:** Restart [Client] — most clients load MCP servers only at startup.
 
-**Authentication errors:** Confirm the API key in the client config matches `METRONIX_MCP_API_KEY` in `.env`.
+**Authentication errors:** Confirm the API key in the client config matches the personal `METRONIX_AGENT_KEY` in `.env`.
 
 **Connection refused:** Verify the stack is running (`curl http://localhost:8000/health`).
 ```

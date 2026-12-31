@@ -84,11 +84,12 @@ Out of scope:
 Metronix Memory is intended to run in environments you control. Production deployments should be treated as sensitive infrastructure because they may process private documents, credentials, chat history, agent memory, and knowledge graphs.
 
 - Put the API and MCP endpoints behind TLS and a trusted reverse proxy before exposing them beyond localhost or a private network.
-- Set `METRONIX_AUTH_REQUIRED=true` in production and verify that all API clients authenticate as expected.
-- Set a strong, unique `METRONIX_MCP_API_KEY`; rotate it if it is shared accidentally or checked into a client configuration.
+- The default Docker deployment requires authentication. Do not disable it; verify that REST and MCP clients authenticate using a personal API key or JWT.
+- Set a strong, unique `METRONIX_SECRET_KEY` and rotate credentials if exposed. Provision a personal MCP key rather than using the legacy shared key.
 - Change the default admin password before using a deployment with real data. `AUTH_PASSWORD` seeds `admin@metronix.local` only on first start when the users table is empty; update existing users through the user API or admin UI.
 - Keep `.env`, backups, logs, exports, and database volumes out of source control and public object storage.
 - Bind PostgreSQL, Redis, Qdrant, Neo4j, Ollama, and other backing services to private interfaces or Docker networks only.
+- When upgrading, update the Compose file and recreate existing containers, not just the API image. Qdrant (both HTTP and gRPC) and Redis are published on loopback by default; remove conflicting overrides. The updated API image refuses to start with authentication disabled even when using an old Compose file.
 - Use least-privilege credentials for external connectors and model providers.
 - Review logs before sharing them; prompts, documents, headers, connector metadata, and model responses can contain sensitive data.
 - Keep dependencies, containers, and base images updated, and review the repository's security scan workflow results when upgrading.

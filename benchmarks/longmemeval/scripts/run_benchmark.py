@@ -447,7 +447,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         retrieve_top_k=args.top_k,
     )
     if not config.metronix_mcp_api_key:
-        print("ERROR: METRONIX_MCP_API_KEY is required")
+        print("ERROR: a personal METRONIX_MCP_TOKEN or METRONIX_AGENT_KEY is required")
         return 1
     if not config.chat_api_key:
         print("ERROR: LME_CHAT_API_KEY (or OPENAI_API_KEY) is required")

@@ -47,7 +47,7 @@ The benchmark uses **its own env file**, separate from the repo-root Metronix in
 | File                                        | Purpose                                                                               |
 | ------------------------------------------- | ------------------------------------------------------------------------------------- |
 | `**benchmarks/longmemeval/.env.benchmark`** | **Edit this** — chat/judge LLM keys, Metronix MCP URL, workspace, retrieval settings  |
-| **Repo-root `.env`**                        | Metronix Docker stack (from `install.sh`). Optional source for `METRONIX_MCP_API_KEY` |
+| **Repo-root `.env`**                        | Metronix Docker stack (from `install.sh`). Optional source for `METRONIX_AGENT_KEY` |
 
 
 Do **not** put `LME_`* variables in the repo-root `.env`. They are read only from `benchmarks/longmemeval/.env.benchmark`.
@@ -84,7 +84,7 @@ From another container on the same Compose network use `http://metronix-core:800
 
 | Variable               | Required | Default                     | Purpose                            | Where to get it                                                              |
 | ---------------------- | -------- | --------------------------- | ---------------------------------- | ---------------------------------------------------------------------------- |
-| `METRONIX_MCP_API_KEY` | yes      | —                           | Bearer token for `/mcp`            | Copy into `.env.benchmark`, or leave blank and load from repo-root `.env`    |
+| `METRONIX_MCP_TOKEN` | yes      | —                           | Personal key for MCP and REST      | Set explicitly, or leave blank to use repo-root `METRONIX_AGENT_KEY`    |
 | `METRONIX_MCP_URL`     | no       | `http://localhost:8000/mcp` | MCP endpoint                       | Default: `**metronix-full-api`** / `metronix-core:8000` + `/mcp` (see above) |
 | `METRONIX_API_URL`     | no       | `http://localhost:8000`     | REST API for preflight / workspace | Same container/port as MCP, **without** `/mcp`                               |
 | `LME_WORKSPACE_ID`     | no       | `MABENCH`                   | Isolated benchmark workspace       | Leave default; created by setup                                              |
@@ -103,14 +103,14 @@ From another container on the same Compose network use `http://metronix-core:800
 
 **Minimum for smoke:**
 
-1. `METRONIX_MCP_API_KEY` — in `.env.benchmark` or repo-root `.env`
+1. `METRONIX_MCP_TOKEN` — personal key in `.env.benchmark`, or `METRONIX_AGENT_KEY` in repo-root `.env`
 2. `LME_CHAT_API_KEY` — from your LLM provider
 3. `LME_JUDGE_API_KEY` — same or separate key
 
 **Example (OpenAI):**
 
 ```bash
-METRONIX_MCP_API_KEY=fa76dc4d...
+METRONIX_MCP_TOKEN=mtk_...
 METRONIX_MCP_URL=http://localhost:8000/mcp
 METRONIX_API_URL=http://localhost:8000
 LME_WORKSPACE_ID=MABENCH
@@ -184,7 +184,7 @@ Or:
 python scripts/preflight.py --metronix-url http://localhost:8000 --workspace MABENCH --ensure-workspace
 ```
 
-> With default Docker install (`AUTH_ENABLED=false`), workspace API needs no token. If auth is enabled, obtain a bearer token via `POST /api/v1/auth/login` first.
+> The default Docker deployment requires authentication. Preflight sends the same personal key to REST and MCP; use a credential with access to the benchmark workspace and permission to create it when using `--ensure-workspace`.
 
 ## Path A — scripted setup and run (recommended)
 
@@ -334,7 +334,7 @@ Invoke-RestMethod http://localhost:8000/health
 **Copy MCP key from repo root:**
 
 ```powershell
-Select-String -Path ..\..\.env -Pattern METRONIX_MCP_API_KEY
+Select-String -Path ..\..\.env -Pattern METRONIX_AGENT_KEY
 ```
 
 ## Monitoring and results
@@ -399,7 +399,7 @@ share a memory namespace, and resuming a results file reuses its prefix. Pass
 
 | Symptom                          | Windows                                                                                                     | macOS                      | Linux                    |
 | -------------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------ |
-| MCP 401                          | Check `METRONIX_MCP_API_KEY` in `benchmarks/longmemeval/.env.benchmark`                                     | Same                       | Same                     |
+| MCP 401                          | Check `METRONIX_MCP_TOKEN` in `benchmarks/longmemeval/.env.benchmark`                                     | Same                       | Same                     |
 | MCP `httpx.ReadError` on Windows | System HTTP proxy intercepts localhost. Fixed in client (`trust_env=False`). Re-run after updating scripts. | Same                       | Same                     |
 | Docker not running               | Start Docker Desktop                                                                                        | Docker Desktop / Colima    | `systemctl start docker` |
 | `setup.sh: pipefail invalid`     | Use `setup.ps1` or Git Bash + LF scripts                                                                    | —                          | —                        |

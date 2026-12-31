@@ -25,6 +25,7 @@ def settings() -> Settings:
     """Settings with test defaults (no real services required)."""
     return Settings(
         METRONIX_ENV="development",
+        AUTH_ENABLED=False,
         DEFAULT_WORKSPACE_ID="TEST_WS",
         DEFAULT_WORKSPACE_NAME="Test Workspace",
         CORS_ORIGINS="http://localhost:3000,http://localhost:5173",

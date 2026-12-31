@@ -9,11 +9,12 @@ from fastapi.testclient import TestClient
 from neo4j.exceptions import ServiceUnavailable
 
 from metronix.api.app import create_app
+from metronix.core.config import Settings
 
 
 @pytest.fixture
 def client():
-    app = create_app()
+    app = create_app(Settings(AUTH_ENABLED=False))
     return TestClient(app)
 
 

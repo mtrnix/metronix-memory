@@ -198,9 +198,10 @@ class MetronixMCPClient:
 class MetronixRestClient:
     """REST helpers for workspace preflight."""
 
-    def __init__(self, *, api_url: str, timeout: float = 30.0) -> None:
+    def __init__(self, *, api_url: str, api_key: str = "", timeout: float = 30.0) -> None:
         self.api_url = api_url.rstrip("/")
         self.timeout = timeout
+        self.headers = {"Authorization": f"Bearer {api_key}"} if api_key else {}
 
     def health(self) -> dict[str, Any]:
         with httpx.Client(timeout=self.timeout, trust_env=False) as client:
@@ -210,7 +211,7 @@ class MetronixRestClient:
 
     def list_workspaces(self) -> list[dict[str, Any]]:
         with httpx.Client(timeout=self.timeout, trust_env=False) as client:
-            response = client.get(f"{self.api_url}/api/v1/workspaces/")
+            response = client.get(f"{self.api_url}/api/v1/workspaces/", headers=self.headers)
             response.raise_for_status()
             payload = response.json()
             return payload.get("workspaces", [])
@@ -229,6 +230,7 @@ class MetronixRestClient:
         with httpx.Client(timeout=self.timeout, trust_env=False) as client:
             response = client.post(
                 f"{self.api_url}/api/v1/workspaces/",
+                headers=self.headers,
                 json={
                     "workspace_id": workspace_id,
                     "name": name,

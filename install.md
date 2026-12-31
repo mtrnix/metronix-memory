@@ -1,8 +1,8 @@
 # Installing Metronix Memory
 
-> **MCP authentication mode:** This local installation guide uses
-> `METRONIX_MCP_API_KEY` with `AUTH_ENABLED=false`. If you enable hosted authentication with
-> `AUTH_ENABLED=true`, clients must send a user JWT instead; the shared key is ignored.
+> **Authentication:** The default Docker deployment requires authentication for REST and MCP
+> (`AUTH_ENABLED=true`). Use a personal `mtk_` API key or user JWT; the legacy shared MCP key
+> is ignored. `AUTH_ENABLED=false` is reserved for explicitly isolated, non-Docker development.
 
 This is the complete, by-hand installation guide for the Metronix Core backend. It takes
 you from an empty machine to a running stack you can verify with a health check.
@@ -147,20 +147,21 @@ cp .env.example .env
 ```
 
 For the usual path — **agent memory over MCP** (Hermes, Cursor, Claude Desktop, …) — you
-need to set **`METRONIX_MCP_API_KEY`** and **`FERNET_KEY`**. Embeddings for ingest run on the
+need to set **`AUTH_PASSWORD`**, **`METRONIX_SECRET_KEY`**, and **`FERNET_KEY`**. Embeddings for ingest run on the
 bundled Ollama container automatically (see [§3e](#3e-bundled-ollama-embeddings)); you do
 **not** need a chat LLM in `.env`.
 
 
 | Scenario                         | What to set in `.env`                                                                 |
 | -------------------------------- | ------------------------------------------------------------------------------------- |
-| **Agent memory (MCP)** — default | `METRONIX_MCP_API_KEY` + `FERNET_KEY`                                                 |
-| **Open WebUI** ([§4](#4-launch)) | MCP key + Fernet key **+** chat LLM ([§3c](#3c-optional-chat-llm-open-webui-or-answer-generation)) |
+| **Agent memory (MCP)** — default | `AUTH_PASSWORD` + `METRONIX_SECRET_KEY` + `FERNET_KEY`                                                 |
+| **Open WebUI** ([§4](#4-launch)) | Authentication secrets + Fernet key + unique `METRONIX_OPENAI_COMPAT_KEY` **+** chat LLM ([§3c](#3c-optional-chat-llm-open-webui-or-answer-generation)) |
 | **Metronix generates answers**   | Same as Open WebUI — custom chat endpoint                                             |
 
 
 > `./install.sh` copies `.env.example` and auto-generates `POSTGRES_PASSWORD`,
-> `NEO4J_PASSWORD`, `METRONIX_MCP_API_KEY`, `FERNET_KEY`, and `METRONIX_SECRET_KEY`. On a
+> `NEO4J_PASSWORD`, `METRONIX_MCP_API_KEY`, `FERNET_KEY`, `AUTH_PASSWORD`,
+> `METRONIX_SECRET_KEY`, and `METRONIX_OPENAI_COMPAT_KEY`. On a
 > manual install the DB passwords ship blank in `.env.example`; Docker Compose falls back to
 > `metronix_dev` for both Postgres and Neo4j unless you set them. Remove any empty
 > `NEO4J_AUTH=` line from `.env` — it breaks Neo4j startup (see
@@ -168,24 +169,43 @@ bundled Ollama container automatically (see [§3e](#3e-bundled-ollama-embeddings
 
 
 
-### 3a. MCP API key (required)
+### 3a. Authentication secrets (required)
 
-The MCP API key guards the MCP server endpoint (`/mcp`), which is how AI agents
-(Hermes, Cursor, Claude Desktop, and other MCP clients) connect to Metronix. The key is a
-token **you choose** — treat it like a password. You can generate a strong string using:
-
-```bash
-openssl rand -hex 32
-```
-
-Set it in `.env`:
+For a manual installation, generate separate strong random strings with
+`openssl rand -hex 32` and set them in `.env`:
 
 ```ini
-METRONIX_MCP_API_KEY=<paste-the-generated-token>
+AUTH_ENABLED=true
+AUTH_PASSWORD=<unique-admin-password>
+METRONIX_SECRET_KEY=<unique-signing-key>
 ```
 
-Agents send this token as `Authorization: Bearer <token>` when connecting to
-`http://localhost:8000/mcp`. The endpoint returns `401` without it.
+Keep `.env` private. After startup, run `scripts/provision_agent.sh` to issue a
+personal API key, or log in as `admin@metronix.local` from the Admin Console.
+Agents send the personal key as `Authorization: Bearer <token>`.
+
+Existing deployments should upgrade using the installer and rotate any previously
+exposed connector credentials. Never reset database volumes to enable authentication.
+
+**Important for existing Docker deployments:** updating only the API image or `.env`
+does not update published database ports. Replace or merge the updated
+`docker-compose.yml` into your deployment, remove any conflicting Compose overrides,
+set `AUTH_ENABLED=true`, and configure the authentication secrets above. Rebuild
+and recreate the containers with `docker compose up -d --build --force-recreate`
+(including your usual profiles). Qdrant's HTTP and gRPC ports (6335/6336) and Redis
+(6380) must publish only on `127.0.0.1`, or not be published at all. Check
+`docker compose ps` to verify the bindings. The updated API image refuses to start
+with authentication disabled even when a legacy Compose file is retained.
+
+The installer rotates previously shipped OpenAI-compatible keys; existing clients must
+use the current `METRONIX_OPENAI_COMPAT_KEY` in .env (or a personal API key).
+Existing MCP clients must replace the shared `METRONIX_MCP_API_KEY` with a personal
+`METRONIX_AGENT_KEY` from .env. Run `scripts/provision_agent.sh` if needed, update the
+existing server's Authorization header without changing its X-Agent-Id, and restart
+the client.
+
+If the admin account already exists, use its actual password; changing
+`AUTH_PASSWORD` only seeds an empty user database.
 
 **MCP URL:** `http://localhost:8000/mcp` is the default value for your host. It maps to the
 `metronix-full-api` container (`metronix-core` in `docker-compose.yml`), port **8000**,
@@ -507,7 +527,7 @@ The agent must send the configured key:
 Authorization: Bearer <METRONIX_AGENT_KEY>
 ```
 
-Use the personal `mtk_` key: `METRONIX_AGENT_KEY` in `.env`, issued by `scripts/quickstart.sh` or `scripts/provision_agent.sh`. The shared `METRONIX_MCP_API_KEY` passes `/mcp` but `metronix_memory_*` tools return `AUTH_REQUIRED` with it.
+Use the personal `mtk_` key: `METRONIX_AGENT_KEY` in `.env`, issued by `scripts/quickstart.sh` or `scripts/provision_agent.sh`. The legacy shared `METRONIX_MCP_API_KEY` is rejected by the default authenticated deployment.
 
 ### Open WebUI cannot reach Metronix
 

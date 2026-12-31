@@ -41,8 +41,8 @@ services:
     image: qdrant/qdrant:v1.18.0
     container_name: metronix-full-qdrant
     ports:
-      - "6335:6333"
-      - "6336:6334"
+      - "127.0.0.1:6335:6333"
+      - "127.0.0.1:6336:6334"
     volumes:
       - full_qdrant_data:/qdrant/storage
     networks:
@@ -82,7 +82,7 @@ services:
     image: redis:7-alpine
     container_name: metronix-full-redis
     ports:
-      - "6380:6379"
+      - "127.0.0.1:6380:6379"
     volumes:
       - full_redis_data:/data
     networks:
@@ -153,6 +153,8 @@ services:
     env_file: .env
     environment:
       PYTHONUNBUFFERED: "1"
+      # Do not inherit AUTH_ENABLED=false from older installer-generated .env files.
+      AUTH_ENABLED: "true"
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metronix_dev}
       NEO4J_USER: neo4j
       NEO4J_PASSWORD: ${NEO4J_PASSWORD:-metronix_dev}
@@ -236,7 +238,7 @@ services:
     environment:
       WEBUI_AUTH: "false"
       OPENAI_API_BASE_URL: "http://metronix-core:8000/v1"
-      OPENAI_API_KEY: "${METRONIX_OPENAI_COMPAT_KEY:-metronix}"
+      OPENAI_API_KEY: "${METRONIX_OPENAI_COMPAT_KEY:-}"
     depends_on:
       metronix-core:
         condition: service_healthy

@@ -119,7 +119,11 @@ class OptionalAuthMiddleware(BaseHTTPMiddleware):
             finally:
                 reset_principal(principal_token)
 
-        if not settings.auth_enabled:
+        # Credential disclosure must authenticate even in explicitly trusted dev mode.
+        reveal_connector_secrets = path.startswith("/api/v1/connections/") and path.endswith(
+            "/reveal-secrets"
+        )
+        if not settings.auth_enabled and not reveal_connector_secrets:
             # AUTH off == dev mode == trusted admin. Without this, resolve_workspace_id
             # would 403 every ?workspace_id call (empty workspace_ids -> no access),
             # breaking local development. Mirrors the legacy login fallback that issues

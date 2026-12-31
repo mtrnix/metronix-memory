@@ -75,6 +75,7 @@ def client(_session_factory) -> TestClient:
 
     settings = Settings(
         METRONIX_ENV="development",
+        AUTH_ENABLED=False,
         METRONIX_SECRET_KEY="test-key",
         POSTGRES_HOST="localhost",
         POSTGRES_PASSWORD="test",

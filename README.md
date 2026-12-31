@@ -54,8 +54,8 @@ Or without cloning (installs the latest release into `~/.metronix/metronix-memor
 curl -fsSL https://mtrnix.com/install.sh | bash -s -- -- --quickstart
 ```
 
-Use the personal key from the printed configs. The shared `METRONIX_MCP_API_KEY` in `.env` only
-opens `/mcp`; every `metronix_memory_*` tool returns `AUTH_REQUIRED` with it.
+Use the personal key from the printed configs. The shared `METRONIX_MCP_API_KEY` is rejected
+by the authenticated default deployment; existing agents must use a personal `mtk_` key.
 
 Other agents (Claude Code, Codex, Hermes, OpenClaw) and the interactive installer
 (`./install.sh`): **[Connecting to an agent](connecting_to_agent.md)**.
@@ -75,8 +75,8 @@ curl http://localhost:8000/health
 
 **2. Load the personal key that `scripts/quickstart.sh` issued.** It is stored in `.env` as
 `METRONIX_AGENT_KEY` (run `scripts/provision_agent.sh` to issue one for an install made with
-`./install.sh`). The memory tools and the REST memory API need this personal key; the shared
-`METRONIX_MCP_API_KEY` only opens `/mcp`.
+`./install.sh`). MCP and the REST memory API accept this personal key; the legacy shared
+`METRONIX_MCP_API_KEY` is not accepted in the default authenticated deployment.
 
 ```bash
 MTK=$(grep '^METRONIX_AGENT_KEY=' .env | cut -d= -f2-)
@@ -115,7 +115,7 @@ mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"metronix_me
 # }
 ```
 
-`agent_id` in the arguments must match the `X-Agent-Id` header. With the shared `METRONIX_MCP_API_KEY` as the Bearer token, `metronix_status` and `metronix_search_fast` work, but `metronix_memory_*` returns `AUTH_REQUIRED: metronix_memory_search: unauthorized agent memory access`.
+`agent_id` in the arguments must match the `X-Agent-Id` header. The authenticated default deployment rejects the shared `METRONIX_MCP_API_KEY` with HTTP 401. Only isolated auth-disabled development supports that legacy transport key, which never authorizes memory tools.
 
 **4. Over REST: store, search, list.** The same key works for the REST memory API, and both paths see the same records:
 
@@ -300,7 +300,7 @@ No. Metronix is a server-side backend. Run it on a machine with enough RAM, and 
 Use the [native provider](https://github.com/mtrnix/hermes-memory-metronix) for automatic prefetch/write-through; use MCP for explicit knowledge-base tools. They complement each other — see [Hermes MCP guide](docs/integrations/hermes-agent.md).
 
 **How does MCP authentication work?**  
-Local/self-hosted installs use `AUTH_ENABLED=false` and a personal per-agent `mtk_` key (`METRONIX_AGENT_KEY`, issued by `scripts/quickstart.sh`); the shared `METRONIX_MCP_API_KEY` opens `/mcp` but not the memory tools. Hosted deployments with `AUTH_ENABLED=true` require a user JWT instead — see [install.md](install.md) and [connecting_to_agent.md](connecting_to_agent.md).
+Default self-hosted installs require authentication (`AUTH_ENABLED=true`) and use a personal per-agent `mtk_` key (`METRONIX_AGENT_KEY`, issued by `scripts/quickstart.sh`); a user JWT is also accepted. The legacy shared `METRONIX_MCP_API_KEY` is not accepted in authenticated mode. `AUTH_ENABLED=false` is reserved for explicitly isolated, non-Docker development — see [install.md](install.md) and [connecting_to_agent.md](connecting_to_agent.md).
 
 **How do I verify memory actually works?**  
 Store a distinctive record, then search via REST or `metronix_memory_search`. Do not rely only on asking an LLM “do you remember X?” — see [install.md](install.md) verify steps and [connecting_to_agent.md](connecting_to_agent.md).

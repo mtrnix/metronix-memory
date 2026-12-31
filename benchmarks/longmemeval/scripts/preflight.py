@@ -32,7 +32,10 @@ def _print_env_status(config: BenchConfig) -> int:
         print("\nMissing required variables:", ", ".join(missing))
         print(f"Edit benchmark settings in: {DEFAULT_ENV_PATH}")
         if not config.metronix_mcp_api_key and REPO_ENV_PATH.exists():
-            print(f"Hint: copy METRONIX_MCP_API_KEY from repo-root {REPO_ENV_PATH}")
+            print(
+                "Hint: provision a personal key and copy METRONIX_AGENT_KEY "
+                f"from repo-root {REPO_ENV_PATH}"
+            )
         return 1
 
     env_file = resolved_env_path()
@@ -80,12 +83,12 @@ def main() -> int:
     workspace_id = args.workspace or config.workspace_id
 
     if args.copy_metronix_key_hint and REPO_ENV_PATH.exists():
-        print(f"Copy METRONIX_MCP_API_KEY from: {REPO_ENV_PATH}")
+        print(f"Copy METRONIX_AGENT_KEY (personal key) from: {REPO_ENV_PATH}")
 
     if args.check_env_only:
         return _print_env_status(config)
 
-    rest = MetronixRestClient(api_url=api_url)
+    rest = MetronixRestClient(api_url=api_url, api_key=config.metronix_mcp_api_key)
     try:
         health = rest.health()
         print(f"Metronix health: {health.get('status', health)}")
