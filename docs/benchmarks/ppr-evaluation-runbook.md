@@ -86,7 +86,7 @@ cp .env.benchmark.example .env.benchmark
 Edit `.env.benchmark`:
 
 ```dotenv
-METRONIX_MCP_API_KEY=<copy from repository-root .env>
+METRONIX_MCP_TOKEN=<METRONIX_AGENT_KEY from repository-root .env>
 METRONIX_MCP_URL=http://localhost:8000/mcp
 METRONIX_API_URL=http://localhost:8000
 LME_WORKSPACE_ID=MABENCH
@@ -171,7 +171,7 @@ cp .env.benchmark.example .env.benchmark
 Edit `.env.benchmark`:
 
 ```dotenv
-METRONIX_MCP_API_KEY=<copy from repository-root .env>
+METRONIX_MCP_TOKEN=<METRONIX_AGENT_KEY from repository-root .env>
 METRONIX_MCP_URL=http://localhost:8000/mcp
 METRONIX_API_URL=http://localhost:8000
 LOCOMO_WORKSPACE_ID=LOCOMO
@@ -390,7 +390,9 @@ a pass criterion.
 
 ## 9. Troubleshooting
 
-- `401` from MCP: copy `METRONIX_MCP_API_KEY` from the repository-root `.env`.
+- `401` from MCP or REST: set `METRONIX_MCP_TOKEN` to the personal `METRONIX_AGENT_KEY` from the
+  repository-root `.env` (`scripts/provision_agent.sh` issues it). The shared `METRONIX_MCP_API_KEY`
+  is rejected by the default deployment.
 - Health check fails: inspect `docker compose ps` and the `metronix-core` logs.
 - Workspace missing: rerun the benchmark preflight with `--ensure-workspace`.
 - Dataset checksum mismatch: delete only that benchmark's ignored data file and

@@ -997,8 +997,9 @@ Creates user + default API key (`mtk_...`). May auto-sync to Open WebUI when con
 
 Personal API keys authorize `/api/v1/*` as their owner. They inherit that
 user's active role and workspace grants, and become invalid immediately when
-the key is revoked or the owner is deactivated. `METRONIX_MCP_API_KEY` only
-authorizes `/mcp`; it is neither generated nor accepted as a REST token.
+the key is revoked or the owner is deactivated. The shared
+`METRONIX_MCP_API_KEY` is never accepted as a REST token, and `/mcp` accepts it only with
+`AUTH_ENABLED=false`.
 
 ```bash
 # Login as an admin; save the short-lived JWT only in the current shell.
