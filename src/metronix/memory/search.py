@@ -48,6 +48,7 @@ class MemorySearchWeights:
     graph: float = 0.3
     session: float = 0.1
     top_k_multiplier: int = 3
+    absolute_dense: bool = False
 
 
 def _default_weights() -> MemorySearchWeights:
@@ -57,6 +58,7 @@ def _default_weights() -> MemorySearchWeights:
         graph=s.memory_search_graph_weight,
         session=s.memory_search_session_weight,
         top_k_multiplier=s.memory_search_top_k_multiplier,
+        absolute_dense=s.memory_search_absolute_dense_score,
     )
 
 
@@ -311,7 +313,10 @@ class MemorySearchService:
             merged = {rid: r for rid, r in merged.items() if tag_set.intersection(r.record.tags)}
             raw_dense = {rid: v for rid, v in raw_dense.items() if rid in merged}
 
-        norm_dense = _min_max_normalize(raw_dense, merged.keys())
+        if weights.absolute_dense:
+            norm_dense = _clamp_similarity(raw_dense)
+        else:
+            norm_dense = _min_max_normalize(raw_dense, merged.keys())
 
         for rid, result in merged.items():
             nd = norm_dense.get(rid, 0.0)
@@ -431,6 +436,15 @@ def _compute_exclude_set(
         return None
     include = {s.value for s in status_filter}
     return [s.value for s in LifecycleStatus if s.value not in include]
+
+
+def _clamp_similarity(raw: dict[str, float]) -> dict[str, float]:
+    """Keep cosine similarities as they are, limited to [0, 1].
+
+    Unlike min-max, the result does not depend on the other candidates, so a
+    weak best match keeps a low score (#453).
+    """
+    return {rid: min(1.0, max(0.0, score)) for rid, score in raw.items()}
 
 
 def _min_max_normalize(

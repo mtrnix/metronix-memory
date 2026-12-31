@@ -8,8 +8,13 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
+from metronix.core.config import Settings
 from metronix.core.models import MemoryRecord, MemoryScope
-from metronix.memory.search import MemorySearchService, MemorySearchWeights
+from metronix.memory.search import (
+    MemorySearchService,
+    MemorySearchWeights,
+    _default_weights,
+)
 
 
 def _qdrant_hit(
@@ -197,6 +202,70 @@ class TestDedup:
         # session boost applied → score > dense*1 + graph*0.6
         expected_with_boost = 0.6 * 1.0 + 0.3 * 0.6 + 0.1 * 1.0
         assert r.score == pytest.approx(expected_with_boost)
+
+
+# ---------------------------------------------------------------------------
+# Absolute dense score (#453)
+# ---------------------------------------------------------------------------
+
+
+class TestAbsoluteDenseScore:
+    async def _search(
+        self,
+        hits: list[tuple[str, float, float]],
+        *,
+        absolute: bool = True,
+    ) -> list[Any]:
+        """Search over ``(record_id, similarity, importance)`` candidates."""
+        service, _, _ = _make_service(
+            qdrant_hits=[_qdrant_hit(rid, content=rid, score=s) for rid, s, _ in hits],
+            weights=MemorySearchWeights(absolute_dense=absolute),
+        )
+        nodes = [_graph_node(rid, importance=imp) for rid, _, imp in hits]
+        with patch("metronix.memory.search.get_agent_memories", return_value=nodes):
+            return await service.hybrid_search("ws1", "q", agent_id="agent1")
+
+    def test_off_by_default(self) -> None:
+        assert MemorySearchWeights().absolute_dense is False
+
+    def test_setting_reaches_the_weights(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        settings = Settings(METRONIX_MEMORY_SEARCH_ABSOLUTE_DENSE_SCORE=True)
+        monkeypatch.setattr("metronix.memory.search.get_settings", lambda: settings)
+
+        assert _default_weights().absolute_dense is True
+
+    async def test_weak_pool_scores_lower_than_strong_pool(self) -> None:
+        strong = [("a", 0.82, 0.5), ("b", 0.50, 0.5), ("c", 0.42, 0.5)]
+        weak = [("a", 0.21, 0.5), ("b", 0.13, 0.5), ("c", 0.11, 0.5)]
+
+        default_strong = await self._search(strong, absolute=False)
+        default_weak = await self._search(weak, absolute=False)
+        assert [r.score for r in default_strong] == pytest.approx([0.75, 0.27, 0.15])
+        assert [r.score for r in default_weak] == pytest.approx([0.75, 0.27, 0.15])
+
+        assert [r.score for r in await self._search(strong)] == pytest.approx([0.642, 0.45, 0.402])
+        assert [r.score for r in await self._search(weak)] == pytest.approx([0.276, 0.228, 0.216])
+
+    async def test_single_weak_hit_is_not_a_perfect_match(self) -> None:
+        results = await self._search([("a", 0.05, 0.5)])
+
+        assert results[0].dense_score == pytest.approx(0.05)
+
+    async def test_negative_similarity_counts_as_zero(self) -> None:
+        results = await self._search([("a", -0.3, 0.5)])
+
+        assert results[0].dense_score == 0.0
+        assert results[0].score == pytest.approx(0.15)
+
+    async def test_importance_can_change_the_order(self) -> None:
+        """Documents why the setting is opt-in: the ranking is not the same."""
+        hits = [("close", 0.82, 0.1), ("important", 0.50, 1.0), ("other", 0.42, 0.0)]
+
+        default = await self._search(hits, absolute=False)
+        absolute = await self._search(hits)
+
+        assert [r.record.id for r in default] == ["close", "important", "other"]
+        assert [r.record.id for r in absolute] == ["important", "close", "other"]
 
 
 # ---------------------------------------------------------------------------

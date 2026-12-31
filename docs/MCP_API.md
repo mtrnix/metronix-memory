@@ -448,6 +448,14 @@ not restore missing content or change ranking.
 **Score composition:** `score = 0.6 * dense_score + 0.3 * graph_score + 0.1 * session_boost`
 (weights configurable via `METRONIX_MEMORY_SEARCH_*` env vars).
 
+By default `dense_score` is min-max normalized within the candidates of one search, so
+the best candidate always gets `1.0`. With
+`METRONIX_MEMORY_SEARCH_ABSOLUTE_DENSE_SCORE=true` it is the cosine similarity limited to
+0-1, so a search with only weak matches gets low scores. This changes the ranking:
+similarities are usually closer together than min-max scores, so `graph_score` (the
+record's importance) has more influence. Review the weights when you enable it; the
+setting is not validated on benchmarks yet.
+
 ---
 
 #### `memory_delete`
