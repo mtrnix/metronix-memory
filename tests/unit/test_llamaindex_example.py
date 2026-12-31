@@ -106,6 +106,7 @@ class TestMainExitStatus:
         retrieved: bool,
     ) -> None:
         monkeypatch.setattr(example, "METRONIX_MCP_TOKEN", "mtk_test")
+        monkeypatch.setattr(example, "METRONIX_OPENAI_COMPAT_KEY", "test-generated-key")
         monkeypatch.setattr(example, "_build_client", lambda: object())
         monkeypatch.setattr(example.sys, "argv", ["example", "a question"])
 
@@ -133,6 +134,16 @@ class TestMainExitStatus:
         with pytest.raises(SystemExit) as exc_info:
             asyncio.run(example.main())
         assert exc_info.value.code == 1
+
+    def test_exits_nonzero_without_openai_credential(
+        self, example: object, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        self._wire(example, monkeypatch, nodes=3, retrieved=True)
+        monkeypatch.setattr(example, "METRONIX_OPENAI_COMPAT_KEY", "")
+        with pytest.raises(SystemExit) as exc_info:
+            asyncio.run(example.main())
+        assert exc_info.value.code == 1
+        assert "METRONIX_OPENAI_COMPAT_KEY" in capsys.readouterr().out
 
     def test_exits_zero_when_both_passes_succeed(
         self, example: object, monkeypatch: pytest.MonkeyPatch
