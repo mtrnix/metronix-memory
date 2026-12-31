@@ -4,7 +4,7 @@
 > Bearer value must be a personal API key (`METRONIX_AGENT_KEY` in `.env`, issued by
 > `scripts/provision_agent.sh`) or a user JWT. The prompts keep the old parameter name
 > `METRONIX_MCP_API_KEY`, but the legacy shared key stored under that name in `.env` is
-> rejected with HTTP 401.
+> rejected with HTTP 401 (it works only with isolated `AUTH_ENABLED=false` development).
 
 This page collects every prompt used to connect an agent to Metronix over MCP. Paste them
 into your agent or LLM client, in order. Each prompt is self-contained — it asks you for any

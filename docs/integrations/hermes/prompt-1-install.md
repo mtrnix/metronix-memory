@@ -7,10 +7,11 @@ that name in `.env` is rejected with HTTP 401 (it works only with isolated
 `AUTH_ENABLED=false` development).
 
 > **`metronix_memory_*` uses the same credential.** A personal API key or a user JWT covers
-> both the MCP transport and memory; the legacy shared key never authorizes memory tools
-> (`AUTH_REQUIRED`). Prompt 2 checks this before writing anything. Without shell access to
-> the server, have an admin issue a personal key via `POST /api/v1/users/{user_id}/api-keys`
-> (`raw_key` in the response), or log in via `/api/v1/auth/login` for a JWT.
+> both the MCP transport and memory. The legacy shared key, where it works at all,
+> authenticates the MCP transport only: memory tools reject it with `AUTH_REQUIRED`.
+> Prompt 2 checks this before writing anything. Without shell access to the server, have an
+> admin issue a personal key via `POST /api/v1/users/{user_id}/api-keys` (`raw_key` in the
+> response), or log in via `/api/v1/auth/login` for a JWT.
 > The administrator account and its password (`AUTH_PASSWORD`) are seeded per the main
 > README — never delete existing data to reset it.
 
