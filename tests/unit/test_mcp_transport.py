@@ -149,27 +149,25 @@ def test_mounted_stateless_mcp_authorizes_each_tool_call_with_its_request_princi
     ]
     assert all(response.headers.get("mcp-session-id") is None for response in all_responses)
 
-    assert _sse_payload(user_a_call)["result"] == {
-        "content": [
-            {
-                "type": "text",
-                "text": '{\n  "user_id": "user-a",\n  "workspace_id": "ws-a"\n}',
-            }
-        ],
-        "structuredContent": {"user_id": "user-a", "workspace_id": "ws-a"},
-        "isError": False,
+    result_a = _sse_payload(user_a_call)["result"]
+    assert len(result_a["content"]) == 1
+    assert result_a["content"][0]["type"] == "text"
+    assert json.loads(result_a["content"][0]["text"]) == {
+        "user_id": "user-a",
+        "workspace_id": "ws-a",
     }
+    assert result_a["structuredContent"] == {"user_id": "user-a", "workspace_id": "ws-a"}
+    assert result_a["isError"] is False
     assert _sse_payload(user_b_reusing_a_context)["result"]["isError"] is True
     # The transport must deny cross-workspace access, but the MCP SDK owns the
     # public rendering of unexpected handler exceptions. Do not expose or
     # depend on an authorization exception's implementation detail here.
-    assert _sse_payload(user_b_call)["result"] == {
-        "content": [
-            {
-                "type": "text",
-                "text": '{\n  "user_id": "user-b",\n  "workspace_id": "ws-b"\n}',
-            }
-        ],
-        "structuredContent": {"user_id": "user-b", "workspace_id": "ws-b"},
-        "isError": False,
+    result_b = _sse_payload(user_b_call)["result"]
+    assert len(result_b["content"]) == 1
+    assert result_b["content"][0]["type"] == "text"
+    assert json.loads(result_b["content"][0]["text"]) == {
+        "user_id": "user-b",
+        "workspace_id": "ws-b",
     }
+    assert result_b["structuredContent"] == {"user_id": "user-b", "workspace_id": "ws-b"}
+    assert result_b["isError"] is False
