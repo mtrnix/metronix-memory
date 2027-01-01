@@ -116,6 +116,9 @@ class MemorySearchToolItem(BaseModel):
     # forward-compat with a future client-side session-boost signal.
     session_boost: float
     rank: int
+    # Cosine similarity before pool normalization; None when Qdrant did not
+    # return the record. Unlike ``score`` / ``dense_score``, not pool-relative.
+    dense_similarity: float | None = None
 
 
 class MemorySearchToolResponse(BaseModel):

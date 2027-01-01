@@ -623,6 +623,12 @@ A healthy empty response is:
 unknown properties must accept these fields. `count` is the number of returned
 records, not the number of retrieved candidates.
 
+**Match strength:** `score` and `dense_score` are relative to one search. The best
+candidate gets `dense_score: 1.0` even when it is a weak match. `dense_similarity` is
+the cosine similarity between the query and the record before normalization, or `null`
+when the vector store did not return the record. Use it to tell a strong match from a
+weak one; typical values depend on the embedding model.
+
 Always inspect `partial` before treating an empty response as a no-match:
 
 - `partial: false`: all attempted retrieval legs completed. Healthy empty

@@ -150,6 +150,7 @@ async def metronix_memory_search(
                     # a client-side session-boost signal lands.
                     session_boost=r.sparse_score,
                     rank=r.rank,
+                    dense_similarity=r.dense_similarity,
                 )
             )
 

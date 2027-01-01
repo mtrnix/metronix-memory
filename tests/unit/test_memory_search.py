@@ -200,6 +200,51 @@ class TestDedup:
 
 
 # ---------------------------------------------------------------------------
+# Raw similarity (#453)
+# ---------------------------------------------------------------------------
+
+
+class TestDenseSimilarity:
+    async def _search(self, scores: list[float]) -> list[Any]:
+        service, _, _ = _make_service(
+            qdrant_hits=[
+                _qdrant_hit(f"r{i}", content=f"c{i}", score=s) for i, s in enumerate(scores)
+            ],
+        )
+        nodes = [_graph_node(f"r{i}", importance=0.5) for i in range(len(scores))]
+        with patch("metronix.memory.search.get_agent_memories", return_value=nodes):
+            return await service.hybrid_search("ws1", "q", agent_id="agent1")
+
+    async def test_tells_a_strong_pool_from_a_weak_one(self) -> None:
+        strong = await self._search([0.82, 0.50, 0.42])
+        weak = await self._search([0.21, 0.13, 0.11])
+
+        # The blended scores are pool-relative, so both searches look the same.
+        assert [r.score for r in strong] == pytest.approx([0.75, 0.27, 0.15])
+        assert [r.score for r in weak] == pytest.approx([0.75, 0.27, 0.15])
+
+        assert [r.dense_similarity for r in strong] == [0.82, 0.50, 0.42]
+        assert [r.dense_similarity for r in weak] == [0.21, 0.13, 0.11]
+
+    async def test_single_weak_hit_keeps_its_similarity(self) -> None:
+        results = await self._search([0.05])
+
+        assert results[0].dense_score == 1.0
+        assert results[0].dense_similarity == 0.05
+
+    async def test_none_when_qdrant_did_not_return_the_record(self) -> None:
+        service, _, _ = _make_service(
+            qdrant_hits=[_qdrant_hit("r1", content="other", score=0.4)],
+            redis_records=[_redis_record("r_sess", content="hello world")],
+        )
+
+        results = await service.hybrid_search("ws1", "hello", session_id="sess1")
+
+        by_id = {r.record.id: r.dense_similarity for r in results}
+        assert by_id == {"r1": 0.4, "r_sess": None}
+
+
+# ---------------------------------------------------------------------------
 # Tags post-filter
 # ---------------------------------------------------------------------------
 

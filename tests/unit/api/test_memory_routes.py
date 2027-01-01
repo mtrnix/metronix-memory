@@ -255,6 +255,7 @@ class TestSearch:
             sparse_score=0.0,
             graph_score=0.5,
             rank=1,
+            dense_similarity=0.42,
         )
         r2 = MemorySearchResult(
             record=_sample_record(id="m2"),
@@ -276,6 +277,8 @@ class TestSearch:
         assert body["count"] == 2
         assert len(body["results"]) == 2
         assert body["results"][0]["record"]["id"] == "m1"
+        assert body["results"][0]["dense_similarity"] == 0.42
+        assert body["results"][1]["dense_similarity"] is None
         service.search_detailed.assert_awaited_once()
 
     def test_search_empty_query_422(self, client: TestClient) -> None:

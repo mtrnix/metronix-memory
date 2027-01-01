@@ -69,6 +69,7 @@ class TestMemorySearch:
             sparse_score=0.1,
             graph_score=0.3,
             rank=1,
+            dense_similarity=0.42,
         )
         service = AsyncMock()
         service.search_detailed = AsyncMock(return_value=healthy_search_outcome([result]))
@@ -88,6 +89,7 @@ class TestMemorySearch:
         assert out["results"][0]["score"] == 0.9
         assert out["results"][0]["dense_score"] == 0.7
         assert out["results"][0]["session_boost"] == 0.1
+        assert out["results"][0]["dense_similarity"] == 0.42
         service.search_detailed.assert_awaited_once()
 
     async def test_memory_search_missing_query(self) -> None:
